@@ -3,7 +3,7 @@
  * Injects structured schema.org JSON-LD, meta tags, and llms.txt at build time.
  */
 
-const BASE_URL = 'https://myportofolio-nine-pied.vercel.app';
+const BASE_URL = 'https://www.ilhammsptr.web.id';
 
 const ILHAM_PROJECTS = [
     {
