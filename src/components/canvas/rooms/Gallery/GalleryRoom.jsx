@@ -112,7 +112,7 @@ const FALLBACK_PROJECTS = [
         title: 'IMOVIE',
         front: '/textures/gallery/project_9.webp',
         painted: '/textures/gallery/project_9_painted.webp',
-        url: 'https://ilham-imovie.netlify.app/',
+        url: 'https://imovie.web.id/',
         description: 'Modern movie and TV series streaming portal featuring Full HD media playback, Indonesian subtitles, watchlist, and category filtering.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },

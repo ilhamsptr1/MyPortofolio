@@ -67,7 +67,7 @@ const RAW_CONTENT_DATA = [
         platform: 'case_study',
         title: 'IMovie: Full HD Streaming & Subtitle Pipeline',
         description: 'Technical architecture breakdown of IMovie. Explores adaptive video streaming buffers, multi-source failover mechanisms, responsive video controls, and seamless Indonesian subtitle rendering with customized media queries.',
-        url: 'https://ilham-imovie.netlify.app/',
+        url: 'https://imovie.web.id/',
         date: '2026-02-15',
         views: '1.8K reads',
     },

@@ -57,7 +57,7 @@ const ILHAM_PROJECTS = [
     {
         name: 'IMovie',
         description: 'A modern movie and series streaming platform with Full HD playback, Indonesian subtitles, and an ad-free experience.',
-        url: 'https://ilham-imovie.netlify.app/',
+        url: 'https://imovie.web.id/',
         tags: 'Next.js, Streaming, Tailwind'
     },
     {
