@@ -40,7 +40,7 @@ const FALLBACK_PROJECTS = [
         title: 'I-PHOTO BOOTH',
         front: '/textures/gallery/project_1.webp',
         painted: '/textures/gallery/project_1_painted.webp',
-        url: 'https://i-photo-booth-chi.vercel.app/',
+        url: 'https://ilham-photobooth.netlify.app/',
         description: 'Interactive web-based photo booth application featuring live camera capture, custom photo strips, retro filters, and instant downloads.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -49,7 +49,7 @@ const FALLBACK_PROJECTS = [
         title: 'PREDIKSI BOLA',
         front: '/textures/gallery/project_2.webp',
         painted: '/textures/gallery/project_2_painted.webp',
-        url: 'https://prediksibola-two.vercel.app/',
+        url: 'https://ilham-prediksibola.netlify.app/',
         description: 'Comprehensive football match prediction platform with live match schedules, team statistics, Head-to-Head analytics, and score forecasts.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -58,7 +58,7 @@ const FALLBACK_PROJECTS = [
         title: 'LAPORAN KEUANGAN',
         front: '/textures/gallery/project_3.webp',
         painted: '/textures/gallery/project_3_painted.webp',
-        url: 'https://laporan-keuangan-ivory.vercel.app/',
+        url: 'https://ilham-laporankeuangan.netlify.app/',
         description: 'Clean financial reporting dashboard designed to record income and expenses, calculate cash balance, and provide clear financial insights.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/csslogo.webp']
     },
@@ -85,7 +85,7 @@ const FALLBACK_PROJECTS = [
         title: 'I-RATING',
         front: '/textures/gallery/project_6.webp',
         painted: '/textures/gallery/project_6_painted.webp',
-        url: 'https://i-rating.vercel.app/',
+        url: 'https://ilham-irating.netlify.app/',
         description: 'Modular user feedback and review system with interactive star ratings, comment moderation, and real-time rating distribution.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -94,7 +94,7 @@ const FALLBACK_PROJECTS = [
         title: 'AI NEWS ANALYZER',
         front: '/textures/gallery/project_7.webp',
         painted: '/textures/gallery/project_7_painted.webp',
-        url: 'https://ai-news-analyzer-five.vercel.app/',
+        url: 'https://ilham-ainewsanalyzer.netlify.app/',
         description: 'Intelligent news aggregator powered by AI NLP for instant article summarization, sentiment classification, and key entity extraction.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -103,7 +103,7 @@ const FALLBACK_PROJECTS = [
         title: 'CONVERTHUB',
         front: '/textures/gallery/project_8.webp',
         painted: '/textures/gallery/project_8_painted.webp',
-        url: 'https://converthub-flax.vercel.app/',
+        url: 'https://ilham-converthub.netlify.app/',
         description: 'All-in-one file converter and utility suite offering fast client-side format conversions for images, documents, and currency.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -112,7 +112,7 @@ const FALLBACK_PROJECTS = [
         title: 'IMOVIE',
         front: '/textures/gallery/project_9.webp',
         painted: '/textures/gallery/project_9_painted.webp',
-        url: 'https://imovie.web.id/',
+        url: 'https://ilham-imovie.netlify.app/',
         description: 'Modern movie and TV series streaming portal featuring Full HD media playback, Indonesian subtitles, watchlist, and category filtering.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },

@@ -5,7 +5,9 @@ import '../../styles/ProjectViewerModal.scss';
 // Domains known to send X-Frame-Options: SAMEORIGIN
 const BLOCKED_IFRAME_PATTERNS = [
     'imovie.web.id',
-    'converthub-flax.vercel.app'
+    'ilham-imovie.netlify.app',
+    'converthub-flax.vercel.app',
+    'ilham-converthub.netlify.app'
 ];
 
 export default function ProjectViewerModal() {

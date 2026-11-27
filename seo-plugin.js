@@ -9,19 +9,19 @@ const ILHAM_PROJECTS = [
     {
         name: 'i-Photo Booth',
         description: 'A fun and interactive web-based photo booth application with real-time filters and sharing capabilities.',
-        url: 'https://i-photo-booth-chi.vercel.app/',
+        url: 'https://ilham-photobooth.netlify.app/',
         tags: 'React, Webcam API, Tailwind CSS'
     },
     {
         name: 'Prediksi Bola',
         description: 'A football match prediction platform with live scores and statistics.',
-        url: 'https://prediksibola-two.vercel.app/',
+        url: 'https://ilham-prediksibola.netlify.app/',
         tags: 'Next.js, API, Sports'
     },
     {
         name: 'Laporan Keuangan',
         description: 'Financial reporting dashboard to manage expenses and track revenue effectively.',
-        url: 'https://laporan-keuangan-ivory.vercel.app/',
+        url: 'https://ilham-laporankeuangan.netlify.app/',
         tags: 'React, Dashboard, Finance'
     },
     {
@@ -39,25 +39,25 @@ const ILHAM_PROJECTS = [
     {
         name: 'i-Rating',
         description: 'A universal feedback and rating system widget that can be embedded in any application.',
-        url: 'https://i-rating.vercel.app/',
+        url: 'https://ilham-irating.netlify.app/',
         tags: 'React, UI/UX, Feedback'
     },
     {
         name: 'AI News Analyzer',
         description: 'Analyze news articles using AI — sentiment analysis, named entity recognition, NLP, and automated summarization.',
-        url: 'https://ai-news-analyzer-five.vercel.app/',
+        url: 'https://ilham-ainewsanalyzer.netlify.app/',
         tags: 'React, AI / NLP, Vite, Sentiment'
     },
     {
         name: 'ConvertHub',
         description: 'Fast, secure, AI-powered file conversion tool. Everything you need to manage your documents and media instantly.',
-        url: 'https://converthub-flax.vercel.app/',
+        url: 'https://ilham-converthub.netlify.app/',
         tags: 'Next.js, AI, Tools'
     },
     {
         name: 'IMovie',
         description: 'A modern movie and series streaming platform with Full HD playback, Indonesian subtitles, and an ad-free experience.',
-        url: 'https://imovie.web.id/',
+        url: 'https://ilham-imovie.netlify.app/',
         tags: 'Next.js, Streaming, Tailwind'
     },
     {
