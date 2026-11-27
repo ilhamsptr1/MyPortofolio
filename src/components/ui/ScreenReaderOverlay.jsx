@@ -26,7 +26,7 @@ const ScreenReaderOverlay = () => {
 
             {/* Main accessible navigation */}
             <nav id="sr-main-nav" className="sr-only" aria-label="Portfolio rooms">
-                <h1>ITom — Creative Developer Portfolio</h1>
+                <h1>Ilham Saputra — Creative Frontend Developer Portfolio</h1>
                 <h2>Portfolio Navigation</h2>
 
                 {!hasEntered && (
@@ -108,7 +108,7 @@ const ScreenReaderOverlay = () => {
                                             <li key={i}>
                                                 <h4>{p.title}</h4>
                                                 <p>{p.description}</p>
-                                                {p.url && <a href={p.url}>Visit {p.title}</a>}
+                                                {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer">Visit {p.title}</a>}
                                             </li>
                                         ))}
                                     </ul>
@@ -118,7 +118,7 @@ const ScreenReaderOverlay = () => {
                         {currentRoom === 'contact' && (
                             <div aria-label="Contact room content">
                                 <h3>Contact Me</h3>
-                                <p>Find my social media links displayed as floating barrels. Click to visit my profiles on LinkedIn, GitHub, and other platforms.</p>
+                                <p>Find my social media links displayed as floating barrels. Click to visit my profiles on GitHub, Instagram, TikTok, and Email.</p>
                             </div>
                         )}
                         {currentRoom === 'studio' && (

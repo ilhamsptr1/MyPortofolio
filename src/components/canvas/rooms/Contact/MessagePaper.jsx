@@ -180,6 +180,10 @@ const COMMON_BIGRAMS = new Set([
     've','co','me','de','hi','ri','ro','ic','ne','ea','ra','ce','li','ch','ll',
     'be','ma','si','om','ur','ca','el','ta','la','ns','ge','ly','il','no','pe',
     'do','ss','ec','oo','so','us','wa','we','yo','lo','ow','wi','tr','su','pr',
+    // Indonesian common bigrams
+    'ng','ny','an','ka','di','ke','ya','sa','ba','pa','ta','ku','mu','da','ga',
+    'ha','ja','la','au','ai','ui','ia','ua','ak','ik','uk','ah','ih','uh','tu',
+    'bu','su','pu','lu','ru','ju','gu','hu','bi','pi','ti','si','ki','gi','ji',
     // Polish common bigrams
     'ie','rz','sz','cz','ni','na','po','prz','od','do','ść','za','ko','ow',
     'sk','st','mi','wy','dz','ka','ra','je','ro','em','os','ak','ek','go',
@@ -230,7 +234,7 @@ const analyzeContentAI = (text, isSubject = false) => {
     // Single-word messages under 15 chars without a space are suspicious (but completely normal for subjects)
     if (!isSubject && cleaned.length <= 15 && !cleaned.includes(' ')) {
         // Allow common short messages like "hello", "thanks", "cool", "nice", "hi there"
-        const commonShort = /^(hi|hey|hello|thanks|thank you|cool|nice|ok|okay|yes|no|sup|yo|cheers|hej|cześć|dzięki|siema|elo)$/i;
+        const commonShort = /^(hi|hey|hello|thanks|thank you|cool|nice|ok|okay|yes|no|sup|yo|cheers|halo|hallo|hai|hei|permisi|makasih|terima kasih|kak|mas|bang|bro|tes|test|mantap|keren|bagus|hej|cześć|dzięki|siema|elo)$/i;
         if (!commonShort.test(cleaned)) {
             return { isSpam: true, reason: 'Too short to be a real message' };
         }

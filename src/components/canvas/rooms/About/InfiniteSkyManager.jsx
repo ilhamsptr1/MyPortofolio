@@ -417,15 +417,15 @@ const AWARDS_DATA = {
     featured: {
         id: 'award-featured',
         layout: 'certificate_grid',
-        title: 'Featured Projects Collection',
+        title: 'Featured Web Projects',
         items: [
-            { label: 'Featured - Awwwards', date: 'May 2025', image: '/textures/about/FEATURED.webp', url: 'https://awwwards.com' },
-            { label: 'Featured - CSS Design Awards', date: 'June 2025', image: '/textures/about/FEATURED.webp', url: 'https://cssdesignawards.com' },
-            { label: 'Featured - The FWA', date: 'July 2025', image: '/textures/about/FEATURED.webp', url: 'https://thefwa.com' },
-            { label: 'Featured - Behance', date: 'August 2025', image: '/textures/about/FEATURED.webp', url: 'https://behance.net' },
+            { label: 'IMovie — Streaming Portal', date: '2026', image: '/textures/gallery/project_9_painted.webp', url: 'https://imovie.web.id/' },
+            { label: 'IMusic — Hi-Fi Music App', date: '2026', image: '/textures/gallery/project_10_painted.webp', url: 'https://imusic.web.id/' },
+            { label: 'ConvertHub — File Suite', date: '2026', image: '/textures/gallery/project_8_painted.webp', url: 'https://ilham-converthub.netlify.app/' },
+            { label: 'AI News Analyzer — NLP', date: '2026', image: '/textures/gallery/project_7_painted.webp', url: 'https://ilham-ainewsanalyzer.netlify.app/' },
         ],
         platformConfig: {
-            label: 'HONOR',
+            label: 'FEATURED',
             color: '#1a1a1a',
             icon: '⭐'
         }
@@ -433,15 +433,15 @@ const AWARDS_DATA = {
     sotd: {
         id: 'award-sotd',
         layout: 'certificate_grid',
-        title: 'Site of the Day Awards',
+        title: 'Interactive App Highlights',
         items: [
-            { label: 'SOTD - GSAP', date: 'February 13, 2026', image: '/textures/about/SOTDAYYOUNGMULTIGSAP.webp', url: 'https://www.linkedin.com/posts/greensock_site-of-the-day-young-multi-this-immersive-activity-7427567524940017664-zU2n?utm_source=share&utm_medium=member_desktop&rcm=ACoAAE3TV6UBqXoaJXUN5-1s3ij6SQJwTRAcbCM' },
-            { label: 'SOTD - CSS Winner', date: 'January 24, 2026', image: '/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp', url: 'https://www.csswinner.com/details/young-multi-official-experience/19045' },
-            { label: 'SOTD - Orpetron', date: 'January 29, 2026', image: '/textures/about/SOTDAYYOUNGMULTIORPETRON.webp', url: 'https://orpetron.com/sites/young-multi/' },
-            { label: 'SOTD - Design Nominess', date: 'February 17, 2026', image: '/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp', url: 'https://www.designnominees.com/sites/young-multi' }
+            { label: 'i-Photo Booth — WebRTC', date: '2025', image: '/textures/gallery/project_1_painted.webp', url: 'https://ilham-photobooth.netlify.app/' },
+            { label: 'Prediksi Bola — Live Stats', date: '2025', image: '/textures/gallery/project_2_painted.webp', url: 'https://ilham-prediksibola.netlify.app/' },
+            { label: 'Laporan Keuangan — Finance', date: '2025', image: '/textures/gallery/project_3_painted.webp', url: 'https://ilham-laporankeuangan.netlify.app/' },
+            { label: 'i-Rating — Movie Reviews', date: '2025', image: '/textures/gallery/project_6_painted.webp', url: 'https://ilham-irating.netlify.app/' }
         ],
         platformConfig: {
-            label: 'AWARD',
+            label: 'PROJECT',
             color: '#1a1a1a',
             icon: '🏆'
         }
@@ -449,23 +449,28 @@ const AWARDS_DATA = {
     sotm: {
         id: 'award-sotm',
         layout: 'certificate_grid',
-        title: 'Site of the Month Awards',
-        items: [],
+        title: 'Frontend & Campaign Builds',
+        items: [
+            { label: 'Aplikasi Cuaca — Forecast', date: '2025', image: '/textures/gallery/project_4_painted.webp', url: 'https://ilhamsptr1.github.io/cuaca-1/' },
+            { label: 'Ultra Milk — Promo Landing', date: '2025', image: '/textures/gallery/project_5_painted.webp', url: 'https://ilhamsptr1.github.io/ultramilk/' }
+        ],
         platformConfig: {
-            label: 'AWARD',
+            label: 'FRONTEND',
             color: '#1a1a1a',
-            icon: '📅'
+            icon: '🚀'
         }
     },
     other: {
         id: 'award-other',
         layout: 'certificate_grid',
-        title: 'Other Awards',
-        items: [],
+        title: 'Open Source & Academic',
+        items: [
+            { label: 'GitHub — @ilhamsptr1', date: 'Active', image: '/textures/gallery/project_1_painted.webp', url: 'https://github.com/ilhamsptr1' }
+        ],
         platformConfig: {
-            label: 'PRESTIGE',
+            label: 'GITHUB',
             color: '#1a1a1a',
-            icon: '👑'
+            icon: '💻'
         }
     }
 };

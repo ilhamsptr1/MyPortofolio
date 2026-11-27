@@ -41,8 +41,7 @@ export default function ProjectViewerModal() {
 
     if (!activeProject) return null;
 
-    const projectIndex = (activeProject.textureIndex ?? 0) + 1;
-    const screenshotUrl = `/textures/gallery/projects/project_${projectIndex}_painted.webp`;
+    const screenshotUrl = activeProject.painted || activeProject.front || '/textures/gallery/project_1_painted.webp';
 
     const handleOpenExternal = () => {
         const targetUrl = new URL(activeProject.url);
