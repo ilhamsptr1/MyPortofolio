@@ -67,7 +67,7 @@ const FALLBACK_PROJECTS = [
         title: 'APLIKASI CUACA',
         front: '/textures/gallery/project_4.webp',
         painted: '/textures/gallery/project_4_painted.webp',
-        url: 'https://ilhamsptr1.github.io/cuaca-1/',
+        url: 'https://imusic.web.id/cuaca-1/',
         description: 'Real-time weather forecast web app showing current weather conditions, temperature, humidity, and forecasts across multiple cities.',
         techStack: ['/textures/gallery/jslogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
     },
@@ -76,7 +76,7 @@ const FALLBACK_PROJECTS = [
         title: 'ULTRA MILK PROMO',
         front: '/textures/gallery/project_5.webp',
         painted: '/textures/gallery/project_5_painted.webp',
-        url: 'https://ilhamsptr1.github.io/ultramilk/',
+        url: 'https://imusic.web.id/ultramilk/',
         description: 'Engaging promotional campaign landing page for Ultra Milk with modern product visuals, interactive cards, and vibrant branding.',
         techStack: ['/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -1203,33 +1203,52 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                     position={[0, 0.75, 0]}
                     rotation={[Math.PI, 0, 0]}
                 >
-                    {/* Warstwa 1: Wizualna ramka przycisku (bez eventów) */}
-                    <mesh>
+                    {/* Warstwa 1: Wizualna ramka przycisku */}
+                    <mesh
+                        onPointerDown={(e) => {
+                            if (isSelected && !isTransitioning) {
+                                e.stopPropagation();
+                            }
+                        }}
+                        onClick={(e) => {
+                            if (isSelected && !isTransitioning) {
+                                e.stopPropagation();
+                                openProjectViewer(project);
+                            }
+                        }}
+                    >
                         <planeGeometry args={[1.2, 1.2 / 3.613]} />
                         <meshBasicMaterial color="#ffffff"
                             map={project.buttonTexture}
                             transparent={true}
                             alphaTest={0.05}
+                            side={THREE.DoubleSide}
                         />
                     </mesh>
 
-                    {/* Warstwa 2: Napis OPEN PROJECT (bez eventów) */}
+                    {/* Warstwa 2: Napis OPEN PROJECT (raycast disabled so hit-area always wins) */}
                     <Text
                         ref={openTextRef}
-                        position={[0, 0, 0.01]}
+                        position={[0, 0, 0.015]}
                         fontSize={0.11}
                         color={btnHovered ? "#333333" : "#1c1c1c"}
                         font="/fonts/CabinSketch-Bold.ttf"
                         anchorX="center"
                         anchorY="middle"
-                        fillOpacity={0} // Start hidden
+                        fillOpacity={0}
+                        raycast={() => null}
                     >
                         OPEN PROJECT
                     </Text>
 
                     {/* Warstwa 3: Niewidoczny hit-area pokrywający cały przycisk - łapie WSZYSTKIE eventy */}
                     <mesh
-                        position={[0, 0, 0.02]}
+                        position={[0, 0, 0.04]}
+                        onPointerDown={(e) => {
+                            if (isSelected && !isTransitioning) {
+                                e.stopPropagation();
+                            }
+                        }}
                         onClick={(e) => {
                             if (isSelected && !isTransitioning) {
                                 e.stopPropagation();
@@ -1249,8 +1268,8 @@ const ProjectCard = memo(forwardRef(({ index, project, clothespinTexture, curren
                             setBtnHovered(false);
                         }}
                     >
-                        <planeGeometry args={[1.2, 1.2 / 3.613]} />
-                        <meshBasicMaterial color="#e0e0e0" transparent={true} opacity={0} />
+                        <planeGeometry args={[1.32, 0.44]} />
+                        <meshBasicMaterial color="#e0e0e0" transparent={true} opacity={0} side={THREE.DoubleSide} />
                     </mesh>
                 </group>
 

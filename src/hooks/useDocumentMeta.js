@@ -114,7 +114,10 @@ export function useDocumentMeta() {
 
     // 2. Manage History when activeProject changes
     useEffect(() => {
-        if (isHandlingPopState.current) return;
+        if (isHandlingPopState.current) {
+            isHandlingPopState.current = false;
+            return;
+        }
 
         if (activeProject) {
             const meta = ROOM_META[currentRoomRef.current] || ROOM_META['gallery'];

@@ -27,13 +27,13 @@ const ILHAM_PROJECTS = [
     {
         name: 'Aplikasi Cuaca',
         description: 'Real-time weather application showing current conditions and forecasts for multiple cities.',
-        url: 'https://ilhamsptr1.github.io/cuaca-1/',
+        url: 'https://imusic.web.id/cuaca-1/',
         tags: 'JavaScript, Weather API, HTML/CSS'
     },
     {
         name: 'Ultra Milk Promo',
         description: 'An engaging and vibrant landing page designed for Ultra Milk promotional campaigns.',
-        url: 'https://ilhamsptr1.github.io/ultramilk/',
+        url: 'https://imusic.web.id/ultramilk/',
         tags: 'HTML, CSS, Landing Page'
     },
     {

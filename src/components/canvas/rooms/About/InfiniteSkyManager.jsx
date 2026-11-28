@@ -451,8 +451,8 @@ const AWARDS_DATA = {
         layout: 'certificate_grid',
         title: 'Frontend & Campaign Builds',
         items: [
-            { label: 'Aplikasi Cuaca — Forecast', date: '2025', image: '/textures/gallery/project_4_painted.webp', url: 'https://ilhamsptr1.github.io/cuaca-1/' },
-            { label: 'Ultra Milk — Promo Landing', date: '2025', image: '/textures/gallery/project_5_painted.webp', url: 'https://ilhamsptr1.github.io/ultramilk/' }
+            { label: 'Aplikasi Cuaca — Forecast', date: '2025', image: '/textures/gallery/project_4_painted.webp', url: 'https://imusic.web.id/cuaca-1/' },
+            { label: 'Ultra Milk — Promo Landing', date: '2025', image: '/textures/gallery/project_5_painted.webp', url: 'https://imusic.web.id/ultramilk/' }
         ],
         platformConfig: {
             label: 'FRONTEND',

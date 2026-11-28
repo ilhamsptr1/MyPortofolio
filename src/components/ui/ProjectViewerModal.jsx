@@ -2,13 +2,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import { useScene } from '../../context/SceneContext';
 import '../../styles/ProjectViewerModal.scss';
 
-// Domains known to send X-Frame-Options: SAMEORIGIN
-const BLOCKED_IFRAME_PATTERNS = [
-    'imovie.web.id',
-    'ilham-imovie.netlify.app',
-    'converthub-flax.vercel.app',
-    'ilham-converthub.netlify.app'
-];
+// Domains known to strictly block iframe embedding (none of Ilham's projects block ilhammsptr.web.id)
+const BLOCKED_IFRAME_PATTERNS = [];
 
 export default function ProjectViewerModal() {
     const { activeProject, closeProjectViewer } = useScene();
@@ -20,12 +15,15 @@ export default function ProjectViewerModal() {
         ? BLOCKED_IFRAME_PATTERNS.some(domain => activeProject.url.includes(domain))
         : false;
 
-    // Reset loading state when activeProject changes
+    // Reset loading state when activeProject changes + safety timeout so loader never hangs
     useEffect(() => {
-        if (activeProject) {
-            setIsLoading(true);
-            setIframeFailed(false);
-        }
+        if (!activeProject) return;
+        setIsLoading(true);
+        setIframeFailed(false);
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+        }, 3500);
+        return () => clearTimeout(timer);
     }, [activeProject]);
 
     // Handle Escape key to close
@@ -43,11 +41,16 @@ export default function ProjectViewerModal() {
 
     const screenshotUrl = activeProject.painted || activeProject.front || '/textures/gallery/project_1_painted.webp';
 
-    const handleOpenExternal = () => {
-        const targetUrl = new URL(activeProject.url);
-        targetUrl.searchParams.set('from', 'ilhammsptr');
-        window.open(targetUrl.toString(), '_blank', 'noopener,noreferrer');
-    };
+    let externalUrl = activeProject.url || '#';
+    let displayHostname = activeProject.title;
+    try {
+        const parsed = new URL(activeProject.url);
+        displayHostname = parsed.hostname;
+        parsed.searchParams.set('from', 'ilhammsptr');
+        externalUrl = parsed.toString();
+    } catch {
+        // Keep raw URL fallback if malformed
+    }
 
     return (
         <div className="project-viewer-overlay" role="dialog" aria-modal="true" aria-label={`Preview ${activeProject.title}`}>
@@ -78,16 +81,18 @@ export default function ProjectViewerModal() {
                 </div>
 
                 <div className="header-right">
-                    <button 
+                    <a
                         className="btn-external"
-                        onClick={handleOpenExternal}
+                        href={externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         title="Buka situs di tab baru"
                     >
                         <span>Buka di Tab Baru</span>
                         <svg viewBox="0 0 24 24" className="icon-external" aria-hidden="true">
                             <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
-                    </button>
+                    </a>
 
                     <button 
                         className="btn-close"
@@ -133,15 +138,17 @@ export default function ProjectViewerModal() {
                                 )}
 
                                 <div className="showcase-actions">
-                                    <button 
+                                    <a
                                         className="btn-primary-launch"
-                                        onClick={handleOpenExternal}
+                                        href={externalUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
-                                        <span>Kunjungi Website ({new URL(activeProject.url).hostname})</span>
+                                        <span>Kunjungi Website ({displayHostname})</span>
                                         <svg viewBox="0 0 24 24" className="icon-launch" aria-hidden="true">
                                             <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                         </svg>
-                                    </button>
+                                    </a>
 
                                     <button 
                                         className="btn-secondary-back"
@@ -152,7 +159,7 @@ export default function ProjectViewerModal() {
                                 </div>
 
                                 <p className="security-notice">
-                                    ℹ️ Website streaming & tools ini membutuhkan tampilan layar penuh untuk pengalaman terbaik. Tab portofolio Anda tetap aman di sini sehingga Anda bisa kembali kapan saja.
+                                    Website ini dapat dibuka langsung di tab baru untuk tampilan layar penuh. Tab portofolio Anda tetap aman di sini sehingga Anda bisa kembali kapan saja.
                                 </p>
                             </div>
                         </div>
@@ -167,14 +174,19 @@ export default function ProjectViewerModal() {
                             </div>
                         )}
                         <iframe
+                            key={activeProject.url}
                             ref={iframeRef}
                             src={activeProject.url}
                             title={`Interactive preview of ${activeProject.title}`}
                             className={`project-iframe ${isLoading ? 'hidden' : 'visible'}`}
                             onLoad={() => setIsLoading(false)}
-                            onError={() => setIframeFailed(true)}
-                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
-                            loading="lazy"
+                            onError={() => {
+                                setIsLoading(false);
+                                setIframeFailed(true);
+                            }}
+                            allow="camera *; microphone *; geolocation *; fullscreen *; autoplay *; encrypted-media *; picture-in-picture *; clipboard-read *; clipboard-write *"
+                            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads allow-presentation"
+                            referrerPolicy="strict-origin-when-cross-origin"
                         />
                     </div>
                 )}

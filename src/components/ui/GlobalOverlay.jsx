@@ -424,21 +424,27 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                     ...getStaggerStyle(200)
                                 }}>
                                 {content.items?.map((item, index) => (
-                                    <div key={index} style={{
-                                        display: 'flex',
-                                        flexDirection: 'column',
-                                        gap: '0.8rem',
-                                        backgroundColor: '#f9f9f9',
-                                        padding: '1rem',
-                                        border: '2px solid #1a1a1a',
-                                        boxShadow: '4px 4px 0px rgba(0,0,0,0.1)',
-                                        transition: 'transform 0.2s',
-                                        cursor: 'pointer',
-                                        borderRadius: '2px 255px 3px 255px / 255px 5px 225px 3px'
-                                    }}
+                                    <a
+                                        key={index}
+                                        href={item.url || content.url || '#'}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            gap: '0.8rem',
+                                            backgroundColor: '#f9f9f9',
+                                            padding: '1rem',
+                                            border: '2px solid #1a1a1a',
+                                            boxShadow: '4px 4px 0px rgba(0,0,0,0.1)',
+                                            transition: 'transform 0.2s',
+                                            cursor: 'pointer',
+                                            textDecoration: 'none',
+                                            color: 'inherit',
+                                            borderRadius: '2px 255px 3px 255px / 255px 5px 225px 3px'
+                                        }}
                                         onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-5px)'}
                                         onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
-                                        onClick={() => window.open(item.url || content.url || '#', '_blank')}
                                     >
                                         <div style={{
                                             position: 'relative',
@@ -472,7 +478,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                                 {item.date}
                                             </span>
                                         </div>
-                                    </div>
+                                    </a>
                                 ))}
                             </div>
 
