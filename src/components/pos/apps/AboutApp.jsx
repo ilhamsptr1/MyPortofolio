@@ -1,4 +1,4 @@
-import { ABOUT_PARAGRAPHS, PROFILE } from '../../../data/portfolioData';
+import { ABOUT_PARAGRAPHS, PROFILE, PROJECTS } from '../../../data/portfolioData';
 
 export default function AboutApp({ onOpenApp, sound }) {
   return (
@@ -27,7 +27,7 @@ export default function AboutApp({ onOpenApp, sound }) {
         ))}
 
         <p className="pos-about-p pos-about-links">
-          Explore all 10 live projects inside{' '}
+          Explore all {PROJECTS.length} live projects inside{' '}
           <button
             type="button"
             className="pos-inline-link"

@@ -19,6 +19,12 @@ const ILHAM_PROJECTS = [
     tags: 'Astro, Android, Streaming',
   },
   {
+    name: 'ITube',
+    description: 'Ad-free YouTube player and official APK landing page for Android 8.0+ and Android TV featuring background playback, PiP, and SponsorBlock.',
+    url: 'https://itube.ilhammsptr.web.id/',
+    tags: 'Astro, Android, Android TV, Cloudflare',
+  },
+  {
     name: 'ConvertHub',
     description: 'All-in-one file converter and utility suite for fast image, document, and media conversions.',
     url: 'https://ilham-converthub.ilhamsptr.workers.dev/',
@@ -93,7 +99,7 @@ function buildJsonLd() {
         '@id': `${BASE_URL}/#website`,
         url: BASE_URL,
         name: 'Ilham Saputra | Creative Frontend Developer Portfolio',
-        description: 'Interactive POS developer portfolio by Ilham Saputra showcasing 10 live web apps, 3D space, inventory, and contact.',
+        description: 'Interactive POS developer portfolio by Ilham Saputra showcasing 11 live web apps, 3D space, inventory, and contact.',
         publisher: {
           '@id': `${BASE_URL}/#person`,
         },
@@ -102,7 +108,7 @@ function buildJsonLd() {
         '@type': 'ItemList',
         '@id': `${BASE_URL}/#projectslist`,
         name: 'Portfolio Projects by Ilham Saputra',
-        description: 'Ten live web applications built and deployed by Ilham Saputra.',
+        description: 'Eleven live web applications built and deployed by Ilham Saputra.',
         numberOfItems: ILHAM_PROJECTS.length,
         itemListElement: ILHAM_PROJECTS.map((proj, i) => ({
           '@type': 'ListItem',
@@ -127,7 +133,7 @@ export function generateSeoHtml() {
     transformIndexHtml(html) {
       const siteTitle = 'Home | Ilham Saputra';
       const siteDescription =
-        'Interactive POS developer portfolio by Ilham Saputra. Creative Frontend Developer and Informatics student at Universitas Gunadarma showcasing 10 live web apps, 3D space, tools, and contact.';
+        'Interactive POS developer portfolio by Ilham Saputra. Creative Frontend Developer and Informatics student at Universitas Gunadarma showcasing 11 live web apps, 3D space, tools, and contact.';
 
       let seoHtml = `<div id="seo-content" class="sr-only-seo">\n`;
       seoHtml += `  <p>${siteTitle}: ${siteDescription}</p>\n`;

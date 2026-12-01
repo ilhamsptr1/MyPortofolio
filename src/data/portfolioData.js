@@ -44,6 +44,19 @@ export const PROJECTS = [
       'Online music streaming player featuring crisp audio playback, synced real-time lyrics, playlists, and Android companion support.',
   },
   {
+    id: 'itube',
+    title: 'ITube',
+    year: '2026',
+    url: 'https://itube.ilhammsptr.web.id/',
+    thumb: '/pos/projects/p11_thumb.webp',
+    wide: '/pos/projects/p11_wide.webp',
+    accent: '#c8102e',
+    embeddable: false,
+    stack: ['Astro', 'Android & TV', 'Cloudflare'],
+    description:
+      'Ad-free YouTube player and official APK landing page for Android 8.0+ and Android TV featuring background playback, PiP, SponsorBlock, and SHA-256 verified releases.',
+  },
+  {
     id: 'converthub',
     title: 'ConvertHub',
     year: '2026',
@@ -312,7 +325,7 @@ export const CONTACTS = [
 export const ABOUT_PARAGRAPHS = [
   'I am Ilham Saputra, a creative frontend developer and Informatics student based in Indonesia, focused on building fast, interactive web applications and memorable digital interfaces.',
   'Currently studying Informatics at Universitas Gunadarma, I craft production web experiences using React, Next.js, TypeScript, Tailwind CSS, Three.js, GSAP, and Cloudflare Workers edge infrastructure.',
-  'Across 10 live web apps spanning streaming platforms (IMovie, IMusic), AI tools (AI News Analyzer, ConvertHub), interactive utilities (i-Photo Booth, Aplikasi Cuaca), and analytics dashboards (Prediksi Bola, Laporan Keuangan), I focus on clean interaction design and reliable performance.',
+  'Across 11 live web apps spanning media platforms (IMovie, IMusic, ITube), AI tools (AI News Analyzer, ConvertHub), interactive utilities (i-Photo Booth, Aplikasi Cuaca), and analytics dashboards (Prediksi Bola, Laporan Keuangan), I focus on clean interaction design and reliable performance.',
 ];
 
 export const PRIVACY_SECTIONS = [

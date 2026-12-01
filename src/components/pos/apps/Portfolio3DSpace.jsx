@@ -286,21 +286,25 @@ export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion,
           </div>
           <p className="pos-3d-insp-desc">{selected.description}</p>
           <div className="pos-3d-insp-actions">
-            <button
-              type="button"
-              className="pos-rc-btn pos-rc-btn-primary"
-              onClick={() => {
-                sound.open();
-                onOpenPreview(selected);
-              }}
-            >
-              Live preview
-            </button>
+            {selected.embeddable !== false && (
+              <button
+                type="button"
+                className="pos-rc-btn pos-rc-btn-primary"
+                onClick={() => {
+                  sound.open();
+                  onOpenPreview(selected);
+                }}
+              >
+                Live preview
+              </button>
+            )}
             <a
               href={selected.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="pos-rc-btn pos-rc-btn-secondary"
+              className={`pos-rc-btn ${
+                selected.embeddable === false ? 'pos-rc-btn-primary' : 'pos-rc-btn-secondary'
+              }`}
               onClick={() => sound.tap()}
             >
               Visit site ↗

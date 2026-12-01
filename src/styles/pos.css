@@ -1081,9 +1081,9 @@ html.has-hand-cursor * {
 
 .pos-rc-brand {
   font-family: 'VT323', 'JetBrains Mono', monospace;
-  font-size: 36px;
+  font-size: clamp(24px, 7vw, 36px);
   line-height: 1;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: #141414;
 }
 
@@ -2471,6 +2471,14 @@ html.has-hand-cursor * {
 
   .pos-selected-list {
     max-height: 76px;
+  }
+
+  .pos-receipt-stage {
+    padding: 12px 10px 24px;
+  }
+
+  .pos-receipt-sheet {
+    padding: 18px 14px 22px;
   }
 
   /* Inventory stacks cleanly on mobile */

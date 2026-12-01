@@ -68,7 +68,7 @@ export function ProjectsIcon({ dark, reducedMotion }) {
     { bg: '#0c52ff', fg: '#ffffff', top: 'PROJECT', bot: 'ARCHIVE' },
     { bg: '#e50914', fg: '#ffffff', top: 'IMOVIE', bot: 'STREAM' },
     { bg: '#16a34a', fg: '#ffffff', top: 'IMUSIC', bot: 'HI-FI' },
-    { bg: '#141413', fg: '#f8e71c', top: '10 LIVE', bot: 'WEB APPS' },
+    { bg: '#141413', fg: '#f8e71c', top: `${PROJECTS.length} LIVE`, bot: 'WEB APPS' },
   ];
 
   const active = badges[idx];

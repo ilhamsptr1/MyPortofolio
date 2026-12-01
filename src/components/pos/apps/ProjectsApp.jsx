@@ -116,21 +116,25 @@ export default function ProjectsApp({
                 </div>
 
                 <div className="pos-rc-actions">
-                  <button
-                    type="button"
-                    className="pos-rc-btn pos-rc-btn-primary"
-                    onClick={() => {
-                      sound.open();
-                      onOpenPreview(project);
-                    }}
-                  >
-                    Live preview
-                  </button>
+                  {project.embeddable !== false && (
+                    <button
+                      type="button"
+                      className="pos-rc-btn pos-rc-btn-primary"
+                      onClick={() => {
+                        sound.open();
+                        onOpenPreview(project);
+                      }}
+                    >
+                      Live preview
+                    </button>
+                  )}
                   <a
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pos-rc-btn pos-rc-btn-secondary"
+                    className={`pos-rc-btn ${
+                      project.embeddable === false ? 'pos-rc-btn-primary' : 'pos-rc-btn-secondary'
+                    }`}
                     onClick={() => sound.tap()}
                   >
                     Visit site ↗
