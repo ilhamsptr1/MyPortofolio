@@ -62,7 +62,7 @@ export default function PosShell({
         title="Home"
       >
         <span className="pos-float-home-box">
-          <IlhamMark className="pos-float-home-svg" stroke="#141414" strokeWidth={3.6} />
+          <IlhamMark className="pos-float-home-svg" color="#141414" />
         </span>
       </button>
 
@@ -103,7 +103,7 @@ export default function PosShell({
         <div className="pos-hardware">
           {/* Mobile Speed-Point Top Thermal Printer Head Cap */}
           <div className="pos-mobile-cap" aria-hidden="true">
-            <IlhamMark className="pos-mobile-cap-mark" stroke="#9b9b96" strokeWidth={3.2} />
+            <IlhamMark className="pos-mobile-cap-mark" color="#a6a69f" />
             <span className="pos-mobile-cam" />
           </div>
 
@@ -135,7 +135,7 @@ export default function PosShell({
               <div className="pos-viewport">
                 {isBootingMark ? (
                   <div className="pos-splash-mark" aria-live="polite">
-                    <IlhamMark className="pos-splash-svg" stroke="currentColor" strokeWidth={2.4} />
+                    <IlhamMark className="pos-splash-svg" color="currentColor" />
                   </div>
                 ) : (
                   children

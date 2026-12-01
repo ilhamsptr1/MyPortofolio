@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { PROFILE, PROJECTS } from '../../data/portfolioData';
 import QrCodeSvg from './QrCodeSvg';
 
-export function IlhamMark({ className = '', stroke = 'currentColor', strokeWidth = 3.2 }) {
+export function IlhamMark({ className = '', color = 'currentColor' }) {
+  const maskId = useId();
   return (
     <svg
       viewBox="0 0 80 80"
@@ -10,13 +11,43 @@ export function IlhamMark({ className = '', stroke = 'currentColor', strokeWidth
       className={className}
       aria-hidden="true"
     >
-      {/* Continuous hand-drawn monogram inspired by amuleeuw.com's line mark */}
-      <path
-        d="M14 14 C13.5 30 13.5 52 14.5 64 C15 67 21 67 22 63 C23 50 24 31 24.5 18 C25 14 29 14 29.5 18 C30 33 29.5 50 30 62 C30.5 66 39 66 40 62 C41 51 42 35 43.5 24 C45 14 51 15 51 25 C51 34 52 43 56 44 C61 45 62 32 63.5 22 C65 14 69 16 69 25 C69 40 69.5 55 68 63 C66 68 58 67 57 60 C56 54 50 53 49 60 C48 67 40 67 39 60"
-        stroke={stroke}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <defs>
+        <mask id={maskId}>
+          <rect x="6" y="6" width="68" height="68" rx="12" fill="#ffffff" />
+          <text
+            x="40"
+            y="36.5"
+            textAnchor="middle"
+            fill="#000000"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontWeight="900"
+            fontSize="22.5"
+            letterSpacing="1.4"
+          >
+            ILH
+          </text>
+          <text
+            x="40"
+            y="60"
+            textAnchor="middle"
+            fill="#000000"
+            fontFamily="Arial, Helvetica, sans-serif"
+            fontWeight="900"
+            fontSize="22.5"
+            letterSpacing="1.4"
+          >
+            AM.
+          </text>
+        </mask>
+      </defs>
+      <rect
+        x="6"
+        y="6"
+        width="68"
+        height="68"
+        rx="12"
+        fill={color}
+        mask={`url(#${maskId})`}
       />
     </svg>
   );
