@@ -82,14 +82,13 @@ function buildJsonLd() {
         '@type': 'Person',
         '@id': `${BASE_URL}/#person`,
         name: 'Ilham Saputra',
-        alternateName: ['Ilham', 'ilhamsptr1'],
+        alternateName: ['Ilham'],
         url: BASE_URL,
         jobTitle: 'Creative Frontend Developer',
         description:
           'Ilham Saputra is a Creative Frontend Developer and Informatics student at Universitas Gunadarma specializing in React, Next.js, Three.js, and modern interactive web interfaces.',
         knowsAbout: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'Cloudflare Workers', 'UI/UX Design'],
         sameAs: [
-          'https://github.com/ilhamsptr1',
           'https://www.instagram.com/ilhammsptra_/',
           'https://www.tiktok.com/@ninetofive925',
         ],
@@ -164,7 +163,7 @@ export function generateSeoHtml() {
     },
 
     generateBundle() {
-      const llms = `# Ilham Saputra | Portfolio\n\nCreative Frontend Developer & Informatics student at Universitas Gunadarma\nWebsite: ${BASE_URL}\n\nProjects:\n${ILHAM_PROJECTS.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nContact:\nEmail: ilham0909saputraaa@gmail.com\nGitHub: https://github.com/ilhamsptr1\nInstagram: https://www.instagram.com/ilhammsptra_/\nTikTok: https://www.tiktok.com/@ninetofive925\n`;
+      const llms = `# Ilham Saputra | Portfolio\n\nCreative Frontend Developer & Informatics student at Universitas Gunadarma\nWebsite: ${BASE_URL}\n\nProjects:\n${ILHAM_PROJECTS.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nContact:\nEmail: ilham0909saputraaa@gmail.com\nInstagram: https://www.instagram.com/ilhammsptra_/\nTikTok: https://www.tiktok.com/@ninetofive925\n`;
       this.emitFile({
         type: 'asset',
         fileName: 'llms.txt',

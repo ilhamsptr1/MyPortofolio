@@ -7,8 +7,6 @@ export const PROFILE = {
   major: 'Informatics',
   location: 'Indonesia',
   email: 'ilham0909saputraaa@gmail.com',
-  github: 'https://github.com/ilhamsptr1',
-  githubHandle: '@ilhamsptr1',
   instagram: 'https://www.instagram.com/ilhammsptra_/',
   instagramHandle: '@ilhammsptra_',
   tiktok: 'https://www.tiktok.com/@ninetofive925',
@@ -267,20 +265,6 @@ export const INVENTORY_ITEMS = [
     summary:
       'Precision easing, micro-interactions, and responsive UI transitions that respect reduced-motion preferences.',
   },
-  {
-    id: 'github-profile',
-    category: 'Docs',
-    group: 'Repositories',
-    title: 'GitHub Open Repositories (@ilhamsptr1)',
-    source: 'github.com/ilhamsptr1 · Source Code',
-    date: 'Active',
-    url: 'https://github.com/ilhamsptr1',
-    badge: 'GH',
-    bg: '#1f2328',
-    fg: '#ffffff',
-    summary:
-      'Public repositories and commit history for Ilham Saputra web projects, experiments, and portfolio builds.',
-  },
 ];
 
 export const CONTACTS = [
@@ -292,15 +276,6 @@ export const CONTACTS = [
     href: 'mailto:ilham0909saputraaa@gmail.com',
     type: 'email',
     bg: '#c82000',
-  },
-  {
-    id: 'github',
-    letter: 'G',
-    name: 'GitHub',
-    handle: '@ilhamsptr1',
-    href: 'https://github.com/ilhamsptr1',
-    type: 'github',
-    bg: '#24292f',
   },
   {
     id: 'instagram',
@@ -339,7 +314,7 @@ export const PRIVACY_SECTIONS = [
   },
   {
     heading: 'External links and live previews',
-    body: 'Opening live project previews or clicking external social links (GitHub, Instagram, TikTok) connects directly to those respective domains. Each external platform operates under its own privacy terms.',
+    body: 'Opening live project previews or clicking external social links (Instagram, TikTok) connects directly to those respective domains. Each external platform operates under its own privacy terms.',
   },
   {
     heading: 'Contact',

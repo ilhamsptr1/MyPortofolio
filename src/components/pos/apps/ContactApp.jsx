@@ -43,7 +43,7 @@ function downloadVCard() {
     `ORG:${PROFILE.campus}`,
     `EMAIL;TYPE=INTERNET:${PROFILE.email}`,
     `URL:${PROFILE.domain}`,
-    `NOTE:GitHub ${PROFILE.github} | Instagram ${PROFILE.instagram} | TikTok ${PROFILE.tiktok}`,
+    `NOTE:Instagram ${PROFILE.instagram} | TikTok ${PROFILE.tiktok}`,
     'END:VCARD',
   ].join('\r\n');
 
