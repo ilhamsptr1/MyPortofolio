@@ -2636,6 +2636,8 @@ html.has-hand-cursor * {
 }
 
 .pos-win-btn.is-primary:hover:not(:disabled) {
+  background: var(--s-accent);
+  color: var(--s-on-accent);
   filter: brightness(1.08);
 }
 
