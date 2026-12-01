@@ -33,26 +33,8 @@ export default function PosShell({
 
   return (
     <div className={`pos-stage ${paletteClass} ${reducedMotion ? 'pos-rm' : ''}`}>
-      {/* Studio Olive Backdrop (Desktop) & Desk Resume Backdrop (Mobile) */}
+      {/* Studio Olive Backdrop */}
       <div className="pos-wall" aria-hidden="true" />
-      <div className="pos-mobile-desk" aria-hidden="true">
-        <div className="pos-desk-paper">
-          <div className="pos-desk-col">
-            <strong>Ilham Saputra</strong>
-            <span>Informatics Engineering</span>
-            <span>Universitas Gunadarma · Informatics</span>
-            <span>React · Next.js · Three.js · Tailwind</span>
-            <span>Cloudflare Workers · GSAP · Vite</span>
-          </div>
-          <div className="pos-desk-col">
-            <strong>Shipped Systems</strong>
-            <span>IMovie · IMusic · ITube</span>
-            <span>AI News Analyzer · i-Photo Booth</span>
-            <span>Prediksi Bola · Laporan Keuangan</span>
-            <span>ilhammsptr.web.id · Indonesia</span>
-          </div>
-        </div>
-      </div>
 
       {/* Floating Top-Left Home Mark Button */}
       <button

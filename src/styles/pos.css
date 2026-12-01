@@ -17,11 +17,12 @@ body,
   padding: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
   font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #000000;
+  background: #c4c170;
   color: #141414;
 }
 
@@ -260,10 +261,6 @@ html.has-hand-cursor * {
   z-index: 0;
   background:
     radial-gradient(ellipse 75% 70% at 50% 42%, #cfcc7b 0%, #c4c170 55%, #b5b262 100%);
-}
-
-.pos-mobile-desk {
-  display: none;
 }
 
 /* Floating top-left Home mark button */
@@ -2613,45 +2610,26 @@ html.has-hand-cursor * {
 }
 
 @media (max-width: 767px) {
-  /* Mobile desk/resume textured backdrop like 20_mobile_home.png */
+  html,
+  body,
+  #root {
+    background: #3d3a2c;
+  }
+
+  /* Clean dark olive studio backdrop without stray edges behind the handheld bezel */
   .pos-wall {
-    background: linear-gradient(160deg, #4b4735 0%, #3a372a 100%);
-  }
-
-  .pos-mobile-desk {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 16px;
-    pointer-events: none;
-    overflow: hidden;
-  }
-
-  .pos-desk-paper {
-    width: 118%;
-    min-height: 76%;
-    background: #d8d4c8;
-    color: rgba(20, 20, 20, 0.45);
-    transform: rotate(-1.4deg);
-    padding: 28px 22px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    line-height: 1.8;
-    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
-  }
-
-  .pos-desk-col {
-    display: flex;
-    flex-direction: column;
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 25%, #55513d 0%, #3d3a2c 62%, #2c2a20 100%);
   }
 
   .pos-float-home {
-    top: 10px;
-    left: 14px;
+    top: max(8px, env(safe-area-inset-top));
+    left: 12px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .pos-float-home-box {
@@ -2666,15 +2644,15 @@ html.has-hand-cursor * {
   }
 
   .pos-float-mute {
-    top: 10px;
-    right: 14px;
+    top: max(8px, env(safe-area-inset-top));
+    right: 12px;
     bottom: auto;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
   .pos-hardware-wrap {
-    padding: 58px 14px 16px;
+    padding: max(58px, calc(env(safe-area-inset-top) + 52px)) 14px max(16px, env(safe-area-inset-bottom));
   }
 
   /* Handheld Speed-Point Terminal */
@@ -2683,12 +2661,12 @@ html.has-hand-cursor * {
     max-width: 410px;
     height: 100%;
     max-height: 770px;
-    border-radius: 30px;
+    border-radius: 28px;
     background: linear-gradient(175deg, #252628 0%, #151618 45%, #111214 100%);
-    padding: 0 12px 18px;
+    padding: 0 10px 12px;
     box-shadow:
       inset 0 1px 1px rgba(255, 255, 255, 0.14),
-      0 22px 44px rgba(0, 0, 0, 0.55);
+      0 20px 42px rgba(0, 0, 0, 0.52);
   }
 
   .pos-mobile-cap {
@@ -2717,11 +2695,16 @@ html.has-hand-cursor * {
 
   .pos-bezel {
     padding: 0;
-    border-radius: 10px;
+    border-radius: 16px;
     background: #0d0e10;
     box-shadow: none;
+    overflow: hidden;
     flex: 1 1 auto;
     min-height: 0;
+  }
+
+  .pos-screen {
+    border-radius: 16px;
   }
 
   .pos-card-reader,
