@@ -2,7 +2,7 @@ export const PROFILE = {
   name: 'Ilham Saputra',
   handle: 'ilhammsptr.web.id',
   domain: 'https://ilhammsptr.web.id',
-  role: 'Creative Frontend Developer',
+  role: 'Informatics Engineering',
   campus: 'Universitas Gunadarma',
   major: 'Informatics',
   location: 'Indonesia',
@@ -298,7 +298,7 @@ export const CONTACTS = [
 ];
 
 export const ABOUT_PARAGRAPHS = [
-  'I am Ilham Saputra, a creative frontend developer and Informatics student based in Indonesia, focused on building fast, interactive web applications and memorable digital interfaces.',
+  'I am Ilham Saputra, an Informatics Engineering student based in Indonesia, focused on building fast, interactive web applications and memorable digital interfaces.',
   'Currently studying Informatics at Universitas Gunadarma, I craft production web experiences using React, Next.js, TypeScript, Tailwind CSS, Three.js, GSAP, and Cloudflare Workers edge infrastructure.',
   'Across 11 live web apps spanning media platforms (IMovie, IMusic, ITube), AI tools (AI News Analyzer, ConvertHub), interactive utilities (i-Photo Booth, Aplikasi Cuaca), and analytics dashboards (Prediksi Bola, Laporan Keuangan), I focus on clean interaction design and reliable performance.',
 ];

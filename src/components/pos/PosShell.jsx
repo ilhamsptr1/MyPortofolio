@@ -39,7 +39,7 @@ export default function PosShell({
         <div className="pos-desk-paper">
           <div className="pos-desk-col">
             <strong>Ilham Saputra</strong>
-            <span>Creative Frontend Developer</span>
+            <span>Informatics Engineering</span>
             <span>Universitas Gunadarma · Informatics</span>
             <span>React · Next.js · Three.js · Tailwind</span>
             <span>Cloudflare Workers · GSAP · Vite</span>

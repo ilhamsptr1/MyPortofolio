@@ -22,7 +22,7 @@ export const TRANSLATIONS = {
       enter: 'Press HERE to enter website',
     },
     home: {
-      bannerRole: 'ILHAM SAPUTRA · FRONTEND DEVELOPER · INDONESIA',
+      bannerRole: 'ILHAM SAPUTRA · INFORMATICS ENGINEERING · INDONESIA',
       bannerThanks: 'THANK YOU FOR VISITING',
       toastTitle: 'Everything here is an app',
       toastBody: 'Pick projects to print a receipt, explore the 3D studio, or view Resume & Contact.',
@@ -51,7 +51,7 @@ export const TRANSLATIONS = {
       selectPrompt: 'Select a project',
       viewBtn: (n) => `View ${n} ${n === 1 ? 'project' : 'projects'}`,
       quickOpen: 'Open',
-      receiptLoc: 'INDONESIA · FRONTEND DEVELOPER',
+      receiptLoc: 'INDONESIA · INFORMATICS ENGINEERING',
       receiptNo: 'RECEIPT NO.',
       livePreview: 'Live preview',
       visitSite: 'Visit site ↗',
@@ -83,7 +83,7 @@ export const TRANSLATIONS = {
     },
     resume: {
       badge: 'RESUME · 2026',
-      role: 'Creative Frontend Developer · Informatics Student',
+      role: 'Informatics Engineering · Universitas Gunadarma',
       downloadPdf: 'Download CV (PDF)',
       openContact: 'Contact Ilham',
       eduTitle: 'Education',
@@ -98,7 +98,7 @@ export const TRANSLATIONS = {
     },
     about: {
       paragraphs: [
-        'I am Ilham Saputra, a creative frontend developer and Informatics student based in Indonesia, focused on building fast, interactive web applications and memorable digital interfaces.',
+        'I am Ilham Saputra, an Informatics Engineering student based in Indonesia, focused on building fast, interactive web applications and memorable digital interfaces.',
         'Currently studying Informatics at Universitas Gunadarma, I craft production web experiences using React, Next.js, TypeScript, Tailwind CSS, Three.js, GSAP, and Cloudflare Workers edge infrastructure.',
         'Across 11 live web apps spanning media platforms (IMovie, IMusic, ITube), AI tools (AI News Analyzer, ConvertHub), interactive utilities (i-Photo Booth, Aplikasi Cuaca), and analytics dashboards (Prediksi Bola, Laporan Keuangan), I focus on clean interaction design and reliable performance.',
       ],
@@ -109,7 +109,7 @@ export const TRANSLATIONS = {
     },
     contact: {
       search: 'Search',
-      myCardSub: 'My card · Creative Frontend Developer · Indonesia',
+      myCardSub: 'My card · Informatics Engineering · Indonesia',
       backContacts: '‹ Contacts',
       email: 'Email',
       copyEmail: 'Copy Email',
@@ -192,7 +192,7 @@ export const TRANSLATIONS = {
       enter: 'Tekan DI SINI untuk masuk website',
     },
     home: {
-      bannerRole: 'ILHAM SAPUTRA · FRONTEND DEVELOPER · INDONESIA',
+      bannerRole: 'ILHAM SAPUTRA · INFORMATICS ENGINEERING · INDONESIA',
       bannerThanks: 'TERIMA KASIH SUDAH BERKUNJUNG',
       toastTitle: 'Semua ikon di sini adalah aplikasi',
       toastBody: 'Pilih proyek untuk cetak struk, jelajahi ruang 3D, atau lihat CV & Kontak.',
@@ -221,7 +221,7 @@ export const TRANSLATIONS = {
       selectPrompt: 'Pilih proyek dulu',
       viewBtn: (n) => `Lihat ${n} proyek`,
       quickOpen: 'Buka',
-      receiptLoc: 'INDONESIA · FRONTEND DEVELOPER',
+      receiptLoc: 'INDONESIA · INFORMATICS ENGINEERING',
       receiptNo: 'NO. STRUK',
       livePreview: 'Pratinjau langsung',
       visitSite: 'Kunjungi web ↗',
@@ -253,7 +253,7 @@ export const TRANSLATIONS = {
     },
     resume: {
       badge: 'RESUME · 2026',
-      role: 'Creative Frontend Developer · Mahasiswa Informatika',
+      role: 'Informatics Engineering · Universitas Gunadarma',
       downloadPdf: 'Unduh CV (PDF)',
       openContact: 'Hubungi Ilham',
       eduTitle: 'Pendidikan',
@@ -268,7 +268,7 @@ export const TRANSLATIONS = {
     },
     about: {
       paragraphs: [
-        'Saya Ilham Saputra, seorang creative frontend developer dan mahasiswa Informatika asal Indonesia yang fokus membangun aplikasi web cepat, interaktif, dan antarmuka digital yang berkesan.',
+        'Saya Ilham Saputra, mahasiswa Informatics Engineering asal Indonesia yang fokus membangun aplikasi web cepat, interaktif, dan antarmuka digital yang berkesan.',
         'Saat ini menempuh studi Teknik Informatika di Universitas Gunadarma sambil mengembangkan aplikasi web produksi menggunakan React, Next.js, TypeScript, Tailwind CSS, Three.js, GSAP, dan infrastruktur edge Cloudflare Workers.',
         'Dari 11 aplikasi web aktif meliputi platform media (IMovie, IMusic, ITube), perangkat AI (AI News Analyzer, ConvertHub), utilitas interaktif (i-Photo Booth, Aplikasi Cuaca), hingga dashboard analitik (Prediksi Bola, Laporan Keuangan), saya mengutamakan interaksi yang rapi dan performa stabil.',
       ],
@@ -279,7 +279,7 @@ export const TRANSLATIONS = {
     },
     contact: {
       search: 'Cari kontak',
-      myCardSub: 'Kartu saya · Creative Frontend Developer · Indonesia',
+      myCardSub: 'Kartu saya · Informatics Engineering · Indonesia',
       backContacts: '‹ Kontak',
       email: 'Email',
       copyEmail: 'Salin Email',

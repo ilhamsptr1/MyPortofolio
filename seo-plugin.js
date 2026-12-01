@@ -84,9 +84,9 @@ function buildJsonLd() {
         name: 'Ilham Saputra',
         alternateName: ['Ilham'],
         url: BASE_URL,
-        jobTitle: 'Creative Frontend Developer',
+        jobTitle: 'Informatics Engineering',
         description:
-          'Ilham Saputra is a Creative Frontend Developer and Informatics student at Universitas Gunadarma specializing in React, Next.js, Three.js, and modern interactive web interfaces.',
+          'Ilham Saputra is an Informatics Engineering student at Universitas Gunadarma specializing in React, Next.js, Three.js, and modern interactive web interfaces.',
         knowsAbout: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'Tailwind CSS', 'Three.js', 'GSAP', 'Cloudflare Workers', 'UI/UX Design'],
         sameAs: [
           'https://www.instagram.com/ilhammsptra_/',
@@ -97,7 +97,7 @@ function buildJsonLd() {
         '@type': 'WebSite',
         '@id': `${BASE_URL}/#website`,
         url: BASE_URL,
-        name: 'Ilham Saputra | Creative Frontend Developer Portfolio',
+        name: 'Ilham Saputra | Informatics Engineering Portfolio',
         description: 'Interactive POS developer portfolio by Ilham Saputra showcasing 11 live web apps, 3D space, inventory, and contact.',
         publisher: {
           '@id': `${BASE_URL}/#person`,
@@ -132,7 +132,7 @@ export function generateSeoHtml() {
     transformIndexHtml(html) {
       const siteTitle = 'Home | Ilham Saputra';
       const siteDescription =
-        'Interactive POS developer portfolio by Ilham Saputra. Creative Frontend Developer and Informatics student at Universitas Gunadarma showcasing 11 live web apps, 3D space, tools, and contact.';
+        'Interactive POS portfolio by Ilham Saputra. Informatics Engineering student at Universitas Gunadarma showcasing 11 live web apps, 3D space, tools, and contact.';
 
       let seoHtml = `<div id="seo-content" class="sr-only-seo">\n`;
       seoHtml += `  <p>${siteTitle}: ${siteDescription}</p>\n`;
@@ -163,7 +163,7 @@ export function generateSeoHtml() {
     },
 
     generateBundle() {
-      const llms = `# Ilham Saputra | Portfolio\n\nCreative Frontend Developer & Informatics student at Universitas Gunadarma\nWebsite: ${BASE_URL}\n\nProjects:\n${ILHAM_PROJECTS.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nContact:\nEmail: ilham0909saputraaa@gmail.com\nInstagram: https://www.instagram.com/ilhammsptra_/\nTikTok: https://www.tiktok.com/@ninetofive925\n`;
+      const llms = `# Ilham Saputra | Portfolio\n\nInformatics Engineering at Universitas Gunadarma\nWebsite: ${BASE_URL}\n\nProjects:\n${ILHAM_PROJECTS.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nContact:\nEmail: ilham0909saputraaa@gmail.com\nInstagram: https://www.instagram.com/ilhammsptra_/\nTikTok: https://www.tiktok.com/@ninetofive925\n`;
       this.emitFile({
         type: 'asset',
         fileName: 'llms.txt',
