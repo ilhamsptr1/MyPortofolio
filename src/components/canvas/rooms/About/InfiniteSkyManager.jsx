@@ -421,8 +421,8 @@ const AWARDS_DATA = {
         items: [
             { label: 'IMovie — Streaming Portal', date: '2026', image: '/textures/gallery/project_9_painted.webp', url: 'https://imovie.web.id/' },
             { label: 'IMusic — Hi-Fi Music App', date: '2026', image: '/textures/gallery/project_10_painted.webp', url: 'https://imusic.web.id/' },
-            { label: 'ConvertHub — File Suite', date: '2026', image: '/textures/gallery/project_8_painted.webp', url: 'https://ilham-converthub.netlify.app/' },
-            { label: 'AI News Analyzer — NLP', date: '2026', image: '/textures/gallery/project_7_painted.webp', url: 'https://ilham-ainewsanalyzer.netlify.app/' },
+            { label: 'ConvertHub — File Suite', date: '2026', image: '/textures/gallery/project_8_painted.webp', url: 'https://ilham-converthub.ilhamsptr.workers.dev/' },
+            { label: 'AI News Analyzer — NLP', date: '2026', image: '/textures/gallery/project_7_painted.webp', url: 'https://ilham-ainewsanalyzer.ilhamsptr.workers.dev/' },
         ],
         platformConfig: {
             label: 'FEATURED',
@@ -435,10 +435,10 @@ const AWARDS_DATA = {
         layout: 'certificate_grid',
         title: 'Interactive App Highlights',
         items: [
-            { label: 'i-Photo Booth — WebRTC', date: '2025', image: '/textures/gallery/project_1_painted.webp', url: 'https://ilham-photobooth.netlify.app/' },
-            { label: 'Prediksi Bola — Live Stats', date: '2025', image: '/textures/gallery/project_2_painted.webp', url: 'https://ilham-prediksibola.netlify.app/' },
-            { label: 'Laporan Keuangan — Finance', date: '2025', image: '/textures/gallery/project_3_painted.webp', url: 'https://ilham-laporankeuangan.netlify.app/' },
-            { label: 'i-Rating — Movie Reviews', date: '2025', image: '/textures/gallery/project_6_painted.webp', url: 'https://ilham-irating.netlify.app/' }
+            { label: 'i-Photo Booth — WebRTC', date: '2025', image: '/textures/gallery/project_1_painted.webp', url: 'https://ilham-photobooth.ilhamsptr.workers.dev/' },
+            { label: 'Prediksi Bola — Live Stats', date: '2025', image: '/textures/gallery/project_2_painted.webp', url: 'https://ilham-prediksibola.ilhamsptr.workers.dev/' },
+            { label: 'Laporan Keuangan — Finance', date: '2025', image: '/textures/gallery/project_3_painted.webp', url: 'https://ilham-laporankeuangan.ilhamsptr.workers.dev/' },
+            { label: 'i-Rating — Movie Reviews', date: '2025', image: '/textures/gallery/project_6_painted.webp', url: 'https://ilham-irating.ilhamsptr.workers.dev/' }
         ],
         platformConfig: {
             label: 'PROJECT',

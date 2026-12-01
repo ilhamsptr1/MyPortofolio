@@ -9,19 +9,19 @@ const ILHAM_PROJECTS = [
     {
         name: 'i-Photo Booth',
         description: 'A fun and interactive web-based photo booth application with real-time filters and sharing capabilities.',
-        url: 'https://ilham-photobooth.netlify.app/',
+        url: 'https://ilham-photobooth.ilhamsptr.workers.dev/',
         tags: 'React, Webcam API, Tailwind CSS'
     },
     {
         name: 'Prediksi Bola',
         description: 'A football match prediction platform with live scores and statistics.',
-        url: 'https://ilham-prediksibola.netlify.app/',
+        url: 'https://ilham-prediksibola.ilhamsptr.workers.dev/',
         tags: 'Next.js, API, Sports'
     },
     {
         name: 'Laporan Keuangan',
         description: 'Financial reporting dashboard to manage expenses and track revenue effectively.',
-        url: 'https://ilham-laporankeuangan.netlify.app/',
+        url: 'https://ilham-laporankeuangan.ilhamsptr.workers.dev/',
         tags: 'React, Dashboard, Finance'
     },
     {
@@ -39,19 +39,19 @@ const ILHAM_PROJECTS = [
     {
         name: 'i-Rating',
         description: 'A universal feedback and rating system widget that can be embedded in any application.',
-        url: 'https://ilham-irating.netlify.app/',
+        url: 'https://ilham-irating.ilhamsptr.workers.dev/',
         tags: 'React, UI/UX, Feedback'
     },
     {
         name: 'AI News Analyzer',
         description: 'Analyze news articles using AI — sentiment analysis, named entity recognition, NLP, and automated summarization.',
-        url: 'https://ilham-ainewsanalyzer.netlify.app/',
+        url: 'https://ilham-ainewsanalyzer.ilhamsptr.workers.dev/',
         tags: 'React, AI / NLP, Vite, Sentiment'
     },
     {
         name: 'ConvertHub',
         description: 'Fast, secure, AI-powered file conversion tool. Everything you need to manage your documents and media instantly.',
-        url: 'https://ilham-converthub.netlify.app/',
+        url: 'https://ilham-converthub.ilhamsptr.workers.dev/',
         tags: 'Next.js, AI, Tools'
     },
     {

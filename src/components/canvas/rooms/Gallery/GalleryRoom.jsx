@@ -40,7 +40,7 @@ const FALLBACK_PROJECTS = [
         title: 'I-PHOTO BOOTH',
         front: '/textures/gallery/project_1.webp',
         painted: '/textures/gallery/project_1_painted.webp',
-        url: 'https://ilham-photobooth.netlify.app/',
+        url: 'https://ilham-photobooth.ilhamsptr.workers.dev/',
         description: 'Interactive web-based photo booth application featuring live camera capture, custom photo strips, retro filters, and instant downloads.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -49,7 +49,7 @@ const FALLBACK_PROJECTS = [
         title: 'PREDIKSI BOLA',
         front: '/textures/gallery/project_2.webp',
         painted: '/textures/gallery/project_2_painted.webp',
-        url: 'https://ilham-prediksibola.netlify.app/',
+        url: 'https://ilham-prediksibola.ilhamsptr.workers.dev/',
         description: 'Comprehensive football match prediction platform with live match schedules, team statistics, Head-to-Head analytics, and score forecasts.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -58,7 +58,7 @@ const FALLBACK_PROJECTS = [
         title: 'LAPORAN KEUANGAN',
         front: '/textures/gallery/project_3.webp',
         painted: '/textures/gallery/project_3_painted.webp',
-        url: 'https://ilham-laporankeuangan.netlify.app/',
+        url: 'https://ilham-laporankeuangan.ilhamsptr.workers.dev/',
         description: 'Clean financial reporting dashboard designed to record income and expenses, calculate cash balance, and provide clear financial insights.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/csslogo.webp']
     },
@@ -85,7 +85,7 @@ const FALLBACK_PROJECTS = [
         title: 'I-RATING',
         front: '/textures/gallery/project_6.webp',
         painted: '/textures/gallery/project_6_painted.webp',
-        url: 'https://ilham-irating.netlify.app/',
+        url: 'https://ilham-irating.ilhamsptr.workers.dev/',
         description: 'Modular user feedback and review system with interactive star ratings, comment moderation, and real-time rating distribution.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -94,7 +94,7 @@ const FALLBACK_PROJECTS = [
         title: 'AI NEWS ANALYZER',
         front: '/textures/gallery/project_7.webp',
         painted: '/textures/gallery/project_7_painted.webp',
-        url: 'https://ilham-ainewsanalyzer.netlify.app/',
+        url: 'https://ilham-ainewsanalyzer.ilhamsptr.workers.dev/',
         description: 'Intelligent news aggregator powered by AI NLP for instant article summarization, sentiment classification, and key entity extraction.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
@@ -103,7 +103,7 @@ const FALLBACK_PROJECTS = [
         title: 'CONVERTHUB',
         front: '/textures/gallery/project_8.webp',
         painted: '/textures/gallery/project_8_painted.webp',
-        url: 'https://ilham-converthub.netlify.app/',
+        url: 'https://ilham-converthub.ilhamsptr.workers.dev/',
         description: 'All-in-one file converter and utility suite offering fast client-side format conversions for images, documents, and currency.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
     },
