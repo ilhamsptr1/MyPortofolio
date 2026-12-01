@@ -24,9 +24,14 @@ export default function HomeApp({
   showToast,
   onDismissToast,
   onOpenApp,
+  music,
+  sound,
   t,
 }) {
   const dark = theme === 'dark';
+  const progressPct = music?.duration
+    ? Math.min(100, Math.max(0, (music.currentTime / music.duration) * 100))
+    : 0;
 
   const apps = [
     {
@@ -122,7 +127,7 @@ export default function HomeApp({
         </div>
       </div>
 
-      {/* Symmetrical 8-app POS Launcher Grid (4x2 Desktop, balanced on Mobile) */}
+      {/* Symmetrical 16-app POS Launcher Grid (4x4 Desktop & Mobile) */}
       <div className="pos-grid" role="list" aria-label="Portfolio apps">
         {apps.map((app) => (
           <button
@@ -137,6 +142,77 @@ export default function HomeApp({
           </button>
         ))}
       </div>
+
+      {/* Compact OS-Level Now Playing Mini-Bar */}
+      {music && (
+        <div
+          className={`pos-now-bar ${music.isPlaying ? 'is-playing' : ''}`}
+          role="region"
+          aria-label="Now Playing"
+        >
+          <div className="pos-now-progress" aria-hidden="true">
+            <span style={{ width: `${progressPct}%` }} />
+          </div>
+
+          <button
+            type="button"
+            className="pos-now-info"
+            onClick={() => onOpenApp('player')}
+            title={t.titles.player}
+          >
+            <span className="pos-now-eq" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="pos-now-text">
+              <strong>{music.activeTrack.title}</strong>
+              <span>
+                {music.isLoading
+                  ? t.win.player.loading
+                  : `${music.activeTrack.artist} · ${music.isPlaying ? t.win.player.playing : t.win.player.playlist}`}
+              </span>
+            </span>
+          </button>
+
+          <div className="pos-now-controls">
+            <button
+              type="button"
+              className="pos-now-btn"
+              onClick={() => {
+                sound.tap();
+                music.stepTrack(-1);
+              }}
+              aria-label="Previous track"
+            >
+              ⏮
+            </button>
+            <button
+              type="button"
+              className="pos-now-btn is-play"
+              disabled={music.isLoading}
+              onClick={() => {
+                sound.tap();
+                music.togglePlay();
+              }}
+              aria-label={music.isPlaying ? 'Pause' : 'Play'}
+            >
+              {music.isPlaying ? '❚❚' : '▶'}
+            </button>
+            <button
+              type="button"
+              className="pos-now-btn"
+              onClick={() => {
+                sound.tap();
+                music.stepTrack(1);
+              }}
+              aria-label="Next track"
+            >
+              ⏭
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Non-overlapping bottom frosted toast notification */}
       {showToast && (

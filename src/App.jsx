@@ -22,6 +22,7 @@ import SystemApp from './components/pos/apps/SystemApp';
 import TerminalApp from './components/pos/apps/TerminalApp';
 import ThreeDApp from './components/pos/apps/ThreeDApp';
 import { TRANSLATIONS } from './data/i18n';
+import { useGlobalMusicPlayer } from './hooks/useGlobalMusicPlayer';
 import { createSoundPlayer } from './utils/posSound';
 
 const Portfolio3DSpace = lazy(() => import('./components/pos/apps/Portfolio3DSpace'));
@@ -122,6 +123,7 @@ export default function App() {
   const soundGateRef = useRef(true);
   soundGateRef.current = soundEnabled && !muted;
   const sound = useMemo(() => createSoundPlayer(() => soundGateRef.current), []);
+  const music = useGlobalMusicPlayer(muted || !soundEnabled);
 
   // Auto-dismiss welcome toast smoothly after 6.5s once booted
   useEffect(() => {
@@ -367,6 +369,7 @@ export default function App() {
       case 'player':
         return (
           <MediaPlayerApp
+            music={music}
             sound={sound}
             muted={muted || !soundEnabled}
             reducedMotion={reducedMotion}
@@ -402,6 +405,8 @@ export default function App() {
               setShowToast(false);
             }}
             onOpenApp={handleOpenApp}
+            music={music}
+            sound={sound}
             t={t}
           />
         );
@@ -425,12 +430,16 @@ export default function App() {
 
       <PosShell
         title={t.titles[activeApp] || t.titles.home}
+        activeApp={activeApp}
         theme={theme}
         reducedMotion={reducedMotion}
         muted={muted || !soundEnabled}
         onToggleMute={handleToggleMute}
         onBack={handleBack}
         onHome={handleHome}
+        onOpenApp={handleOpenApp}
+        music={music}
+        sound={sound}
         canGoBack={activeApp !== 'home' || Boolean(subView)}
         isBootingMark={bootMarkActive}
         t={t}

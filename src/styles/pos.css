@@ -428,6 +428,72 @@ html.has-hand-cursor * {
 
 .pos-status-clock {
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pos-status-music {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(320px, 56vw);
+  background: var(--s-panel);
+  border: 1px solid var(--s-line);
+  border-radius: 999px;
+  padding: 1px 4px 1px 8px;
+  height: 22px;
+}
+
+.pos-status-music-open {
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pos-status-dot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--s-muted);
+}
+
+.pos-status-dot.is-live {
+  background: var(--s-accent);
+  animation: posEqPulse 1.1s ease-in-out infinite;
+}
+
+.pos-status-track {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pos-status-music-btn {
+  flex: 0 0 auto;
+  border: 0;
+  background: var(--s-fg);
+  color: var(--s-bg);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 8.5px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes posEqPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
 }
 
 .pos-title-bar {
@@ -540,10 +606,10 @@ html.has-hand-cursor * {
 .pos-home {
   position: absolute;
   inset: 0;
-  padding: 14px 22px 14px;
+  padding: 12px 22px 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   overflow-y: auto;
   animation: posHomeIn 260ms ease both;
 }
@@ -622,7 +688,7 @@ html.has-hand-cursor * {
 .pos-banner {
   flex: 0 0 auto;
   width: 100%;
-  min-height: 98px;
+  min-height: 82px;
   border-radius: 14px;
   overflow: hidden;
   background:
@@ -637,13 +703,13 @@ html.has-hand-cursor * {
 
 .pos-banner-paper {
   text-align: center;
-  padding: 12px 18px;
+  padding: 10px 16px;
   color: #141414;
 }
 
 .pos-banner-title {
   font-family: 'VT323', 'JetBrains Mono', ui-monospace, monospace;
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(26px, 3.2vw, 38px);
   line-height: 0.94;
   letter-spacing: 0.05em;
   color: #141414;
@@ -651,19 +717,19 @@ html.has-hand-cursor * {
 
 .pos-banner-role {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: clamp(10px, 1.05vw, 11.5px);
+  font-size: clamp(9.5px, 1vw, 11px);
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #3d3d3a;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .pos-banner-sub {
   font-family: 'VT323', 'JetBrains Mono', ui-monospace, monospace;
-  font-size: clamp(16px, 1.7vw, 21px);
+  font-size: clamp(15px, 1.6vw, 19px);
   letter-spacing: 0.07em;
   color: #2b2b29;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 /* Symmetrical 16-app launcher grid (4x4 desktop & mobile) */
@@ -673,8 +739,153 @@ html.has-hand-cursor * {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-content: start;
   justify-items: center;
-  gap: 12px 14px;
-  padding: 2px 6px 12px;
+  gap: 8px 14px;
+  padding: 2px 6px 4px;
+}
+
+/* Compact Home Now Playing Mini-Bar */
+.pos-now-bar {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--s-line);
+  background: var(--s-panel);
+  overflow: hidden;
+}
+
+.pos-now-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: var(--s-tile);
+}
+
+.pos-now-progress > span {
+  display: block;
+  height: 100%;
+  background: var(--s-accent);
+  transition: width 240ms linear;
+}
+
+.pos-now-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.pos-now-eq {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #141414;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2.5px;
+  padding: 6px 5px;
+}
+
+.pos-now-eq i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  border-radius: 1px;
+  background: #4ade80;
+}
+
+.pos-now-bar.is-playing .pos-now-eq i:nth-child(1) {
+  animation: posMiniEq 0.72s ease-in-out infinite;
+}
+
+.pos-now-bar.is-playing .pos-now-eq i:nth-child(2) {
+  animation: posMiniEq 0.54s ease-in-out 0.16s infinite;
+  background: #eab308;
+}
+
+.pos-now-bar.is-playing .pos-now-eq i:nth-child(3) {
+  animation: posMiniEq 0.66s ease-in-out 0.08s infinite;
+  background: #ef4444;
+}
+
+@keyframes posMiniEq {
+  0%, 100% { height: 4px; }
+  50% { height: 15px; }
+}
+
+.pos-now-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-now-text strong {
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pos-now-text span {
+  font-size: 11px;
+  color: var(--s-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pos-now-controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pos-now-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--s-line);
+  background: var(--s-bg);
+  color: var(--s-fg);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pos-now-btn:hover:not(:disabled) {
+  background: var(--s-tile);
+}
+
+.pos-now-btn.is-play {
+  width: 36px;
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  border-color: var(--s-accent);
+}
+
+.pos-now-btn.is-play:hover:not(:disabled) {
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  filter: brightness(1.08);
 }
 
 .pos-tile {
@@ -3798,16 +4009,16 @@ html.has-hand-cursor * {
   }
 
   .pos-home {
-    padding: 10px 10px 12px;
-    gap: 10px;
+    padding: 8px 10px 10px;
+    gap: 8px;
   }
 
   .pos-banner {
-    min-height: 80px;
+    min-height: 74px;
   }
 
   .pos-banner-paper {
-    padding: 10px 8px;
+    padding: 8px 8px;
   }
 
   .pos-banner-role {
@@ -3818,8 +4029,26 @@ html.has-hand-cursor * {
   /* Symmetrical 4x4 icon grid on mobile too (zero lonely orphan icon!) */
   .pos-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px 6px;
-    padding: 2px 0 10px;
+    gap: 8px 6px;
+    padding: 2px 0 4px;
+  }
+
+  .pos-now-bar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .pos-now-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pos-now-btn.is-play {
+    width: 38px;
+  }
+
+  .pos-status-music {
+    max-width: 158px;
   }
 
   .pos-tile {

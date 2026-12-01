@@ -11,12 +11,16 @@ function formatClock(date) {
 
 export default function PosShell({
   title,
+  activeApp,
   theme,
   reducedMotion,
   muted,
   onToggleMute,
   onBack,
   onHome,
+  onOpenApp,
+  music,
+  sound,
   canGoBack,
   isBootingMark,
   t,
@@ -102,6 +106,37 @@ export default function PosShell({
               {/* Top Status Bar */}
               <div className="pos-status-bar">
                 <span className="pos-status-clock">{clock}</span>
+
+                {music &&
+                  (music.isPlaying || music.currentTime > 0) &&
+                  activeApp !== 'home' &&
+                  activeApp !== 'player' && (
+                    <div className="pos-status-music" role="region" aria-label="Background music">
+                      <button
+                        type="button"
+                        className="pos-status-music-open"
+                        onClick={() => onOpenApp('player')}
+                        title={t.titles.player}
+                      >
+                        <span className={`pos-status-dot ${music.isPlaying ? 'is-live' : ''}`} aria-hidden="true" />
+                        <span className="pos-status-track">
+                          {music.activeTrack.title} · {music.activeTrack.artist}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="pos-status-music-btn"
+                        onClick={() => {
+                          sound?.tap();
+                          music.togglePlay();
+                        }}
+                        aria-label={music.isPlaying ? 'Pause music' : 'Resume music'}
+                      >
+                        {music.isPlaying ? '❚❚' : '▶'}
+                      </button>
+                    </div>
+                  )}
+
                 <span className="pos-status-wifi" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                     <path d="M12 18.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5Zm-4.95-2.6a7 7 0 0 1 9.9 0l-1.5 1.5a4.9 4.9 0 0 0-6.9 0l-1.5-1.5Zm-3.2-3.2a11.5 11.5 0 0 1 16.3 0l-1.5 1.5a9.4 9.4 0 0 0-13.3 0l-1.5-1.5Zm-3.1-3.1a16 16 0 0 1 22.5 0l-1.5 1.5a13.9 13.9 0 0 0-19.5 0l-1.5-1.5Z" />
