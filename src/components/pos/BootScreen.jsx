@@ -68,7 +68,7 @@ export default function BootScreen({ onEnter, reducedMotion, t }) {
             </div>
             <div className="pos-boot-row">
               <span>{t.boot.appsCount}</span>
-              <span>8</span>
+              <span>16</span>
             </div>
             <div className="pos-boot-row">
               <span>{t.boot.campus}</span>

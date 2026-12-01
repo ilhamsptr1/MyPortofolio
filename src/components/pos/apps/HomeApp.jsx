@@ -1,11 +1,19 @@
 import {
   AboutIcon,
+  CalcIcon,
   ContactIcon,
+  FilesIcon,
+  GamesIcon,
   InventoryIcon,
+  NotesIcon,
+  PaintIcon,
+  PlayerIcon,
   PrivacyIcon,
   ProjectsIcon,
   ResumeIcon,
   SettingsIcon,
+  SystemIcon,
+  TerminalIcon,
   ThreeDIcon,
 } from '../AppIcons';
 import { PROFILE } from '../../../data/portfolioData';
@@ -60,6 +68,46 @@ export default function HomeApp({
       id: 'settings',
       label: t.home.apps.settings,
       icon: <SettingsIcon dark={dark} />,
+    },
+    {
+      id: 'terminal',
+      label: t.home.apps.terminal,
+      icon: <TerminalIcon dark={dark} />,
+    },
+    {
+      id: 'paint',
+      label: t.home.apps.paint,
+      icon: <PaintIcon dark={dark} />,
+    },
+    {
+      id: 'notes',
+      label: t.home.apps.notes,
+      icon: <NotesIcon dark={dark} />,
+    },
+    {
+      id: 'calc',
+      label: t.home.apps.calc,
+      icon: <CalcIcon dark={dark} />,
+    },
+    {
+      id: 'games',
+      label: t.home.apps.games,
+      icon: <GamesIcon dark={dark} />,
+    },
+    {
+      id: 'files',
+      label: t.home.apps.files,
+      icon: <FilesIcon dark={dark} />,
+    },
+    {
+      id: 'system',
+      label: t.home.apps.system,
+      icon: <SystemIcon dark={dark} />,
+    },
+    {
+      id: 'player',
+      label: t.home.apps.player,
+      icon: <PlayerIcon dark={dark} />,
     },
   ];
 

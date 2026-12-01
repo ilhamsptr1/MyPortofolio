@@ -267,3 +267,181 @@ export function SettingsIcon({ dark }) {
     </span>
   );
 }
+
+export function TerminalIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#0f172a' : '#141517' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <rect x="8" y="10" width="60" height="10" rx="2" fill="#272a30" />
+        <circle cx="15" cy="15" r="2.2" fill="#ef4444" />
+        <circle cx="23" cy="15" r="2.2" fill="#eab308" />
+        <circle cx="31" cy="15" r="2.2" fill="#22c55e" />
+        <path
+          d="M17 34 L29 43 L17 52"
+          fill="none"
+          stroke="#4ade80"
+          strokeWidth="4.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <rect x="35" y="48" width="18" height="4.2" rx="1.5" fill="#f1f5f9" />
+      </svg>
+    </span>
+  );
+}
+
+export function PaintIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#262522' : '#ffffff' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <path
+          d="M38 14 C23 14 13 24 13 38 C13 51 23 61 36 61 C41 61 44 58 44 54 C44 51 42 49 44 47 C46 45 50 46 54 45 C60 44 63 39 63 33 C63 22 52 14 38 14 Z"
+          fill={dark ? '#f3efe6' : '#f4efe2'}
+          stroke="#141414"
+          strokeWidth="2.4"
+        />
+        <circle cx="25" cy="34" r="4.5" fill="#c82000" />
+        <circle cx="34" cy="24" r="4.5" fill="#0c52ff" />
+        <circle cx="47" cy="25" r="4.5" fill="#16a34a" />
+        <circle cx="53" cy="35" r="4.2" fill="#eab308" />
+        <circle cx="29" cy="48" r="4.2" fill="#141414" />
+      </svg>
+    </span>
+  );
+}
+
+export function NotesIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#facc15' : '#fef3c7' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <rect x="16" y="13" width="44" height="50" rx="5" fill="#ffffff" stroke="#141414" strokeWidth="2.2" />
+        <rect x="16" y="13" width="44" height="11" rx="4" fill="#d97706" stroke="#141414" strokeWidth="2.2" />
+        <line x1="24" y1="34" x2="52" y2="34" stroke="#141414" strokeWidth="2.6" strokeLinecap="round" />
+        <line x1="24" y1="43" x2="48" y2="43" stroke="#595959" strokeWidth="2.6" strokeLinecap="round" />
+        <line x1="24" y1="52" x2="42" y2="52" stroke="#595959" strokeWidth="2.6" strokeLinecap="round" />
+      </svg>
+    </span>
+  );
+}
+
+export function CalcIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#2c2f36' : '#222428' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <rect x="15" y="13" width="46" height="15" rx="3" fill="#9fb89f" />
+        <text x="56" y="24.5" textAnchor="end" fontFamily="monospace" fontWeight="700" fontSize="11" fill="#141414">128</text>
+        <rect x="15" y="34" width="12" height="11" rx="2.5" fill="#e5e7eb" />
+        <rect x="32" y="34" width="12" height="11" rx="2.5" fill="#e5e7eb" />
+        <rect x="49" y="34" width="12" height="11" rx="2.5" fill="#e5e7eb" />
+        <rect x="15" y="50" width="12" height="11" rx="2.5" fill="#e5e7eb" />
+        <rect x="32" y="50" width="12" height="11" rx="2.5" fill="#e5e7eb" />
+        <rect x="49" y="50" width="12" height="11" rx="2.5" fill="#c82000" />
+      </svg>
+    </span>
+  );
+}
+
+export function GamesIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#c82000' : '#ffffff' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <rect x="14" y="14" width="48" height="48" rx="8" fill={dark ? '#141414' : '#f1f0ec'} stroke="#141414" strokeWidth="2.2" />
+        <circle cx="38" cy="39" r="11" fill={dark ? '#ffffff' : '#141414'} />
+        <path
+          d="M38 22 V56 M21 39 H55 M26 27 L50 51 M50 27 L26 51"
+          stroke={dark ? '#ffffff' : '#141414'}
+          strokeWidth="3.2"
+          strokeLinecap="round"
+        />
+        <circle cx="34" cy="35" r="2.8" fill={dark ? '#c82000' : '#ffffff'} />
+      </svg>
+    </span>
+  );
+}
+
+export function FilesIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#1f2937' : '#ffffff' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <path
+          d="M12 22 C12 19 14.5 17 17.5 17 H32 L37 23 H58.5 C61.5 23 64 25.5 64 28.5 V54.5 C64 57.5 61.5 60 58.5 60 H17.5 C14.5 60 12 57.5 12 54.5 Z"
+          fill="#eab308"
+          stroke="#141414"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path d="M12 31 H64" stroke="#b45309" strokeWidth="2" />
+      </svg>
+    </span>
+  );
+}
+
+export function SystemIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#0b1c15' : '#111814' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <path
+          d="M12 26 H64 M12 38 H64 M12 50 H64 M26 14 V62 M40 14 V62 M54 14 V62"
+          stroke="#22c55e"
+          strokeWidth="0.9"
+          opacity="0.28"
+        />
+        <polyline
+          points="10,46 22,46 28,28 36,54 44,22 51,42 58,36 66,36"
+          fill="none"
+          stroke="#4ade80"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+export function PlayerIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box"
+      style={{ background: dark ? '#0c52ff' : '#141414' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <circle cx="38" cy="36" r="20" fill="none" stroke="#ffffff" strokeWidth="2.6" opacity="0.9" />
+        <polygon points="33,27 50,36 33,45" fill="#ffffff" />
+        <rect x="20" y="59" width="6" height="6" rx="1" fill="#4ade80" />
+        <rect x="30" y="56" width="6" height="9" rx="1" fill="#facc15" />
+        <rect x="40" y="58" width="6" height="7" rx="1" fill="#f97316" />
+        <rect x="50" y="55" width="6" height="10" rx="1" fill="#ffffff" />
+      </svg>
+    </span>
+  );
+}

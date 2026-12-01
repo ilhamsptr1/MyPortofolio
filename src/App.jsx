@@ -5,13 +5,21 @@ import LivePreviewModal from './components/pos/LivePreviewModal';
 import PlainPageModal from './components/pos/PlainPageModal';
 import PosShell from './components/pos/PosShell';
 import AboutApp from './components/pos/apps/AboutApp';
+import CalculatorApp from './components/pos/apps/CalculatorApp';
 import ContactApp from './components/pos/apps/ContactApp';
+import FilesApp from './components/pos/apps/FilesApp';
+import GamesApp from './components/pos/apps/GamesApp';
 import HomeApp from './components/pos/apps/HomeApp';
 import InventoryApp from './components/pos/apps/InventoryApp';
+import MediaPlayerApp from './components/pos/apps/MediaPlayerApp';
+import NotesApp from './components/pos/apps/NotesApp';
+import PaintApp from './components/pos/apps/PaintApp';
 import PrivacyApp from './components/pos/apps/PrivacyApp';
 import ProjectsApp from './components/pos/apps/ProjectsApp';
 import ResumeApp from './components/pos/apps/ResumeApp';
 import SettingsApp from './components/pos/apps/SettingsApp';
+import SystemApp from './components/pos/apps/SystemApp';
+import TerminalApp from './components/pos/apps/TerminalApp';
 import ThreeDApp from './components/pos/apps/ThreeDApp';
 import { TRANSLATIONS } from './data/i18n';
 import { createSoundPlayer } from './utils/posSound';
@@ -28,6 +36,14 @@ const VALID_APPS = new Set([
   'contact',
   'privacy',
   'settings',
+  'terminal',
+  'paint',
+  'notes',
+  'calc',
+  'games',
+  'files',
+  'system',
+  'player',
 ]);
 
 const STORAGE_KEYS = {
@@ -313,6 +329,50 @@ export default function App() {
         return <ContactApp sound={sound} subView={subView} onSetSubView={setSubView} t={t} />;
       case 'privacy':
         return <PrivacyApp t={t} />;
+      case 'terminal':
+        return (
+          <TerminalApp
+            sound={sound}
+            onOpenApp={handleOpenApp}
+            onOpenPreview={setPreviewProject}
+            t={t}
+          />
+        );
+      case 'paint':
+        return <PaintApp sound={sound} t={t} />;
+      case 'notes':
+        return <NotesApp sound={sound} t={t} />;
+      case 'calc':
+        return <CalculatorApp sound={sound} t={t} />;
+      case 'games':
+        return <GamesApp sound={sound} t={t} />;
+      case 'files':
+        return (
+          <FilesApp
+            sound={sound}
+            onOpenApp={handleOpenApp}
+            onOpenPreview={setPreviewProject}
+            t={t}
+          />
+        );
+      case 'system':
+        return (
+          <SystemApp
+            sound={sound}
+            reducedMotion={reducedMotion}
+            onOpenApp={handleOpenApp}
+            t={t}
+          />
+        );
+      case 'player':
+        return (
+          <MediaPlayerApp
+            sound={sound}
+            muted={muted || !soundEnabled}
+            reducedMotion={reducedMotion}
+            t={t}
+          />
+        );
       case 'settings':
         return (
           <SettingsApp
