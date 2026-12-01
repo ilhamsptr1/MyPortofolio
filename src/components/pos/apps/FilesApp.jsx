@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { PROFILE, PROJECTS } from '../../../data/portfolioData';
-import { BUILTIN_SYNTH_TRACKS, CUSTOM_MUSIC_TRACKS } from '../../../data/musicTracks';
+import { MUSIC_TRACKS } from '../../../data/musicTracks';
 
 const FOLDERS = [
   { id: 'projects', label: 'Projects', path: 'C:\\ILHAM\\Projects' },
@@ -72,12 +72,11 @@ export default function FilesApp({ sound, onOpenApp, onOpenPreview, t }) {
       ];
     }
     if (folderId === 'media') {
-      const tracks = CUSTOM_MUSIC_TRACKS.length > 0 ? CUSTOM_MUSIC_TRACKS : BUILTIN_SYNTH_TRACKS;
       return [
-        ...tracks.map((tr) => ({
+        ...MUSIC_TRACKS.map((tr) => ({
           id: tr.id,
-          name: `${tr.title}.audio`,
-          meta: tr.artist,
+          name: `${tr.artist} - ${tr.title}.mp3`,
+          meta: `${tr.duration} · MP3 Audio`,
           badge: 'MP3',
           color: '#0c52ff',
           onOpen: () => onOpenApp('player'),

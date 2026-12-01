@@ -16,7 +16,7 @@ const PRESET_FILES = {
     '- Pick projects & print a thermal receipt in Projects',
     '- Walk inside the 3D WebGL gallery in 3D',
     '- Run commands in Terminal, sketch in Paint, or play Minesweeper & Snake',
-    '- Load your own audio files in Media Player',
+    "- Listen to Ilham's curated 3-track playlist in Media Player",
     '',
     `Contact: ${PROFILE.email}`,
   ].join('\n'),
