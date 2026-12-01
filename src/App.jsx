@@ -10,26 +10,29 @@ import HomeApp from './components/pos/apps/HomeApp';
 import InventoryApp from './components/pos/apps/InventoryApp';
 import PrivacyApp from './components/pos/apps/PrivacyApp';
 import ProjectsApp from './components/pos/apps/ProjectsApp';
+import ResumeApp from './components/pos/apps/ResumeApp';
 import SettingsApp from './components/pos/apps/SettingsApp';
 import ThreeDApp from './components/pos/apps/ThreeDApp';
+import { TRANSLATIONS } from './data/i18n';
 import { createSoundPlayer } from './utils/posSound';
 
 const Portfolio3DSpace = lazy(() => import('./components/pos/apps/Portfolio3DSpace'));
 
-const VALID_APPS = new Set(['home', 'projects', '3d', 'inventory', 'about', 'contact', 'privacy', 'settings']);
-const APP_TITLES = {
-  home: 'Home',
-  projects: 'Projects',
-  '3d': '3D',
-  inventory: 'Inventory',
-  about: 'About',
-  contact: 'Contact',
-  privacy: 'Privacy',
-  settings: 'Settings',
-};
+const VALID_APPS = new Set([
+  'home',
+  'projects',
+  '3d',
+  'inventory',
+  'resume',
+  'about',
+  'contact',
+  'privacy',
+  'settings',
+]);
 
 const STORAGE_KEYS = {
   theme: 'ilham_pos_theme_v1',
+  lang: 'ilham_pos_lang_v1',
   sound: 'ilham_pos_sound_v1',
   reducedMotion: 'ilham_pos_rm_v1',
   handCursor: 'ilham_pos_cursor_v1',
@@ -51,6 +54,16 @@ function readInitialTheme() {
     // Fallback to light default
   }
   return { theme: 'light', source: 'system' };
+}
+
+function readInitialLang() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.lang);
+    if (saved === 'en' || saved === 'id') return saved;
+  } catch {
+    // Ignore storage read error
+  }
+  return 'en';
 }
 
 function readBoolPref(key, fallback) {
@@ -77,6 +90,7 @@ export default function App() {
 
   const [theme, setThemeState] = useState(initialTheme.theme);
   const [themeSource, setThemeSource] = useState(initialTheme.source);
+  const [lang, setLangState] = useState(readInitialLang);
   const [soundEnabled, setSoundEnabled] = useState(() => readBoolPref(STORAGE_KEYS.sound, true));
   const [muted, setMuted] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(() => {
@@ -87,6 +101,8 @@ export default function App() {
   });
   const [handCursor, setHandCursor] = useState(() => readBoolPref(STORAGE_KEYS.handCursor, true));
 
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
   const soundGateRef = useRef(true);
   soundGateRef.current = soundEnabled && !muted;
   const sound = useMemo(() => createSoundPlayer(() => soundGateRef.current), []);
@@ -94,15 +110,16 @@ export default function App() {
   // Auto-dismiss welcome toast smoothly after 6.5s once booted
   useEffect(() => {
     if (!booted || !showToast) return;
-    const t = setTimeout(() => setShowToast(false), 6500);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setShowToast(false), 6500);
+    return () => clearTimeout(timer);
   }, [booted, showToast]);
 
-  // Keep document title synchronized with active app
+  // Keep document title & html lang synchronized
   useEffect(() => {
-    const label = APP_TITLES[activeApp] || 'Home';
+    const label = t.titles[activeApp] || t.titles.home;
     document.title = `${label} | Ilham Saputra`;
-  }, [activeApp]);
+    document.documentElement.lang = lang;
+  }, [activeApp, lang, t]);
 
   // Sync browser back/forward navigation
   useEffect(() => {
@@ -120,7 +137,7 @@ export default function App() {
       try {
         window.history.pushState({ app: appId }, '', nextPath);
       } catch {
-        // Ignore history restrictions in sandboxed previews
+        // Ignore history restrictions
       }
     }
   }, []);
@@ -130,7 +147,7 @@ export default function App() {
     setBooted(true);
     if (!reducedMotion) {
       setBootMarkActive(true);
-      setTimeout(() => setBootMarkActive(false), 750);
+      setTimeout(() => setBootMarkActive(false), 680);
     }
   }, [reducedMotion, sound]);
 
@@ -175,8 +192,6 @@ export default function App() {
       sound.back();
       setActiveApp('home');
       pushAppRoute('home');
-    } else {
-      sound.tap();
     }
   }, [activeApp, in3DSpace, previewProject, pushAppRoute, sound, subView]);
 
@@ -202,6 +217,15 @@ export default function App() {
     setThemeSource('user');
     try {
       localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
+    } catch {
+      // Ignore storage error
+    }
+  }, []);
+
+  const handleSetLang = useCallback((nextLang) => {
+    setLangState(nextLang);
+    try {
+      localStorage.setItem(STORAGE_KEYS.lang, nextLang);
     } catch {
       // Ignore storage error
     }
@@ -265,24 +289,36 @@ export default function App() {
             subView={subView}
             onSetSubView={setSubView}
             onOpenPreview={setPreviewProject}
+            t={t}
           />
         );
       case '3d':
-        return <ThreeDApp sound={sound} onWalkIn={() => setIn3DSpace(true)} />;
+        return <ThreeDApp sound={sound} onWalkIn={() => setIn3DSpace(true)} t={t} />;
       case 'inventory':
-        return <InventoryApp sound={sound} />;
+        return (
+          <InventoryApp
+            sound={sound}
+            subView={subView}
+            onSetSubView={setSubView}
+            t={t}
+          />
+        );
+      case 'resume':
+        return <ResumeApp sound={sound} onOpenApp={handleOpenApp} t={t} />;
       case 'about':
-        return <AboutApp sound={sound} onOpenApp={handleOpenApp} />;
+        return <AboutApp onOpenApp={handleOpenApp} t={t} />;
       case 'contact':
-        return <ContactApp sound={sound} subView={subView} onSetSubView={setSubView} />;
+        return <ContactApp sound={sound} subView={subView} onSetSubView={setSubView} t={t} />;
       case 'privacy':
-        return <PrivacyApp />;
+        return <PrivacyApp t={t} />;
       case 'settings':
         return (
           <SettingsApp
             theme={theme}
             themeSource={themeSource}
             onSetTheme={handleSetTheme}
+            lang={lang}
+            onSetLang={handleSetLang}
             soundEnabled={soundEnabled}
             onToggleSound={handleToggleSound}
             reducedMotion={reducedMotion}
@@ -290,6 +326,7 @@ export default function App() {
             handCursor={handCursor}
             onToggleHandCursor={handleToggleHandCursor}
             sound={sound}
+            t={t}
           />
         );
       default:
@@ -303,6 +340,7 @@ export default function App() {
               setShowToast(false);
             }}
             onOpenApp={handleOpenApp}
+            t={t}
           />
         );
     }
@@ -316,15 +354,15 @@ export default function App() {
         className="pos-skip-link"
         onClick={() => setPlainOpen(true)}
       >
-        Read this site as a page
+        {t.nav.skip}
       </button>
 
       <HandCursor enabled={handCursor && !reducedMotion && !in3DSpace} />
 
-      {!booted && <BootScreen onEnter={handleEnterSite} reducedMotion={reducedMotion} />}
+      {!booted && <BootScreen onEnter={handleEnterSite} reducedMotion={reducedMotion} t={t} />}
 
       <PosShell
-        title={APP_TITLES[activeApp] || 'Home'}
+        title={t.titles[activeApp] || t.titles.home}
         theme={theme}
         reducedMotion={reducedMotion}
         muted={muted || !soundEnabled}
@@ -333,6 +371,7 @@ export default function App() {
         onHome={handleHome}
         canGoBack={activeApp !== 'home' || Boolean(subView)}
         isBootingMark={bootMarkActive}
+        t={t}
       >
         {renderActiveApp()}
       </PosShell>
@@ -341,7 +380,7 @@ export default function App() {
         <Suspense
           fallback={
             <div className="pos-3d-loading" role="status">
-              Loading 3D studio...
+              {t.threeD.loading}
             </div>
           }
         >
@@ -350,6 +389,7 @@ export default function App() {
             onOpenPreview={setPreviewProject}
             reducedMotion={reducedMotion}
             sound={sound}
+            t={t}
           />
         </Suspense>
       )}
@@ -358,6 +398,7 @@ export default function App() {
         project={previewProject}
         onClose={() => setPreviewProject(null)}
         sound={sound}
+        t={t}
       />
 
       <PlainPageModal open={plainOpen} onClose={() => setPlainOpen(false)} />

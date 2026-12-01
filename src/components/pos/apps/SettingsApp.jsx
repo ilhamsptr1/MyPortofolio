@@ -2,6 +2,8 @@ export default function SettingsApp({
   theme,
   themeSource,
   onSetTheme,
+  lang,
+  onSetLang,
   soundEnabled,
   onToggleSound,
   reducedMotion,
@@ -9,19 +11,20 @@ export default function SettingsApp({
   handCursor,
   onToggleHandCursor,
   sound,
+  t,
 }) {
   return (
     <div className="pos-app pos-settings">
       <div className="pos-settings-inner">
-        {/* Mood (Dark / Light swatches matching 17_desktop_settings.png) */}
+        {/* Mood (Dark / Light swatches) */}
         <section className="pos-set-block">
-          <div className="pos-set-title">Mood</div>
+          <div className="pos-set-title">{t.settings.mood}</div>
           <p className="pos-set-sub">
             {themeSource === 'system'
-              ? 'Follows your device until you pick one'
+              ? t.settings.moodSystem
               : theme === 'dark'
-              ? 'Dark'
-              : 'Light'}
+              ? t.settings.dark
+              : t.settings.light}
           </p>
 
           <div className="pos-mood-row" role="radiogroup" aria-label="Color mood">
@@ -36,7 +39,7 @@ export default function SettingsApp({
               }}
             >
               <span className="pos-mood-swatch pos-mood-dark">Aa</span>
-              <span className="pos-mood-lbl">Dark</span>
+              <span className="pos-mood-lbl">{t.settings.dark}</span>
             </button>
 
             <button
@@ -50,7 +53,41 @@ export default function SettingsApp({
               }}
             >
               <span className="pos-mood-swatch pos-mood-light">Aa</span>
-              <span className="pos-mood-lbl">Light</span>
+              <span className="pos-mood-lbl">{t.settings.light}</span>
+            </button>
+          </div>
+        </section>
+
+        {/* Language EN / ID */}
+        <section className="pos-set-row">
+          <div>
+            <div className="pos-set-title">{t.settings.language}</div>
+            <p className="pos-set-sub">{t.settings.languageSub}</p>
+          </div>
+          <div className="pos-lang-group" role="radiogroup" aria-label={t.settings.language}>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={lang === 'en'}
+              className={`pos-toggle-pill ${lang === 'en' ? 'is-on' : ''}`}
+              onClick={() => {
+                sound.tap();
+                onSetLang('en');
+              }}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={lang === 'id'}
+              className={`pos-toggle-pill ${lang === 'id' ? 'is-on' : ''}`}
+              onClick={() => {
+                sound.tap();
+                onSetLang('id');
+              }}
+            >
+              ID
             </button>
           </div>
         </section>
@@ -58,8 +95,8 @@ export default function SettingsApp({
         {/* Sound effects */}
         <section className="pos-set-row">
           <div>
-            <div className="pos-set-title">Sound effects</div>
-            <p className="pos-set-sub">Tactile clicks, chimes, and receipt printer feedback.</p>
+            <div className="pos-set-title">{t.settings.sound}</div>
+            <p className="pos-set-sub">{t.settings.soundSub}</p>
           </div>
           <button
             type="button"
@@ -67,15 +104,15 @@ export default function SettingsApp({
             aria-pressed={soundEnabled}
             onClick={onToggleSound}
           >
-            {soundEnabled ? 'On' : 'Off'}
+            {soundEnabled ? t.settings.on : t.settings.off}
           </button>
         </section>
 
         {/* Reduced motion */}
         <section className="pos-set-row">
           <div>
-            <div className="pos-set-title">Reduced motion</div>
-            <p className="pos-set-sub">Use when power saving for best experience.</p>
+            <div className="pos-set-title">{t.settings.rm}</div>
+            <p className="pos-set-sub">{t.settings.rmSub}</p>
           </div>
           <button
             type="button"
@@ -86,15 +123,15 @@ export default function SettingsApp({
               onToggleReducedMotion();
             }}
           >
-            {reducedMotion ? 'On' : 'Off'}
+            {reducedMotion ? t.settings.on : t.settings.off}
           </button>
         </section>
 
         {/* Custom hand cursor (desktop only) */}
         <section className="pos-set-row">
           <div>
-            <div className="pos-set-title">Hand pointer cursor</div>
-            <p className="pos-set-sub">Illustrated pointer on desktop screens.</p>
+            <div className="pos-set-title">{t.settings.cursor}</div>
+            <p className="pos-set-sub">{t.settings.cursorSub}</p>
           </div>
           <button
             type="button"
@@ -105,7 +142,7 @@ export default function SettingsApp({
               onToggleHandCursor();
             }}
           >
-            {handCursor ? 'On' : 'Off'}
+            {handCursor ? t.settings.on : t.settings.off}
           </button>
         </section>
       </div>

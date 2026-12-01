@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { PROJECTS, PROFILE } from '../../data/portfolioData';
 
-export default function BootScreen({ onEnter, reducedMotion }) {
+export default function BootScreen({ onEnter, reducedMotion, t }) {
   const [pct, setPct] = useState(reducedMotion ? 100 : 12);
   const done = pct >= 100;
 
@@ -49,11 +49,10 @@ export default function BootScreen({ onEnter, reducedMotion }) {
         <div className="pos-boot-header">
           <h2>
             {done ? (
-              'Scanning is complete'
+              t.boot.complete
             ) : (
               <>
-                Scanning portfolio terminal{' '}
-                <span className="pos-boot-pct">{pct}%</span>
+                {t.boot.scanning} <span className="pos-boot-pct">{pct}%</span>
               </>
             )}
           </h2>
@@ -64,26 +63,26 @@ export default function BootScreen({ onEnter, reducedMotion }) {
 
           <div className="pos-boot-stats">
             <div className="pos-boot-row">
-              <span>Number of live projects:</span>
+              <span>{t.boot.liveProjects}</span>
               <span>{PROJECTS.length}</span>
             </div>
             <div className="pos-boot-row">
-              <span>Built-in POS apps:</span>
-              <span>7</span>
+              <span>{t.boot.appsCount}</span>
+              <span>8</span>
             </div>
             <div className="pos-boot-row">
-              <span>Campus:</span>
+              <span>{t.boot.campus}</span>
               <span>{PROFILE.campus}</span>
             </div>
             <div className="pos-boot-row">
-              <span>Location:</span>
+              <span>{t.boot.location}</span>
               <span>{PROFILE.location}</span>
             </div>
           </div>
 
           <div className="pos-boot-conn">
             <p>
-              Connected to ({connectedCount} of {PROJECTS.length})
+              {t.boot.connected} ({connectedCount} of {PROJECTS.length})
             </p>
             <p>PORTFOLIO POS 2026 (ID)</p>
           </div>
@@ -94,7 +93,7 @@ export default function BootScreen({ onEnter, reducedMotion }) {
           className="pos-boot-enter"
           onClick={onEnter}
         >
-          Press HERE to enter website
+          {t.boot.enter}
         </button>
       </div>
     </div>

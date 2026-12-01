@@ -210,6 +210,42 @@ export function PrivacyIcon({ dark }) {
   );
 }
 
+export function ResumeIcon({ dark }) {
+  return (
+    <span
+      className="pos-icon-box pos-icon-resume"
+      style={{ background: dark ? '#ff6b35' : '#ffffff' }}
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 76 76" width="76" height="76">
+        <rect
+          x="18"
+          y="13"
+          width="40"
+          height="50"
+          rx="5"
+          fill={dark ? '#ffffff' : '#141414'}
+        />
+        <text
+          x="38"
+          y="33"
+          textAnchor="middle"
+          fill={dark ? '#141414' : '#ffffff'}
+          fontFamily="Arial, Helvetica, sans-serif"
+          fontWeight="900"
+          fontSize="14"
+          letterSpacing="0.8"
+        >
+          CV
+        </text>
+        <rect x="25" y="40" width="26" height="3.2" rx="1.6" fill={dark ? '#141414' : '#ffffff'} opacity="0.85" />
+        <rect x="25" y="47" width="20" height="3.2" rx="1.6" fill={dark ? '#141414' : '#ffffff'} opacity="0.65" />
+        <rect x="25" y="54" width="15" height="3.2" rx="1.6" fill={dark ? '#141414' : '#ffffff'} opacity="0.5" />
+      </svg>
+    </span>
+  );
+}
+
 export function SettingsIcon({ dark }) {
   return (
     <span

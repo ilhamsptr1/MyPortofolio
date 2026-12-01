@@ -16,10 +16,17 @@ export default function ProjectsApp({
   subView,
   onSetSubView,
   onOpenPreview,
+  t,
 }) {
   const [selectedIds, setSelectedIds] = useState([]);
+  const [yearFilter, setYearFilter] = useState('all');
   const [receiptNo, setReceiptNo] = useState('#7208');
   const [stamp, setStamp] = useState(() => formatReceiptStamp(new Date()));
+
+  const visibleProjects = useMemo(() => {
+    if (yearFilter === 'all') return PROJECTS;
+    return PROJECTS.filter((p) => p.year === yearFilter);
+  }, [yearFilter]);
 
   const selectedProjects = useMemo(
     () => selectedIds.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean),
@@ -32,12 +39,30 @@ export default function ProjectsApp({
     return yrs.length === 1 ? yrs[0] : `${yrs[0]}-${yrs[yrs.length - 1]}`;
   }, [selectedProjects]);
 
+  const count2026 = useMemo(() => PROJECTS.filter((p) => p.year === '2026').length, []);
+  const count2025 = useMemo(() => PROJECTS.filter((p) => p.year === '2025').length, []);
+
   const toggleProject = (id) => {
     setSelectedIds((prev) => {
       const exists = prev.includes(id);
       sound.select(!exists);
       return exists ? prev.filter((item) => item !== id) : [...prev, id];
     });
+  };
+
+  const quickOpenReceipt = (id) => {
+    sound.print();
+    setSelectedIds((prev) => (prev.includes(id) ? prev : [id]));
+    const num = Math.floor(1000 + Math.random() * 8999);
+    setReceiptNo(`#${num}`);
+    setStamp(formatReceiptStamp(new Date()));
+    onSetSubView('receipt');
+  };
+
+  const selectAllVisible = () => {
+    sound.select(true);
+    const ids = visibleProjects.map((p) => p.id);
+    setSelectedIds(ids);
   };
 
   const clearSelection = () => {
@@ -63,22 +88,22 @@ export default function ProjectsApp({
   if (subView === 'receipt') {
     return (
       <div className="pos-app pos-receipt-stage">
-        <div className="pos-receipt-sheet" role="region" aria-label="Selected projects receipt">
+        <div className="pos-receipt-slot" aria-hidden="true" />
+        <div className="pos-receipt-sheet pos-receipt-unroll" role="region" aria-label="Selected projects receipt">
           <div className="pos-rc-head">
             <div className="pos-rc-brand">{PROFILE.handle.toUpperCase()}</div>
-            <div className="pos-rc-loc">INDONESIA · FRONTEND DEVELOPER</div>
+            <div className="pos-rc-loc">{t.projects.receiptLoc}</div>
           </div>
 
           <div className="pos-rc-meta">
             <div>
               <div>{stamp}</div>
-              <div>
-                {selectedProjects.length}{' '}
-                {selectedProjects.length === 1 ? 'PROJECT' : 'PROJECTS'}
-              </div>
+              <div>{t.projects.countLabel(selectedProjects.length).toUpperCase()}</div>
             </div>
             <div className="pos-rc-meta-right">
-              <div>RECEIPT NO. {receiptNo}</div>
+              <div>
+                {t.projects.receiptNo} {receiptNo}
+              </div>
               <div>{yearsLabel}</div>
             </div>
           </div>
@@ -125,7 +150,7 @@ export default function ProjectsApp({
                         onOpenPreview(project);
                       }}
                     >
-                      Live preview
+                      {t.projects.livePreview}
                     </button>
                   )}
                   <a
@@ -137,7 +162,7 @@ export default function ProjectsApp({
                     }`}
                     onClick={() => sound.tap()}
                   >
-                    Visit site ↗
+                    {t.projects.visitSite}
                   </a>
                 </div>
               </article>
@@ -150,7 +175,7 @@ export default function ProjectsApp({
             <div className="pos-rc-qr">
               <QrCodeSvg size={64} fg="#141414" bg="transparent" />
             </div>
-            <div className="pos-rc-thanks">VISIT {PROFILE.handle.toUpperCase()}</div>
+            <div className="pos-rc-thanks">{t.projects.thanks}</div>
             <div className="pos-rc-copy">2026, ILHAM SAPUTRA, ALL RIGHTS RESERVED</div>
 
             <div className="pos-rc-footer-btns">
@@ -162,7 +187,7 @@ export default function ProjectsApp({
                   onSetSubView(null);
                 }}
               >
-                ← Back to projects
+                {t.projects.backToProjects}
               </button>
               <button
                 type="button"
@@ -172,7 +197,7 @@ export default function ProjectsApp({
                   window.print();
                 }}
               >
-                Print receipt
+                {t.projects.printReceipt}
               </button>
             </div>
           </div>
@@ -183,65 +208,121 @@ export default function ProjectsApp({
 
   return (
     <div className="pos-app pos-projects">
-      {/* Left pane: 10 projects catalog grid */}
+      {/* Left pane: filterable project catalog grid */}
       <div className="pos-projects-left">
         <div className="pos-projects-bar">
-          <span className="pos-projects-count">{PROJECTS.length} projects</span>
-          <span className="pos-projects-hint">Tap to select · then View</span>
+          <div className="pos-projects-filters" role="group" aria-label="Filter projects by year">
+            <button
+              type="button"
+              className={`pos-filter-chip ${yearFilter === 'all' ? 'is-active' : ''}`}
+              onClick={() => {
+                sound.tap();
+                setYearFilter('all');
+              }}
+            >
+              {t.projects.all} ({PROJECTS.length})
+            </button>
+            <button
+              type="button"
+              className={`pos-filter-chip ${yearFilter === '2026' ? 'is-active' : ''}`}
+              onClick={() => {
+                sound.tap();
+                setYearFilter('2026');
+              }}
+            >
+              2026 ({count2026})
+            </button>
+            <button
+              type="button"
+              className={`pos-filter-chip ${yearFilter === '2025' ? 'is-active' : ''}`}
+              onClick={() => {
+                sound.tap();
+                setYearFilter('2025');
+              }}
+            >
+              2025 ({count2025})
+            </button>
+          </div>
+
+          <div className="pos-projects-bar-right">
+            <span className="pos-projects-hint">{t.projects.hint}</span>
+            <button
+              type="button"
+              className="pos-select-all-btn"
+              onClick={selectAllVisible}
+            >
+              {t.projects.selectAll}
+            </button>
+          </div>
         </div>
 
         <div className="pos-projects-grid">
-          {PROJECTS.map((project) => {
+          {visibleProjects.map((project) => {
             const isSelected = selectedIds.includes(project.id);
             return (
-              <button
+              <div
                 key={project.id}
-                type="button"
-                className={`pos-proj-card ${isSelected ? 'is-selected' : ''}`}
-                onClick={() => toggleProject(project.id)}
-                aria-pressed={isSelected}
+                className={`pos-proj-card-wrap ${isSelected ? 'is-selected' : ''}`}
               >
-                <div className="pos-proj-thumb-wrap">
-                  <img
-                    src={project.thumb}
-                    alt={project.title}
-                    width="360"
-                    height="360"
-                    loading="lazy"
-                    className="pos-proj-thumb"
-                  />
-                  {isSelected && (
-                    <span className="pos-proj-check" aria-hidden="true">
-                      ✓
-                    </span>
-                  )}
-                </div>
-                <div className="pos-proj-meta">
-                  <span className="pos-proj-name">{project.title}</span>
-                  <span className="pos-proj-year">{project.year}</span>
-                </div>
-              </button>
+                <button
+                  type="button"
+                  className={`pos-proj-card ${isSelected ? 'is-selected' : ''}`}
+                  onClick={() => toggleProject(project.id)}
+                  onDoubleClick={() => quickOpenReceipt(project.id)}
+                  aria-pressed={isSelected}
+                >
+                  <div className="pos-proj-thumb-wrap">
+                    <img
+                      src={project.thumb}
+                      alt={project.title}
+                      width="360"
+                      height="360"
+                      loading="lazy"
+                      className="pos-proj-thumb"
+                    />
+                    {isSelected && (
+                      <span className="pos-proj-check" aria-hidden="true">
+                        ✓
+                      </span>
+                    )}
+                  </div>
+                  <div className="pos-proj-meta">
+                    <span className="pos-proj-name">{project.title}</span>
+                    <span className="pos-proj-year">{project.year}</span>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  className="pos-proj-quick"
+                  onClick={() => quickOpenReceipt(project.id)}
+                  aria-label={`${t.projects.quickOpen} ${project.title}`}
+                  title={`${t.projects.quickOpen} ${project.title}`}
+                >
+                  ↗
+                </button>
+              </div>
             );
           })}
         </div>
       </div>
 
-      {/* Right pane: Selected receipt cart */}
-      <aside className="pos-projects-right" aria-label="Selected projects">
+      {/* Right pane (desktop) / collapsible compact bar (mobile) */}
+      <aside
+        className={`pos-projects-right ${selectedProjects.length === 0 ? 'is-empty-cart' : 'has-items'}`}
+        aria-label={t.projects.selected}
+      >
         <div className="pos-selected-head">
-          <h2>Selected</h2>
+          <h2>{t.projects.selected}</h2>
           {selectedProjects.length > 0 && (
             <button type="button" className="pos-clear-btn" onClick={clearSelection}>
-              Clear
+              {t.projects.clear}
             </button>
           )}
         </div>
 
         <div className="pos-selected-list">
           {selectedProjects.length === 0 ? (
-            <p className="pos-selected-empty">
-              Nothing selected yet. Tap projects to add them.
-            </p>
+            <p className="pos-selected-empty">{t.projects.empty}</p>
           ) : (
             selectedProjects.map((project) => (
               <div key={project.id} className="pos-selected-row">
@@ -266,7 +347,7 @@ export default function ProjectsApp({
 
         <div className="pos-selected-foot">
           <div className="pos-selected-years">
-            <span>Years</span>
+            <span>{t.projects.years}</span>
             <strong>{yearsLabel}</strong>
           </div>
           <button
@@ -276,12 +357,20 @@ export default function ProjectsApp({
             onClick={openReceipt}
           >
             {selectedProjects.length === 0
-              ? 'Select a project'
-              : `View ${selectedProjects.length} ${
-                  selectedProjects.length === 1 ? 'project' : 'projects'
-                }`}
+              ? t.projects.selectPrompt
+              : t.projects.viewBtn(selectedProjects.length)}
           </button>
         </div>
+
+        {/* Ultra-compact 1-line hint shown ONLY on mobile when 0 projects selected */}
+        {selectedProjects.length === 0 && (
+          <div className="pos-mobile-empty-strip" aria-live="polite">
+            <span>{t.projects.mobileEmptyHint}</span>
+            <button type="button" className="pos-select-all-btn" onClick={selectAllVisible}>
+              {t.projects.selectAll}
+            </button>
+          </div>
+        )}
       </aside>
     </div>
   );

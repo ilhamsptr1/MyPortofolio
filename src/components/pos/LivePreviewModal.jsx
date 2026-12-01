@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export default function LivePreviewModal({ project, onClose, sound }) {
+export default function LivePreviewModal({ project, onClose, sound, t }) {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export default function LivePreviewModal({ project, onClose, sound }) {
               className="pos-modal-link"
               onClick={() => sound.tap()}
             >
-              Open tab ↗
+              {t.nav.openTab}
             </a>
             <button
               type="button"
@@ -56,7 +56,7 @@ export default function LivePreviewModal({ project, onClose, sound }) {
               }}
               aria-label="Close live preview"
             >
-              Close ×
+              {t.nav.close}
             </button>
           </div>
         </div>

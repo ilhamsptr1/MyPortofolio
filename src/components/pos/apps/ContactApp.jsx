@@ -3,12 +3,6 @@ import { CONTACTS, PROFILE } from '../../../data/portfolioData';
 
 function ContactBadgeIcon({ type }) {
   switch (type) {
-    case 'github':
-      return (
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff" aria-hidden="true">
-          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
-        </svg>
-      );
     case 'instagram':
       return (
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" strokeWidth="2" aria-hidden="true">
@@ -58,7 +52,7 @@ function downloadVCard() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function ContactApp({ sound, subView, onSetSubView }) {
+export default function ContactApp({ sound, subView, onSetSubView, t }) {
   const [query, setQuery] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const groupRefs = useRef({});
@@ -95,7 +89,7 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
             onSetSubView(null);
           }}
         >
-          ‹ Contacts
+          {t.contact.backContacts}
         </button>
 
         <div className="pos-card-hero">
@@ -122,7 +116,7 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m4 7 8 6 8-6" />
             </svg>
-            <span>Email</span>
+            <span>{t.contact.email}</span>
           </a>
 
           <button type="button" className="pos-card-pill" onClick={copyEmail}>
@@ -130,7 +124,7 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
               <rect x="8" y="8" width="12" height="12" rx="2" />
               <path d="M5 16H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1" />
             </svg>
-            <span>{copiedEmail ? 'Copied!' : 'Copy Email'}</span>
+            <span>{copiedEmail ? t.contact.copied : t.contact.copyEmail}</span>
           </button>
 
           <button
@@ -144,19 +138,19 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
               <path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span>Save vCard</span>
+            <span>{t.contact.saveVCard}</span>
           </button>
         </div>
 
         <div className="pos-card-info-box">
           <div className="pos-card-info-row">
-            <span className="pos-card-info-label">Email</span>
+            <span className="pos-card-info-label">{t.contact.email}</span>
             <a href={`mailto:${PROFILE.email}`} className="pos-card-info-val">
               {PROFILE.email}
             </a>
           </div>
           <div className="pos-card-info-row">
-            <span className="pos-card-info-label">Website</span>
+            <span className="pos-card-info-label">{t.contact.website}</span>
             <a
               href={PROFILE.domain}
               target="_blank"
@@ -167,14 +161,14 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
             </a>
           </div>
           <div className="pos-card-info-row">
-            <span className="pos-card-info-label">Resume</span>
+            <span className="pos-card-info-label">{t.contact.resume}</span>
             <a
               href={PROFILE.cvUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="pos-card-info-val"
             >
-              Download CV (PDF)
+              {t.contact.downloadCv}
             </a>
           </div>
         </div>
@@ -185,7 +179,6 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
   return (
     <div className="pos-app pos-contact">
       <div className="pos-contact-main">
-        {/* Search pill matching 15_desktop_contact.png */}
         <div className="pos-contact-search-wrap">
           <label className="pos-contact-search">
             <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -196,13 +189,12 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search"
-              aria-label="Search contacts"
+              placeholder={t.contact.search}
+              aria-label={t.contact.search}
             />
           </label>
         </div>
 
-        {/* My Card Row */}
         <button
           type="button"
           className="pos-contact-me"
@@ -220,16 +212,13 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
           />
           <div className="pos-contact-me-text">
             <strong>{PROFILE.name}</strong>
-            <span>
-              My card · {PROFILE.role} · {PROFILE.location}
-            </span>
+            <span>{t.contact.myCardSub}</span>
           </div>
         </button>
 
-        {/* Alphabetical Contacts Directory */}
         <div className="pos-contact-list">
           {filtered.length === 0 ? (
-            <p className="pos-contact-empty">No matching contacts for "{query}".</p>
+            <p className="pos-contact-empty">{t.contact.noMatch(query)}</p>
           ) : (
             letters.map((letter) => (
               <div
@@ -269,7 +258,6 @@ export default function ContactApp({ sound, subView, onSetSubView }) {
         </div>
       </div>
 
-      {/* Right Alphabet Jump Index */}
       <div className="pos-contact-index" aria-label="Jump to letter">
         {letters.map((letter) => (
           <button

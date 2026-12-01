@@ -1,6 +1,6 @@
-import { ABOUT_PARAGRAPHS, PROFILE, PROJECTS } from '../../../data/portfolioData';
+import { PROFILE, PROJECTS } from '../../../data/portfolioData';
 
-export default function AboutApp({ onOpenApp, sound }) {
+export default function AboutApp({ onOpenApp, t }) {
   return (
     <div className="pos-app pos-about">
       <article className="pos-about-body">
@@ -20,38 +20,36 @@ export default function AboutApp({ onOpenApp, sound }) {
           </div>
         </div>
 
-        {ABOUT_PARAGRAPHS.map((text, idx) => (
+        {t.about.paragraphs.map((text, idx) => (
           <p key={idx} className="pos-about-p">
             {text}
           </p>
         ))}
 
         <p className="pos-about-p pos-about-links">
-          Explore all {PROJECTS.length} live projects inside{' '}
+          {t.about.ctaPrefix} {PROJECTS.length} {t.about.ctaMid1}{' '}
           <button
             type="button"
             className="pos-inline-link"
             onClick={() => onOpenApp('projects')}
           >
-            Projects
+            {t.titles.projects}
           </button>
-          , download my latest resume via{' '}
-          <a
-            href={PROFILE.cvUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+          {t.about.ctaMid2}{' '}
+          <button
+            type="button"
             className="pos-inline-link"
-            onClick={() => sound.tap()}
+            onClick={() => onOpenApp('resume')}
           >
-            CV (PDF)
-          </a>
-          , or reach out directly on{' '}
+            {t.titles.resume}
+          </button>
+          {t.about.ctaMid3}{' '}
           <button
             type="button"
             className="pos-inline-link"
             onClick={() => onOpenApp('contact')}
           >
-            Contact
+            {t.titles.contact}
           </button>
           .
         </p>

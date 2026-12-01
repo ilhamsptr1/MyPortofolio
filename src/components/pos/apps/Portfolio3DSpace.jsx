@@ -1,6 +1,7 @@
-import { Component, Suspense, useEffect, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Text, useTexture } from '@react-three/drei';
+import * as THREE from 'three';
 import { PROFILE, PROJECTS } from '../../../data/portfolioData';
 
 class CanvasErrorBoundary extends Component {
@@ -15,10 +16,10 @@ class CanvasErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div className="pos-3d-fallback">
-          <h3>WebGL preview unavailable</h3>
-          <p>Your browser disabled 3D acceleration. You can still browse all 10 live projects from the POS screen.</p>
+          <h3>{this.props.t.threeD.unavailableTitle}</h3>
+          <p>{this.props.t.threeD.unavailableBody}</p>
           <button type="button" className="pos-3d-exit-btn" onClick={this.props.onExit}>
-            ← Back to POS
+            {this.props.t.threeD.backPos}
           </button>
         </div>
       );
@@ -26,6 +27,27 @@ class CanvasErrorBoundary extends Component {
     return this.props.children;
   }
 }
+
+// All 11 projects cleanly placed along Back (5), Left (3), and Right (3) walls
+// Elevated clearly above the POS monitor so zero labels are obscured
+const FRAME_PLACEMENTS = [
+  // Back wall (5 frames)
+  { pos: [-3.4, 1.82, -3.38], rot: [0, 0.14, 0], cam: [-2.6, 1.55, 0.3], target: [-3.4, 1.75, -3.38] },
+  { pos: [-1.7, 1.88, -3.44], rot: [0, 0.06, 0], cam: [-1.3, 1.55, 0.3], target: [-1.7, 1.82, -3.44] },
+  { pos: [0.0, 1.9, -3.46], rot: [0, 0, 0], cam: [0.0, 1.6, 0.35], target: [0.0, 1.84, -3.46] },
+  { pos: [1.7, 1.88, -3.44], rot: [0, -0.06, 0], cam: [1.3, 1.55, 0.3], target: [1.7, 1.82, -3.44] },
+  { pos: [3.4, 1.82, -3.38], rot: [0, -0.14, 0], cam: [2.6, 1.55, 0.3], target: [3.4, 1.75, -3.38] },
+  // Left wall (3 frames)
+  { pos: [-4.42, 1.35, -1.9], rot: [0, Math.PI / 2, 0], cam: [-0.8, 1.25, -1.6], target: [-4.42, 1.3, -1.9] },
+  { pos: [-4.42, 1.35, 0.0], rot: [0, Math.PI / 2, 0], cam: [-0.8, 1.25, 0.1], target: [-4.42, 1.3, 0.0] },
+  { pos: [-4.42, 1.35, 1.9], rot: [0, Math.PI / 2, 0], cam: [-0.8, 1.25, 1.7], target: [-4.42, 1.3, 1.9] },
+  // Right wall (3 frames)
+  { pos: [4.42, 1.35, -1.9], rot: [0, -Math.PI / 2, 0], cam: [0.8, 1.25, -1.6], target: [4.42, 1.3, -1.9] },
+  { pos: [4.42, 1.35, 0.0], rot: [0, -Math.PI / 2, 0], cam: [0.8, 1.25, 0.1], target: [4.42, 1.3, 0.0] },
+  { pos: [4.42, 1.35, 1.9], rot: [0, -Math.PI / 2, 0], cam: [0.8, 1.25, 1.7], target: [4.42, 1.3, 1.9] },
+];
+
+const DEFAULT_CAM = { pos: [0, 1.45, 5.5], target: [0, 0.72, -1.0] };
 
 function ProjectFrame({ project, position, rotation, isActive, onSelect }) {
   const texture = useTexture(project.wide);
@@ -41,8 +63,9 @@ function ProjectFrame({ project, position, rotation, isActive, onSelect }) {
 
   return (
     <group position={position} rotation={rotation} ref={meshRef}>
-      {/* Dark matte frame */}
       <mesh
+        castShadow
+        receiveShadow
         onPointerOver={(e) => {
           e.stopPropagation();
           setHovered(true);
@@ -57,21 +80,19 @@ function ProjectFrame({ project, position, rotation, isActive, onSelect }) {
           onSelect(project);
         }}
       >
-        <boxGeometry args={[1.68, 1.08, 0.06]} />
-        <meshStandardMaterial color={isActive ? '#c82000' : '#18191b'} roughness={0.45} />
+        <boxGeometry args={[1.5, 0.96, 0.06]} />
+        <meshStandardMaterial color={isActive ? '#c82000' : '#18191b'} roughness={0.42} metalness={0.15} />
       </mesh>
 
-      {/* Crisp project screenshot canvas */}
       <mesh position={[0, 0, 0.036]}>
-        <planeGeometry args={[1.54, 0.94]} />
+        <planeGeometry args={[1.38, 0.84]} />
         <meshBasicMaterial map={texture} />
       </mesh>
 
-      {/* Plate title beneath frame */}
       <Text
-        position={[0, -0.68, 0.04]}
-        fontSize={0.11}
-        color="#18191b"
+        position={[0, -0.58, 0.04]}
+        fontSize={0.095}
+        color="#1d1e1b"
         anchorX="center"
         anchorY="top"
       >
@@ -86,149 +107,224 @@ function StudioDesk({ reducedMotion }) {
 
   useFrame((state) => {
     if (reducedMotion || !receiptRef.current) return;
-    receiptRef.current.position.y = 1.05 + Math.sin(state.clock.elapsedTime * 1.4) * 0.025;
+    receiptRef.current.position.y = 1.05 + Math.sin(state.clock.elapsedTime * 1.4) * 0.022;
   });
 
   return (
-    <group position={[0, -1.1, 0]}>
-      {/* Studio counter table */}
-      <mesh position={[0, 0.4, 0]}>
-        <boxGeometry args={[4.8, 0.14, 1.8]} />
-        <meshStandardMaterial color="#2a3127" roughness={0.75} />
+    <group position={[0, -1.25, 0.2]}>
+      {/* Warm wood-tone counter top */}
+      <mesh position={[0, 0.4, 0]} castShadow receiveShadow>
+        <boxGeometry args={[4.9, 0.14, 1.85]} />
+        <meshStandardMaterial color="#3c3329" roughness={0.68} />
       </mesh>
-      {/* Counter legs */}
-      <mesh position={[-2.1, -0.3, 0]}>
-        <boxGeometry args={[0.16, 1.3, 1.5]} />
-        <meshStandardMaterial color="#1b2019" roughness={0.8} />
+      {/* Front accent apron */}
+      <mesh position={[0, 0.25, 0.86]} castShadow>
+        <boxGeometry args={[4.75, 0.16, 0.08]} />
+        <meshStandardMaterial color="#27211b" roughness={0.75} />
       </mesh>
-      <mesh position={[2.1, -0.3, 0]}>
-        <boxGeometry args={[0.16, 1.3, 1.5]} />
-        <meshStandardMaterial color="#1b2019" roughness={0.8} />
+      {/* Steel counter legs */}
+      <mesh position={[-2.15, -0.32, 0]} castShadow>
+        <boxGeometry args={[0.16, 1.34, 1.5]} />
+        <meshStandardMaterial color="#18191b" roughness={0.55} metalness={0.3} />
+      </mesh>
+      <mesh position={[2.15, -0.32, 0]} castShadow>
+        <boxGeometry args={[0.16, 1.34, 1.5]} />
+        <meshStandardMaterial color="#18191b" roughness={0.55} metalness={0.3} />
       </mesh>
 
+      {/* Studio Laptop on left of desk */}
+      <group position={[-1.45, 0.49, 0.1]} rotation={[0, 0.24, 0]}>
+        <mesh castShadow>
+          <boxGeometry args={[0.82, 0.03, 0.56]} />
+          <meshStandardMaterial color="#2a2c30" roughness={0.35} metalness={0.5} />
+        </mesh>
+        <mesh position={[0, 0.28, -0.26]} rotation={[-0.22, 0, 0]} castShadow>
+          <boxGeometry args={[0.82, 0.54, 0.03]} />
+          <meshStandardMaterial color="#1d1e22" roughness={0.35} metalness={0.45} />
+        </mesh>
+        <mesh position={[0, 0.28, -0.24]} rotation={[-0.22, 0, 0]}>
+          <planeGeometry args={[0.74, 0.46]} />
+          <meshBasicMaterial color="#141413" />
+        </mesh>
+      </group>
+
       {/* Cash drawer */}
-      <mesh position={[0, 0.62, 0.05]}>
-        <boxGeometry args={[1.35, 0.3, 1.0]} />
-        <meshStandardMaterial color="#161719" roughness={0.5} />
+      <mesh position={[0, 0.61, 0.05]} castShadow receiveShadow>
+        <boxGeometry args={[1.32, 0.28, 0.98]} />
+        <meshStandardMaterial color="#161719" roughness={0.45} metalness={0.2} />
       </mesh>
 
       {/* POS Stand */}
-      <mesh position={[0, 0.92, -0.04]} rotation={[-0.22, 0, 0]}>
-        <boxGeometry args={[0.28, 0.45, 0.16]} />
-        <meshStandardMaterial color="#111214" roughness={0.45} />
+      <mesh position={[0, 0.88, -0.04]} rotation={[-0.22, 0, 0]} castShadow>
+        <boxGeometry args={[0.26, 0.42, 0.14]} />
+        <meshStandardMaterial color="#111214" roughness={0.42} />
       </mesh>
 
       {/* POS Monitor Bezel */}
-      <group position={[0, 1.38, 0.04]} rotation={[-0.14, 0, 0]}>
-        <mesh>
-          <boxGeometry args={[1.64, 1.04, 0.1]} />
-          <meshStandardMaterial color="#191a1c" roughness={0.4} />
+      <group position={[0, 1.32, 0.04]} rotation={[-0.12, 0, 0]}>
+        <mesh castShadow>
+          <boxGeometry args={[1.56, 0.98, 0.09]} />
+          <meshStandardMaterial color="#191a1c" roughness={0.38} metalness={0.18} />
         </mesh>
-        {/* Glowing POS screen */}
-        <mesh position={[0, 0, 0.054]}>
-          <planeGeometry args={[1.46, 0.88]} />
-          <meshBasicMaterial color="#ffffff" />
+        <mesh position={[0, 0, 0.05]}>
+          <planeGeometry args={[1.38, 0.82]} />
+          <meshBasicMaterial color="#fafaf7" />
         </mesh>
-        <Text position={[0, 0.14, 0.06]} fontSize={0.11} color="#141414" anchorX="center">
+        <Text position={[0, 0.13, 0.056]} fontSize={0.1} color="#141414" anchorX="center">
           {PROFILE.handle.toUpperCase()}
         </Text>
-        <Text position={[0, -0.06, 0.06]} fontSize={0.075} color="#595959" anchorX="center">
-          CLICK ANY WALL FRAME TO INSPECT
+        <Text position={[0, -0.05, 0.056]} fontSize={0.068} color="#595959" anchorX="center">
+          11 LIVE PROJECTS · STUDIO 3D
         </Text>
         {/* Card reader on right edge */}
-        <mesh position={[0.88, 0, 0]}>
-          <boxGeometry args={[0.14, 0.52, 0.12]} />
+        <mesh position={[0.84, 0, 0]} castShadow>
+          <boxGeometry args={[0.13, 0.48, 0.11]} />
           <meshStandardMaterial color="#111214" roughness={0.35} />
         </mesh>
       </group>
 
       {/* Thermal Receipt Printer */}
-      <mesh position={[1.18, 0.67, 0.14]}>
-        <boxGeometry args={[0.56, 0.4, 0.64]} />
-        <meshStandardMaterial color="#18191b" roughness={0.45} />
+      <mesh position={[1.18, 0.66, 0.14]} castShadow receiveShadow>
+        <boxGeometry args={[0.56, 0.38, 0.64]} />
+        <meshStandardMaterial color="#18191b" roughness={0.42} />
       </mesh>
       <mesh ref={receiptRef} position={[1.18, 1.05, 0.14]} rotation={[0.12, 0, 0]}>
-        <planeGeometry args={[0.32, 0.46]} />
-        <meshStandardMaterial color="#f4f3f0" roughness={0.9} side={2} />
+        <planeGeometry args={[0.32, 0.44]} />
+        <meshStandardMaterial color="#f4f3f0" roughness={0.9} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
 }
 
-function StudioRoom({ selected, onSelect, reducedMotion }) {
-  // Place 8 featured projects along back & side walls for spacious gallery composition
-  const placements = [
-    { pos: [-2.85, 1.25, -3.15], rot: [0, 0.18, 0] },
-    { pos: [-0.95, 1.25, -3.35], rot: [0, 0.05, 0] },
-    { pos: [0.95, 1.25, -3.35], rot: [0, -0.05, 0] },
-    { pos: [2.85, 1.25, -3.15], rot: [0, -0.18, 0] },
-    { pos: [-4.25, 0.85, -1.35], rot: [0, Math.PI / 2 - 0.15, 0] },
-    { pos: [-4.25, 0.85, 0.85], rot: [0, Math.PI / 2 - 0.1, 0] },
-    { pos: [4.25, 0.85, -1.35], rot: [0, -Math.PI / 2 + 0.15, 0] },
-    { pos: [4.25, 0.85, 0.85], rot: [0, -Math.PI / 2 + 0.1, 0] },
-  ];
+function CameraRig({ focusIndex, controlsRef, reducedMotion }) {
+  const { camera } = useThree();
+  const goalPos = useMemo(() => new THREE.Vector3(), []);
+  const goalTarget = useMemo(() => new THREE.Vector3(), []);
+  const animating = useRef(false);
+
+  useEffect(() => {
+    const dest = focusIndex === null ? DEFAULT_CAM : FRAME_PLACEMENTS[focusIndex] || DEFAULT_CAM;
+    goalPos.set(...(dest.cam || dest.pos));
+    goalTarget.set(...dest.target);
+    if (reducedMotion) {
+      camera.position.copy(goalPos);
+      if (controlsRef.current) {
+        controlsRef.current.target.copy(goalTarget);
+        controlsRef.current.update();
+      }
+      animating.current = false;
+    } else {
+      animating.current = true;
+    }
+  }, [focusIndex, camera, controlsRef, goalPos, goalTarget, reducedMotion]);
+
+  useFrame((_, delta) => {
+    if (!animating.current) return;
+    const t = Math.min(1, delta * 5.2);
+    camera.position.lerp(goalPos, t);
+    if (controlsRef.current) {
+      controlsRef.current.target.lerp(goalTarget, t);
+      controlsRef.current.update();
+    }
+    if (camera.position.distanceTo(goalPos) < 0.04) {
+      animating.current = false;
+    }
+  });
+
+  return null;
+}
+
+function StudioRoom({ selected, focusIndex, onSelect, reducedMotion }) {
+  const controlsRef = useRef(null);
 
   return (
     <>
       <color attach="background" args={['#c8c574']} />
-      <ambientLight intensity={1.15} />
-      <directionalLight position={[4, 7, 5]} intensity={1.1} />
-      <pointLight position={[-4, 3, 2]} intensity={0.4} color="#fff7d6" />
+      <fog attach="fog" args={['#c8c574', 10, 20]} />
+      <ambientLight intensity={0.85} />
+      <hemisphereLight args={['#fffce6', '#6b6738', 0.55]} />
+      <directionalLight
+        position={[3.5, 7.5, 5.5]}
+        intensity={1.25}
+        castShadow
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+      />
+      <pointLight position={[-3.5, 3.5, 1.5]} intensity={0.45} color="#fff5cc" />
 
-      {/* Floor */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.06, 0]}>
+      {/* Warm studio floor */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.24, 0]} receiveShadow>
         <planeGeometry args={[18, 18]} />
-        <meshStandardMaterial color="#b4b064" roughness={0.9} />
+        <meshStandardMaterial color="#b3ae62" roughness={0.88} />
       </mesh>
 
-      {/* Back & Side Olive Studio Walls */}
-      <mesh position={[0, 1.5, -3.5]}>
-        <planeGeometry args={[12, 7.2]} />
-        <meshStandardMaterial color="#ccc878" roughness={0.88} />
+      {/* Back & Side Olive Studio Walls + Baseboard Trim */}
+      <mesh position={[0, 1.4, -3.54]} receiveShadow>
+        <planeGeometry args={[11, 7.4]} />
+        <meshStandardMaterial color="#cfcb7b" roughness={0.85} />
       </mesh>
-      <mesh position={[-4.5, 1.5, 0]} rotation={[0, Math.PI / 2, 0]}>
-        <planeGeometry args={[10, 7.2]} />
-        <meshStandardMaterial color="#c4c070" roughness={0.88} />
+      <mesh position={[0, -2.14, -3.5]}>
+        <boxGeometry args={[9.2, 0.2, 0.08]} />
+        <meshStandardMaterial color="#27241e" roughness={0.7} />
       </mesh>
-      <mesh position={[4.5, 1.5, 0]} rotation={[0, -Math.PI / 2, 0]}>
-        <planeGeometry args={[10, 7.2]} />
-        <meshStandardMaterial color="#c4c070" roughness={0.88} />
+
+      <mesh position={[-4.54, 1.4, 0]} rotation={[0, Math.PI / 2, 0]} receiveShadow>
+        <planeGeometry args={[10, 7.4]} />
+        <meshStandardMaterial color="#c4c070" roughness={0.85} />
+      </mesh>
+      <mesh position={[4.54, 1.4, 0]} rotation={[0, -Math.PI / 2, 0]} receiveShadow>
+        <planeGeometry args={[10, 7.4]} />
+        <meshStandardMaterial color="#c4c070" roughness={0.85} />
       </mesh>
 
       <StudioDesk reducedMotion={reducedMotion} />
 
       <Suspense fallback={null}>
-        {PROJECTS.slice(0, placements.length).map((project, i) => (
+        {PROJECTS.slice(0, FRAME_PLACEMENTS.length).map((project, i) => (
           <ProjectFrame
             key={project.id}
             project={project}
-            position={placements[i].pos}
-            rotation={placements[i].rot}
+            position={FRAME_PLACEMENTS[i].pos}
+            rotation={FRAME_PLACEMENTS[i].rot}
             isActive={selected?.id === project.id}
-            onSelect={onSelect}
+            onSelect={(proj) => onSelect(proj, i)}
           />
         ))}
       </Suspense>
 
       <OrbitControls
+        ref={controlsRef}
         enablePan={false}
-        minDistance={2.8}
+        minDistance={2.4}
         maxDistance={7.6}
         maxPolarAngle={Math.PI / 2.02}
-        minPolarAngle={0.45}
-        target={[0, 0.25, -0.6]}
+        minPolarAngle={0.42}
+        target={DEFAULT_CAM.target}
         enableDamping={!reducedMotion}
+      />
+
+      <CameraRig
+        focusIndex={focusIndex}
+        controlsRef={controlsRef}
+        reducedMotion={reducedMotion}
       />
     </>
   );
 }
 
-export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion, sound }) {
-  const [selected, setSelected] = useState(null);
+export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion, sound, t }) {
+  const [focusIndex, setFocusIndex] = useState(null);
+  const selected = focusIndex !== null ? PROJECTS[focusIndex] : null;
 
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') onExit();
+      if (e.key === 'ArrowRight') {
+        setFocusIndex((prev) => (prev === null ? 0 : (prev + 1) % PROJECTS.length));
+      }
+      if (e.key === 'ArrowLeft') {
+        setFocusIndex((prev) => (prev === null ? PROJECTS.length - 1 : (prev - 1 + PROJECTS.length) % PROJECTS.length));
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => {
@@ -236,6 +332,14 @@ export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion,
       window.removeEventListener('keydown', onKey);
     };
   }, [onExit]);
+
+  const stepFocus = (delta) => {
+    sound.tap();
+    setFocusIndex((prev) => {
+      if (prev === null) return delta > 0 ? 0 : PROJECTS.length - 1;
+      return (prev + delta + PROJECTS.length) % PROJECTS.length;
+    });
+  };
 
   return (
     <div className="pos-3d-overlay" role="dialog" aria-modal="true" aria-label="Ilham 3D Portfolio Space">
@@ -248,25 +352,37 @@ export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion,
             onExit();
           }}
         >
-          ← Back to POS
+          {t.threeD.backPos}
         </button>
-        <div className="pos-3d-hud-pill">
-          Drag to orbit · Scroll to zoom · Click any frame
-        </div>
+        <div className="pos-3d-hud-pill">{t.threeD.hudHint}</div>
       </div>
 
-      <CanvasErrorBoundary onExit={onExit}>
-        <Canvas camera={{ position: [0, 1.15, 5.2], fov: 46 }} dpr={[1, 1.75]}>
+      <CanvasErrorBoundary onExit={onExit} t={t}>
+        <Canvas shadows camera={{ position: DEFAULT_CAM.pos, fov: 46 }} dpr={[1, 1.75]}>
           <StudioRoom
             selected={selected}
-            onSelect={(proj) => {
+            focusIndex={focusIndex}
+            onSelect={(_proj, idx) => {
               sound.select(true);
-              setSelected(proj);
+              setFocusIndex(idx);
             }}
             reducedMotion={reducedMotion}
           />
         </Canvas>
       </CanvasErrorBoundary>
+
+      {/* Mobile & Desktop Quick-Step Camera Stepper */}
+      <div className="pos-3d-stepper" role="group" aria-label="Step through 3D project frames">
+        <button type="button" className="pos-3d-step-btn" onClick={() => stepFocus(-1)}>
+          {t.threeD.prev}
+        </button>
+        <span className="pos-3d-step-count">
+          {focusIndex === null ? `0 / ${PROJECTS.length}` : `${focusIndex + 1} / ${PROJECTS.length}`}
+        </span>
+        <button type="button" className="pos-3d-step-btn" onClick={() => stepFocus(1)}>
+          {t.threeD.next}
+        </button>
+      </div>
 
       {selected && (
         <div className="pos-3d-inspector" role="region" aria-label={`${selected.title} details`}>
@@ -278,7 +394,7 @@ export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion,
             <button
               type="button"
               className="pos-3d-insp-close"
-              onClick={() => setSelected(null)}
+              onClick={() => setFocusIndex(null)}
               aria-label="Close inspector"
             >
               ×
@@ -295,7 +411,7 @@ export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion,
                   onOpenPreview(selected);
                 }}
               >
-                Live preview
+                {t.projects.livePreview}
               </button>
             )}
             <a
@@ -307,7 +423,7 @@ export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion,
               }`}
               onClick={() => sound.tap()}
             >
-              Visit site ↗
+              {t.projects.visitSite}
             </a>
           </div>
         </div>

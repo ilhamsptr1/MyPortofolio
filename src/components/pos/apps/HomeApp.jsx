@@ -4,6 +4,7 @@ import {
   InventoryIcon,
   PrivacyIcon,
   ProjectsIcon,
+  ResumeIcon,
   SettingsIcon,
   ThreeDIcon,
 } from '../AppIcons';
@@ -15,81 +16,65 @@ export default function HomeApp({
   showToast,
   onDismissToast,
   onOpenApp,
+  t,
 }) {
   const dark = theme === 'dark';
 
   const apps = [
     {
       id: 'projects',
-      label: 'Projects',
+      label: t.home.apps.projects,
       icon: <ProjectsIcon dark={dark} reducedMotion={reducedMotion} />,
     },
     {
       id: '3d',
-      label: '3D',
+      label: t.home.apps['3d'],
       icon: <ThreeDIcon />,
     },
     {
       id: 'inventory',
-      label: 'Inventory',
+      label: t.home.apps.inventory,
       icon: <InventoryIcon dark={dark} />,
     },
     {
+      id: 'resume',
+      label: t.home.apps.resume,
+      icon: <ResumeIcon dark={dark} />,
+    },
+    {
       id: 'about',
-      label: 'About',
+      label: t.home.apps.about,
       icon: <AboutIcon dark={dark} />,
     },
     {
       id: 'contact',
-      label: 'Contact',
+      label: t.home.apps.contact,
       icon: <ContactIcon dark={dark} />,
     },
     {
       id: 'privacy',
-      label: 'Privacy',
+      label: t.home.apps.privacy,
       icon: <PrivacyIcon dark={dark} />,
     },
     {
       id: 'settings',
-      label: 'Settings',
+      label: t.home.apps.settings,
       icon: <SettingsIcon dark={dark} />,
     },
   ];
 
   return (
     <div className="pos-home">
-      {showToast && (
-        <div className="pos-toast" role="status" aria-live="polite">
-          <div className="pos-toast-top">
-            <span className="pos-toast-domain">{PROFILE.handle.toUpperCase()}</span>
-            <div className="pos-toast-meta">
-              <span>now</span>
-              <button
-                type="button"
-                className="pos-toast-close"
-                onClick={onDismissToast}
-                aria-label="Dismiss notice"
-              >
-                ×
-              </button>
-            </div>
-          </div>
-          <div className="pos-toast-title">Everything here is an app</div>
-          <div className="pos-toast-body">
-            Select projects to print a receipt, explore 3D, or inspect tools and contact.
-          </div>
-        </div>
-      )}
-
-      {/* Crumpled thermal-paper welcome banner matching amuleeuw.com */}
+      {/* Crumpled thermal-paper welcome banner with instant role identity */}
       <div className="pos-banner" aria-label="Welcome banner">
         <div className="pos-banner-paper">
           <div className="pos-banner-title">{PROFILE.handle.toUpperCase()}</div>
-          <div className="pos-banner-sub">THANK YOU FOR VISITING</div>
+          <div className="pos-banner-role">{t.home.bannerRole}</div>
+          <div className="pos-banner-sub">{t.home.bannerThanks}</div>
         </div>
       </div>
 
-      {/* 7-app POS Launcher Grid (Spaza & Inquire omitted per user request) */}
+      {/* Symmetrical 8-app POS Launcher Grid (4x2 Desktop, balanced on Mobile) */}
       <div className="pos-grid" role="list" aria-label="Portfolio apps">
         {apps.map((app) => (
           <button
@@ -104,6 +89,28 @@ export default function HomeApp({
           </button>
         ))}
       </div>
+
+      {/* Non-overlapping bottom frosted toast notification */}
+      {showToast && (
+        <div className="pos-toast" role="status" aria-live="polite">
+          <div className="pos-toast-top">
+            <span className="pos-toast-domain">{PROFILE.handle.toUpperCase()}</span>
+            <div className="pos-toast-meta">
+              <span>now</span>
+              <button
+                type="button"
+                className="pos-toast-close"
+                onClick={onDismissToast}
+                aria-label={t.home.dismiss}
+              >
+                ×
+              </button>
+            </div>
+          </div>
+          <div className="pos-toast-title">{t.home.toastTitle}</div>
+          <div className="pos-toast-body">{t.home.toastBody}</div>
+        </div>
+      )}
     </div>
   );
 }

@@ -19,6 +19,7 @@ export default function PosShell({
   onHome,
   canGoBack,
   isBootingMark,
+  t,
   children,
 }) {
   const [clock, setClock] = useState(() => formatClock(new Date()));
@@ -53,20 +54,20 @@ export default function PosShell({
         </div>
       </div>
 
-      {/* Floating Top-Left Home Mark Button (matches amuleeuw.com) */}
+      {/* Floating Top-Left Home Mark Button */}
       <button
         type="button"
         className="pos-float-home"
         onClick={onHome}
-        aria-label="Return to POS Home"
-        title="Home"
+        aria-label={t.nav.home}
+        title={t.nav.home}
       >
         <span className="pos-float-home-box">
           <IlhamMark className="pos-float-home-svg" color="#141414" />
         </span>
       </button>
 
-      {/* Floating Bottom-Right Audio Mute Toggle (matches amuleeuw.com) */}
+      {/* Floating Audio Mute Toggle */}
       <button
         type="button"
         className="pos-float-mute"
@@ -146,10 +147,12 @@ export default function PosShell({
               <nav className="pos-nav-bar" aria-label="POS terminal controls">
                 <button
                   type="button"
-                  className="pos-key"
+                  className={`pos-key ${!canGoBack ? 'is-dimmed' : ''}`}
                   onClick={onBack}
-                  aria-label="Back"
-                  title={canGoBack ? 'Back' : 'Back to Home'}
+                  disabled={!canGoBack}
+                  aria-disabled={!canGoBack}
+                  aria-label={t.nav.back}
+                  title={t.nav.back}
                 >
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M15 18l-6-6 6-6" />
@@ -159,8 +162,8 @@ export default function PosShell({
                   type="button"
                   className="pos-key"
                   onClick={onHome}
-                  aria-label="Home"
-                  title="Home"
+                  aria-label={t.nav.home}
+                  title={t.nav.home}
                 >
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.1" aria-hidden="true">
                     <circle cx="12" cy="12" r="6.5" />
