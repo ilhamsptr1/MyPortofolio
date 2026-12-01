@@ -1,0 +1,2583 @@
+/* ==========================================================================
+   ILHAM SAPUTRA POS PORTFOLIO SYSTEM
+   Inspired by tactile Point-of-Sale hardware & clean editorial clarity.
+   WCAG AA verified Light & Dark palettes.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #000000;
+  color: #141414;
+}
+
+button,
+input,
+a {
+  font-family: inherit;
+}
+
+button:not(:disabled),
+a[href] {
+  cursor: pointer;
+}
+
+/* Custom hand pointer on desktop fine-pointer devices */
+html.has-hand-cursor,
+html.has-hand-cursor * {
+  cursor: none !important;
+}
+
+.pos-hand-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  margin-left: -10px;
+  margin-top: -4px;
+  transition: opacity 140ms ease;
+  will-change: transform;
+}
+
+.pos-hand-cursor.is-visible {
+  opacity: 1;
+}
+
+.pos-hand-svg {
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+  transition: transform 90ms ease;
+}
+
+.pos-hand-cursor.is-pressed .pos-hand-svg {
+  transform: scale(0.9);
+}
+
+/* Keyboard accessible skip link */
+.pos-skip-link {
+  position: fixed;
+  top: -80px;
+  left: 12px;
+  z-index: 10000;
+  padding: 10px 16px;
+  background: #141414;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pos-skip-link:focus-visible {
+  top: 12px;
+  outline: 3px solid #ffe84d;
+  outline-offset: 2px;
+}
+
+/* Global visible keyboard focus ring (WCAG 2.4.7) */
+:focus-visible {
+  outline: 2px solid var(--s-fg, #141414);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PALETTES (Light & Dark — all contrast ratios verified >= 5.7:1)
+   ========================================================================== */
+.pos-stage.pos-pal-white {
+  --s-bg: #ffffff;
+  --s-fg: #141414;
+  --s-panel: #f7f6f4;
+  --s-tile: #f1f0ec;
+  --s-accent: #c82000;
+  --s-accent-link: #c82000;
+  --s-on-accent: #ffffff;
+  --s-line: rgba(20, 20, 20, 0.14);
+  --s-muted: #595959;
+  --s-card: #ffffff;
+  --s-toast-bg: rgba(248, 248, 246, 0.94);
+  --s-toast-border: rgba(20, 20, 20, 0.1);
+}
+
+.pos-stage.pos-pal-black {
+  --s-bg: #141413;
+  --s-fg: #f1f0eb;
+  --s-panel: #1c1b19;
+  --s-tile: #262522;
+  --s-accent: #c82000;
+  --s-accent-link: #ff6347;
+  --s-on-accent: #ffffff;
+  --s-line: rgba(241, 240, 235, 0.16);
+  --s-muted: #b3b1a8;
+  --s-card: #1c1b19;
+  --s-toast-bg: rgba(42, 41, 38, 0.94);
+  --s-toast-border: rgba(241, 240, 235, 0.16);
+}
+
+/* ==========================================================================
+   1. RETRO SCANNER BOOT SCREEN (#3911c8 + #9ba6d0)
+   ========================================================================== */
+.pos-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pos-boot-box {
+  width: min(800px, 92vw);
+  height: min(450px, 78vh);
+  min-height: 360px;
+  background: #3911c8;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px 16px;
+  gap: 18px;
+}
+
+.pos-boot-header {
+  background: #9ba6d0;
+  padding: 9px 18px;
+  text-align: center;
+}
+
+.pos-boot-header h2 {
+  margin: 0;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 700;
+  color: #000000;
+}
+
+.pos-boot-pct {
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-boot-panel {
+  flex: 1;
+  margin: 10px 28px;
+  background: #9ba6d0;
+  padding: 20px 24px;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pos-boot-title {
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.pos-boot-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pos-boot-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(13px, 1.45vw, 18px);
+  font-weight: 700;
+  color: #000000;
+}
+
+.pos-boot-conn {
+  margin-top: 14px;
+}
+
+.pos-boot-conn p {
+  margin: 4px 0;
+  font-size: clamp(13px, 1.45vw, 18px);
+  font-weight: 700;
+  color: #000000;
+}
+
+.pos-boot-enter {
+  width: 100%;
+  background: #9ba6d0;
+  color: #000000;
+  border: 2px solid transparent;
+  padding: 10px 24px;
+  text-align: left;
+  font-size: clamp(14px, 1.5vw, 18px);
+  font-weight: 700;
+  min-height: 44px;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.pos-boot-enter:hover {
+  background: #aeb8df;
+  border-color: #ffffff;
+}
+
+.pos-boot-enter:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. OUTER STUDIO WALL & PHYSICAL POS HARDWARE SHELL
+   ========================================================================== */
+.pos-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Warm olive studio wall matching amuleeuw.com */
+.pos-wall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 42%, #cfcc7b 0%, #c4c170 55%, #b5b262 100%);
+}
+
+.pos-mobile-desk {
+  display: none;
+}
+
+/* Floating top-left Home mark button */
+.pos-float-home {
+  position: fixed;
+  top: 24px;
+  left: 28px;
+  z-index: 30;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transition: transform 160ms ease;
+}
+
+.pos-float-home:hover {
+  transform: scale(1.06);
+}
+
+.pos-float-home-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.pos-float-home-svg {
+  width: 34px;
+  height: 34px;
+}
+
+/* Floating bottom-right Mute toggle */
+.pos-float-mute {
+  position: fixed;
+  bottom: 20px;
+  right: 24px;
+  z-index: 30;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+  transition: transform 140ms ease;
+}
+
+.pos-float-mute:hover {
+  transform: scale(1.08);
+}
+
+/* Physical POS Till Wrapper */
+.pos-hardware-wrap {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 68px 0;
+}
+
+.pos-hardware {
+  position: relative;
+  width: min(1140px, 100%);
+  height: min(760px, 88vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pos-mobile-cap {
+  display: none;
+}
+
+/* Matte-black POS Monitor Bezel */
+.pos-bezel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: clamp(22px, 3.2vw, 44px) clamp(24px, 3.4vw, 46px);
+  border-radius: 16px;
+  background:
+    linear-gradient(155deg, #2b2c2e 0%, #1c1d1f 28%, #18191b 75%, #232426 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.65),
+    0 24px 48px rgba(0, 0, 0, 0.34),
+    0 6px 16px rgba(0, 0, 0, 0.25);
+  display: flex;
+}
+
+/* Iconic Right-Side Magnetic Stripe Card Reader */
+.pos-card-reader {
+  position: absolute;
+  top: 22%;
+  right: -46px;
+  width: 48px;
+  height: 36%;
+  border-radius: 0 12px 12px 0;
+  background: linear-gradient(90deg, #131415 0%, #2a2b2d 42%, #191a1c 74%, #262729 100%);
+  box-shadow:
+    inset -1px 0 2px rgba(255, 255, 255, 0.12),
+    8px 10px 22px rgba(0, 0, 0, 0.26);
+  display: flex;
+  justify-content: center;
+}
+
+.pos-card-slot {
+  width: 7px;
+  height: 100%;
+  background: #080809;
+  box-shadow: inset 1px 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Angled Pedestal Stand beneath monitor */
+.pos-stand {
+  width: 24%;
+  min-width: 170px;
+  height: 92px;
+  margin-top: -6px;
+  margin-bottom: -86px;
+  background: linear-gradient(180deg, #0b0b0c 0%, #1c1d1f 45%, #111214 100%);
+  clip-path: polygon(12% 0%, 88% 0%, 100% 100%, 0% 100%);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+   3. TOUCHSCREEN OS CHROME
+   ========================================================================== */
+.pos-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--s-bg);
+  color: var(--s-fg);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.55);
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.pos-status-bar {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--s-bg);
+  color: var(--s-fg);
+}
+
+.pos-status-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-title-bar {
+  flex: 0 0 auto;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--s-line);
+  background: linear-gradient(var(--s-bg), var(--s-panel));
+}
+
+.pos-title-text {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--s-fg);
+}
+
+.pos-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--s-bg);
+}
+
+.pos-splash-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--s-bg);
+  color: var(--s-muted);
+}
+
+.pos-splash-svg {
+  width: 168px;
+  height: 168px;
+  animation: posMarkFade 750ms ease both;
+}
+
+@keyframes posMarkFade {
+  0% { opacity: 0; transform: scale(0.92); }
+  40% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.7; transform: scale(1.03); }
+}
+
+.pos-nav-bar {
+  flex: 0 0 auto;
+  height: 48px;
+  border-top: 1px solid var(--s-line);
+  background: var(--s-bg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.pos-key {
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+
+.pos-key:hover {
+  background: var(--s-panel);
+}
+
+.pos-key:active {
+  opacity: 0.65;
+}
+
+/* App open animation */
+.pos-app {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--s-bg);
+  color: var(--s-fg);
+  animation: posAppOpen 320ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes posAppOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   4. HOME LAUNCHER APP
+   ========================================================================== */
+.pos-home {
+  position: absolute;
+  inset: 0;
+  padding: 20px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  animation: posHomeIn 260ms ease both;
+}
+
+@keyframes posHomeIn {
+  from { opacity: 0; transform: scale(1.02); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Frosted floating toast banner */
+.pos-toast {
+  position: absolute;
+  top: 14px;
+  left: 18px;
+  right: 18px;
+  z-index: 12;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--s-toast-bg);
+  border: 1px solid var(--s-toast-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(10px);
+}
+
+.pos-toast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--s-muted);
+  margin-bottom: 3px;
+}
+
+.pos-toast-domain {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pos-toast-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pos-toast-close {
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  font-size: 18px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pos-toast-close:hover {
+  background: var(--s-tile);
+}
+
+.pos-toast-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--s-fg);
+  margin-bottom: 2px;
+}
+
+.pos-toast-body {
+  font-size: 13px;
+  color: var(--s-muted);
+}
+
+/* Thermal paper welcome banner */
+.pos-banner {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 152px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 22% 30%, rgba(0, 0, 0, 0.025) 0%, transparent 45%),
+    radial-gradient(circle at 74% 68%, rgba(0, 0, 0, 0.03) 0%, transparent 50%),
+    linear-gradient(125deg, #fbfbfa 0%, #f3f2ee 48%, #fafaf8 100%);
+  border: 1px solid var(--s-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pos-banner-paper {
+  text-align: center;
+  padding: 24px 20px;
+  color: #141414;
+}
+
+.pos-banner-title {
+  font-family: 'VT323', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 0.96;
+  letter-spacing: 0.05em;
+  color: #141414;
+}
+
+.pos-banner-sub {
+  font-family: 'VT323', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: clamp(19px, 2.2vw, 27px);
+  letter-spacing: 0.07em;
+  color: #2b2b29;
+  margin-top: 2px;
+}
+
+/* App icon launcher grid (7 apps) */
+.pos-grid {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  justify-items: center;
+  gap: 22px 16px;
+  padding: 6px 8px 12px;
+}
+
+.pos-tile {
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 84px;
+  border-radius: 16px;
+  transition: transform 130ms ease;
+}
+
+.pos-tile:hover .pos-icon-box {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.04);
+}
+
+.pos-tile:active .pos-icon-box {
+  transform: scale(0.94);
+}
+
+.pos-tile-icon {
+  display: block;
+}
+
+.pos-tile-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--s-fg);
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Individual Rounded-Square App Icons (76x76) */
+.pos-icon-box {
+  width: 76px;
+  height: 76px;
+  border-radius: 17px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--s-line);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.pos-pal-black .pos-icon-box {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.pos-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pos-icon-proj {
+  flex-direction: column;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  padding: 8px;
+}
+
+.pos-icon-proj-top {
+  font-size: 13.5px;
+}
+
+.pos-icon-proj-bot {
+  font-size: 13.5px;
+}
+
+.pos-icon-about.is-light .pos-icon-img {
+  filter: grayscale(1) contrast(1.65) brightness(1.04);
+}
+
+.pos-icon-about.is-dark .pos-icon-img {
+  filter: contrast(1.08) saturate(1.1);
+}
+
+.pos-icon-privacy-card {
+  width: 40px;
+  height: 52px;
+  border-radius: 2px;
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  font-size: 5.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-align: left;
+}
+
+.pos-icon-switch {
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+}
+
+.pos-icon-switch-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   5. PROJECTS APP (Split Selector + Thermal Paper Receipt)
+   ========================================================================== */
+.pos-projects {
+  display: flex;
+  overflow: hidden;
+}
+
+.pos-projects-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 14px 18px 20px;
+}
+
+.pos-projects-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pos-projects-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--s-fg);
+}
+
+.pos-projects-hint {
+  font-size: 12.5px;
+  color: var(--s-muted);
+}
+
+.pos-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.pos-proj-card {
+  border: 1.5px solid var(--s-line);
+  border-radius: 10px;
+  background: var(--s-card);
+  color: var(--s-fg);
+  padding: 7px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 120ms ease, transform 120ms ease;
+}
+
+.pos-proj-card:hover {
+  border-color: var(--s-fg);
+}
+
+.pos-proj-card.is-selected {
+  border-color: var(--s-fg);
+  box-shadow: inset 0 0 0 1px var(--s-fg);
+}
+
+.pos-proj-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--s-tile);
+}
+
+.pos-proj-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pos-proj-check {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #141414;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+}
+
+.pos-proj-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pos-proj-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--s-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pos-proj-year {
+  font-size: 11.5px;
+  color: var(--s-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Right selected receipt cart pane */
+.pos-projects-right {
+  flex: 0 0 250px;
+  border-left: 1px solid var(--s-line);
+  background: var(--s-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+}
+
+.pos-selected-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.pos-selected-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pos-clear-btn {
+  border: 1px solid var(--s-line);
+  background: var(--s-card);
+  color: var(--s-fg);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  min-height: 32px;
+}
+
+.pos-clear-btn:hover {
+  background: var(--s-tile);
+}
+
+.pos-selected-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pos-selected-empty {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--s-muted);
+}
+
+.pos-selected-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--s-line);
+}
+
+.pos-selected-bar {
+  width: 3px;
+  height: 22px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.pos-selected-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--s-fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pos-selected-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--s-line);
+  background: var(--s-card);
+  color: var(--s-fg);
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pos-selected-remove:hover {
+  background: var(--s-tile);
+}
+
+.pos-selected-foot {
+  flex: 0 0 auto;
+  border-top: 1px solid var(--s-line);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+.pos-selected-years {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--s-muted);
+  margin-bottom: 10px;
+}
+
+.pos-selected-years strong {
+  color: var(--s-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-view-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 6px;
+  border: 1px solid var(--s-line);
+  background: var(--s-tile);
+  color: var(--s-muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.pos-view-btn.is-ready {
+  border-color: var(--s-accent);
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+}
+
+.pos-view-btn.is-ready:hover {
+  filter: brightness(1.08);
+}
+
+.pos-view-btn:disabled {
+  cursor: not-allowed;
+}
+
+/* Printed Thermal Paper Receipt View */
+.pos-receipt-stage {
+  padding: 20px 16px 32px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--s-bg);
+}
+
+.pos-receipt-sheet {
+  width: min(500px, 100%);
+  background:
+    linear-gradient(180deg, #f6f5f2 0%, #f1f0ec 50%, #f5f4f0 100%);
+  color: #141414;
+  padding: 24px 22px 26px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  position: relative;
+}
+
+.pos-receipt-sheet::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  background:
+    linear-gradient(135deg, #f5f4f0 33.3%, transparent 33.3%) 0 0 / 12px 8px repeat-x,
+    linear-gradient(225deg, #f5f4f0 33.3%, transparent 33.3%) 0 0 / 12px 8px repeat-x;
+}
+
+.pos-rc-head {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.pos-rc-brand {
+  font-family: 'VT323', 'JetBrains Mono', monospace;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: #141414;
+}
+
+.pos-rc-loc {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #3d3d3a;
+  margin-top: 2px;
+}
+
+.pos-rc-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #2b2b28;
+}
+
+.pos-rc-meta-right {
+  text-align: right;
+}
+
+.pos-rc-rule {
+  border-top: 1px dashed #6e6e68;
+  margin: 14px 0;
+}
+
+.pos-rc-items {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pos-rc-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.pos-rc-media {
+  width: 100%;
+  aspect-ratio: 840 / 500;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(20, 20, 20, 0.14);
+  background: #e5e4df;
+  margin-bottom: 10px;
+}
+
+.pos-rc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pos-rc-desc {
+  margin: 0 0 10px;
+  font-family: 'Switzer', -apple-system, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #262624;
+}
+
+.pos-rc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.pos-rc-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #e7e5df;
+  color: #141414;
+  font-weight: 600;
+}
+
+.pos-rc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pos-rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-family: 'Switzer', -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #141414;
+  transition: filter 120ms ease, background 120ms ease;
+}
+
+.pos-rc-btn-primary {
+  background: #c82000;
+  border-color: #c82000;
+  color: #ffffff;
+}
+
+.pos-rc-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.pos-rc-btn-secondary {
+  background: #ffffff;
+  color: #141414;
+  border-color: rgba(20, 20, 20, 0.28);
+}
+
+.pos-rc-btn-secondary:hover {
+  background: #ebe9e4;
+}
+
+.pos-rc-footer {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.pos-rc-qr {
+  margin: 4px 0 6px;
+}
+
+.pos-rc-thanks {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pos-rc-copy {
+  font-size: 10.5px;
+  color: #4f4f4a;
+}
+
+.pos-rc-footer-btns {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   6. 3D APP CARD & INTERACTIVE 3D SPACE OVERLAY
+   ========================================================================== */
+.pos-3d {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pos-3d-hero {
+  flex: 1 1 auto;
+  min-height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--s-line);
+  background: #c7c270;
+}
+
+.pos-3d-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pos-3d-copy {
+  flex: 0 0 auto;
+}
+
+.pos-3d-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--s-fg);
+}
+
+.pos-3d-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--s-muted);
+}
+
+.pos-3d-cta {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 120ms ease;
+}
+
+.pos-3d-cta:hover {
+  filter: brightness(1.08);
+}
+
+.pos-3d-overlay,
+.pos-3d-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: #c8c574;
+}
+
+.pos-3d-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #141414;
+}
+
+.pos-3d-hud-top {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  z-index: 410;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.pos-3d-exit-btn {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #141413;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+.pos-3d-hud-pill {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(20, 20, 19, 0.84);
+  color: #f1f0eb;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pos-3d-inspector {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 415;
+  width: min(460px, calc(100vw - 32px));
+  background: #ffffff;
+  color: #141414;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.pos-3d-insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.pos-3d-insp-close {
+  border: 0;
+  background: transparent;
+  color: #141414;
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+.pos-3d-insp-desc {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #4a4a46;
+}
+
+.pos-3d-insp-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pos-3d-fallback {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  color: #141414;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   7. INVENTORY APP (3-column Notes/Finder split matching 13_desktop_inventory)
+   ========================================================================== */
+.pos-inventory {
+  display: grid;
+  grid-template-columns: 142px 232px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.pos-inv-sidebar {
+  background: var(--s-panel);
+  border-right: 1px solid var(--s-line);
+  padding: 14px 10px;
+  overflow-y: auto;
+}
+
+.pos-inv-heading {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--s-muted);
+  padding: 0 10px 8px;
+}
+
+.pos-inv-cats {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pos-inv-cat {
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  border-radius: 7px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  min-height: 38px;
+}
+
+.pos-inv-cat-icon {
+  color: var(--s-accent-link);
+  display: inline-flex;
+}
+
+.pos-inv-cat.is-active {
+  background: var(--s-tile);
+  font-weight: 600;
+}
+
+.pos-inv-list {
+  border-right: 1px solid var(--s-line);
+  padding: 10px 8px;
+  overflow-y: auto;
+}
+
+.pos-inv-group {
+  margin-bottom: 12px;
+}
+
+.pos-inv-group-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--s-muted);
+  padding: 4px 8px 6px;
+}
+
+.pos-inv-row {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--s-fg);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  min-height: 44px;
+  transition: background 120ms ease;
+}
+
+.pos-inv-row:hover {
+  background: var(--s-panel);
+}
+
+.pos-inv-row.is-selected {
+  background: var(--s-accent);
+  color: var(--s-on-accent);
+}
+
+.pos-inv-badge {
+  width: 26px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.pos-inv-row-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.pos-inv-detail {
+  padding: 18px 22px 24px;
+  overflow-y: auto;
+}
+
+.pos-inv-cover {
+  width: 100%;
+  aspect-ratio: 16 / 8.5;
+  border-radius: 8px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.pos-inv-cover-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.pos-inv-cover-code {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.pos-inv-cover-sub {
+  font-size: 12.5px;
+  opacity: 0.9;
+}
+
+.pos-inv-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pos-inv-meta {
+  font-size: 13px;
+  color: var(--s-muted);
+  margin-bottom: 14px;
+}
+
+.pos-inv-source-link {
+  color: var(--s-fg);
+  text-underline-offset: 3px;
+}
+
+.pos-inv-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--s-line);
+  border-bottom: 1px solid var(--s-line);
+  padding: 10px 0;
+  margin-bottom: 14px;
+}
+
+.pos-inv-act-btn {
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 4px;
+  min-height: 48px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 8px;
+}
+
+.pos-inv-act-btn:hover {
+  background: var(--s-panel);
+}
+
+.pos-inv-act-btn.is-liked {
+  color: var(--s-accent-link);
+}
+
+.pos-inv-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--s-fg);
+}
+
+/* ==========================================================================
+   8. ABOUT APP (Editorial prose matching 14_desktop_about)
+   ========================================================================== */
+.pos-about {
+  padding: 36px 28px;
+  display: flex;
+  justify-content: center;
+}
+
+.pos-about-body {
+  width: min(540px, 100%);
+}
+
+.pos-about-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.pos-about-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--s-line);
+}
+
+.pos-about-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pos-about-role {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--s-muted);
+}
+
+.pos-about-p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--s-fg);
+}
+
+.pos-inline-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--s-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.pos-inline-link:hover {
+  color: var(--s-accent-link);
+}
+
+/* ==========================================================================
+   9. CONTACT APP (Directory + My Card matching 15 & 23 screenshots)
+   ========================================================================== */
+.pos-contact {
+  display: flex;
+  overflow: hidden;
+}
+
+.pos-contact-main {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 18px 24px;
+}
+
+.pos-contact-search-wrap {
+  margin-bottom: 12px;
+}
+
+.pos-contact-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--s-tile);
+  color: var(--s-muted);
+}
+
+.pos-contact-search input {
+  border: 0;
+  background: transparent;
+  color: var(--s-fg);
+  font-size: 14.5px;
+  width: 100%;
+  outline: none;
+}
+
+.pos-contact-me {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--s-line);
+  border-bottom: 1px solid var(--s-line);
+  background: transparent;
+  color: var(--s-fg);
+  padding: 14px 4px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  transition: background 120ms ease;
+}
+
+.pos-contact-me:hover {
+  background: var(--s-panel);
+}
+
+.pos-contact-me-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--s-line);
+  flex-shrink: 0;
+}
+
+.pos-contact-me-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pos-contact-me-text strong {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.pos-contact-me-text span {
+  font-size: 13px;
+  color: var(--s-muted);
+}
+
+.pos-contact-list {
+  padding-top: 8px;
+}
+
+.pos-contact-empty {
+  color: var(--s-muted);
+  font-size: 14px;
+  padding: 18px 4px;
+}
+
+.pos-contact-group {
+  margin-bottom: 12px;
+}
+
+.pos-contact-letter {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--s-fg);
+  padding: 6px 4px;
+}
+
+.pos-contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--s-fg);
+  min-height: 54px;
+  transition: background 120ms ease;
+}
+
+.pos-contact-row:hover {
+  background: var(--s-panel);
+}
+
+.pos-contact-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pos-contact-row-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-contact-row-text strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pos-contact-row-text span {
+  font-size: 13px;
+  color: var(--s-muted);
+}
+
+.pos-contact-index {
+  flex: 0 0 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding-right: 6px;
+}
+
+.pos-index-btn {
+  border: 0;
+  background: transparent;
+  color: var(--s-accent-link);
+  font-size: 11px;
+  font-weight: 700;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+/* My Card detail screen */
+.pos-contact-card-view {
+  padding: 14px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pos-contact-back {
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  color: var(--s-accent-link);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 8px;
+  min-height: 38px;
+}
+
+.pos-card-hero {
+  text-align: center;
+  margin: 4px 0 18px;
+}
+
+.pos-card-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--s-line);
+  margin-bottom: 10px;
+}
+
+.pos-card-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.pos-card-sub {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--s-muted);
+}
+
+.pos-card-quick-row {
+  width: min(490px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pos-card-pill {
+  border: 0;
+  border-radius: 12px;
+  background: var(--s-tile);
+  color: var(--s-accent-link);
+  text-decoration: none;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 62px;
+}
+
+.pos-card-pill:hover {
+  filter: brightness(0.96);
+}
+
+.pos-card-info-box {
+  width: min(490px, 100%);
+  border-radius: 12px;
+  background: var(--s-tile);
+  padding: 6px 16px;
+}
+
+.pos-card-info-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--s-line);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.pos-card-info-row:last-child {
+  border-bottom: 0;
+}
+
+.pos-card-info-label {
+  font-size: 12px;
+  color: var(--s-muted);
+}
+
+.pos-card-info-val {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--s-accent-link);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.pos-card-info-val:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   10. PRIVACY APP (Full-bleed Royal Blue #0056d6 matching 16_desktop_privacy)
+   ========================================================================== */
+.pos-privacy {
+  background: #0056d6;
+  color: #ffffff;
+  padding: 26px 28px 34px;
+}
+
+.pos-privacy-inner {
+  max-width: 680px;
+}
+
+.pos-privacy-heading {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.pos-privacy-updated {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e6f0ff;
+}
+
+.pos-privacy-lead {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+.pos-privacy-section {
+  margin-bottom: 18px;
+}
+
+.pos-privacy-section h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.pos-privacy-section p,
+.pos-privacy-foot {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #f4f8ff;
+}
+
+.pos-privacy-link {
+  color: #ffffff;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   11. SETTINGS APP (Mood swatches + toggles matching 17 & 17b screenshots)
+   ========================================================================== */
+.pos-settings {
+  padding: 18px 24px 28px;
+}
+
+.pos-settings-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-set-block {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--s-line);
+}
+
+.pos-set-row {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--s-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pos-set-row:last-child {
+  border-bottom: 0;
+}
+
+.pos-set-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--s-fg);
+}
+
+.pos-set-sub {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--s-muted);
+}
+
+.pos-mood-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.pos-mood-opt {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--s-fg);
+}
+
+.pos-mood-swatch {
+  width: 56px;
+  height: 56px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  border: 1.5px solid var(--s-line);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.pos-mood-dark {
+  background: #141413;
+  color: #ffffff;
+}
+
+.pos-mood-light {
+  background: #ffffff;
+  color: #141414;
+}
+
+.pos-mood-opt.is-active .pos-mood-swatch {
+  box-shadow: 0 0 0 2px var(--s-bg), 0 0 0 4px var(--s-fg);
+}
+
+.pos-mood-lbl {
+  font-size: 12.5px;
+  color: var(--s-muted);
+}
+
+.pos-mood-opt.is-active .pos-mood-lbl {
+  color: var(--s-fg);
+  font-weight: 700;
+}
+
+.pos-toggle-pill {
+  min-width: 78px;
+  min-height: 40px;
+  padding: 6px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--s-line);
+  background: var(--s-tile);
+  color: var(--s-fg);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.pos-toggle-pill.is-on {
+  background: var(--s-fg);
+  color: var(--s-bg);
+  border-color: var(--s-fg);
+}
+
+/* ==========================================================================
+   12. LIVE PROJECT PREVIEW MODAL & PLAIN PAGE FALLBACK
+   ========================================================================== */
+.pos-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.pos-modal-window {
+  width: min(1160px, 100%);
+  height: min(820px, 92vh);
+  background: #141413;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pos-modal-bar {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  background: #1c1b19;
+  color: #f1f0eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pos-modal-title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pos-modal-title strong {
+  font-size: 15px;
+}
+
+.pos-modal-title span {
+  font-size: 12px;
+  color: #b3b1a8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pos-modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pos-modal-link,
+.pos-modal-close {
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pos-modal-link {
+  background: #c82000;
+  color: #ffffff;
+}
+
+.pos-modal-close {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #f1f0eb;
+}
+
+.pos-modal-frame-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  background: #ffffff;
+}
+
+.pos-modal-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #141413;
+  color: #f1f0eb;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pos-modal-iframe {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.pos-plain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 700;
+  background: #ffffff;
+  color: #141414;
+  overflow-y: auto;
+  padding: 28px 20px 60px;
+}
+
+.pos-plain-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.pos-plain-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.pos-plain-close {
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 1px solid #141414;
+  background: #141414;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   13. RESPONSIVE TABLET & MOBILE SPEED-POINT TERMINAL (< 768px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pos-hardware-wrap {
+    padding: 18px 36px 0;
+  }
+
+  .pos-card-reader {
+    right: -30px;
+    width: 32px;
+  }
+
+  .pos-projects-right {
+    flex: 0 0 215px;
+  }
+
+  .pos-inventory {
+    grid-template-columns: 120px 190px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  /* Mobile desk/resume textured backdrop like 20_mobile_home.png */
+  .pos-wall {
+    background: linear-gradient(160deg, #4b4735 0%, #3a372a 100%);
+  }
+
+  .pos-mobile-desk {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 16px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .pos-desk-paper {
+    width: 118%;
+    min-height: 76%;
+    background: #d8d4c8;
+    color: rgba(20, 20, 20, 0.45);
+    transform: rotate(-1.4deg);
+    padding: 28px 22px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    line-height: 1.8;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.25);
+  }
+
+  .pos-desk-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pos-float-home {
+    top: 12px;
+    left: 14px;
+  }
+
+  .pos-float-home-box {
+    width: 36px;
+    height: 36px;
+  }
+
+  .pos-float-home-svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .pos-float-mute {
+    top: 10px;
+    right: 14px;
+    bottom: auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  .pos-hardware-wrap {
+    padding: 52px 14px 16px;
+  }
+
+  /* Handheld Speed-Point Terminal */
+  .pos-hardware {
+    width: 100%;
+    max-width: 410px;
+    height: 100%;
+    max-height: 770px;
+    border-radius: 30px;
+    background: linear-gradient(175deg, #252628 0%, #151618 45%, #111214 100%);
+    padding: 0 12px 18px;
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.14),
+      0 22px 44px rgba(0, 0, 0, 0.55);
+  }
+
+  .pos-mobile-cap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px 0 8px;
+    width: 100%;
+  }
+
+  .pos-mobile-cap-mark {
+    width: 36px;
+    height: 36px;
+    opacity: 0.72;
+  }
+
+  .pos-mobile-cam {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #46484d, #0a0b0c 72%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .pos-bezel {
+    padding: 0;
+    border-radius: 10px;
+    background: #0d0e10;
+    box-shadow: none;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .pos-card-reader,
+  .pos-stand {
+    display: none;
+  }
+
+  .pos-home {
+    padding: 14px 14px 12px;
+    gap: 14px;
+  }
+
+  .pos-banner {
+    min-height: 98px;
+  }
+
+  .pos-banner-paper {
+    padding: 14px 12px;
+  }
+
+  .pos-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 10px;
+    padding: 2px 0 8px;
+  }
+
+  .pos-tile {
+    min-width: 0;
+  }
+
+  .pos-icon-box {
+    width: 66px;
+    height: 66px;
+    border-radius: 15px;
+  }
+
+  /* Projects stacks vertically cleanly on mobile */
+  .pos-projects {
+    flex-direction: column;
+  }
+
+  .pos-projects-left {
+    padding: 12px;
+  }
+
+  .pos-projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .pos-projects-right {
+    flex: 0 0 auto;
+    border-left: 0;
+    border-top: 1px solid var(--s-line);
+    padding: 10px 12px 12px;
+    max-height: 40%;
+  }
+
+  .pos-selected-list {
+    max-height: 76px;
+  }
+
+  /* Inventory stacks cleanly on mobile */
+  .pos-inventory {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .pos-inv-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--s-line);
+    padding: 8px 10px;
+    flex: 0 0 auto;
+  }
+
+  .pos-inv-heading {
+    display: none;
+  }
+
+  .pos-inv-cats {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 6px;
+  }
+
+  .pos-inv-cat {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    min-height: 36px;
+  }
+
+  .pos-inv-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--s-line);
+    max-height: 150px;
+    flex: 0 0 auto;
+  }
+
+  .pos-inv-detail {
+    flex: 1 0 auto;
+    padding: 14px;
+  }
+
+  .pos-about {
+    padding: 20px 16px;
+  }
+
+  .pos-card-quick-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .pos-privacy {
+    padding: 18px 16px 26px;
+  }
+
+  .pos-settings {
+    padding: 14px 16px 22px;
+  }
+
+  .pos-boot-panel {
+    margin: 4px 10px;
+    padding: 14px 16px;
+  }
+
+  .pos-3d-hud-pill {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   14. REDUCED MOTION & PRINT RECEIPT SUPPORT
+   ========================================================================== */
+.pos-rm *,
+.pos-rm *::before,
+.pos-rm *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pos-app,
+  .pos-home,
+  .pos-splash-svg {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .pos-receipt-sheet,
+  .pos-receipt-sheet * {
+    visibility: visible;
+  }
+  .pos-receipt-sheet {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+  }
+  .pos-rc-footer-btns,
+  .pos-rc-actions {
+    display: none !important;
+  }
+}

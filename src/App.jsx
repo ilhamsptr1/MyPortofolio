@@ -1,244 +1,366 @@
-import { useState, Suspense, useEffect, useCallback, useLayoutEffect, lazy } from 'react';
-import { Canvas, useThree, useFrame, useLoader } from '@react-three/fiber';
-import { Preload, useTexture, Text, PerformanceMonitor } from '@react-three/drei';
-import * as THREE from 'three';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import BootScreen from './components/pos/BootScreen';
+import HandCursor from './components/pos/HandCursor';
+import LivePreviewModal from './components/pos/LivePreviewModal';
+import PlainPageModal from './components/pos/PlainPageModal';
+import PosShell from './components/pos/PosShell';
+import AboutApp from './components/pos/apps/AboutApp';
+import ContactApp from './components/pos/apps/ContactApp';
+import HomeApp from './components/pos/apps/HomeApp';
+import InventoryApp from './components/pos/apps/InventoryApp';
+import PrivacyApp from './components/pos/apps/PrivacyApp';
+import ProjectsApp from './components/pos/apps/ProjectsApp';
+import SettingsApp from './components/pos/apps/SettingsApp';
+import ThreeDApp from './components/pos/apps/ThreeDApp';
+import { createSoundPlayer } from './utils/posSound';
 
-import Preloader from './components/dom/Preloader';
-import PaperTransition from './components/dom/PaperTransition';
-import { AudioProvider, useAudio } from './context/AudioManager';
-import { initAudio } from './utils/audioManager';
-import { PerformanceProvider, usePerformance } from './context/PerformanceContext';
-import { SceneProvider, useScene } from './context/SceneContext';
-import NavigationUI from './components/ui/NavigationUI';
-import GlobalOverlay from './components/ui/GlobalOverlay';
-import ScreenReaderOverlay from './components/ui/ScreenReaderOverlay';
-import ProjectViewerModal from './components/ui/ProjectViewerModal';
-import { useDocumentMeta } from './hooks/useDocumentMeta';
-import posthog from 'posthog-js';
-import { loadSanityData } from './hooks/useSanityData';
+const Portfolio3DSpace = lazy(() => import('./components/pos/apps/Portfolio3DSpace'));
 
-// Initialize PostHog
-if (import.meta.env.VITE_POSTHOG_KEY) posthog.init(import.meta.env.VITE_POSTHOG_KEY, {
-  api_host: import.meta.env.VITE_POSTHOG_HOST,
-  person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
-});
-
-// Lazy load the heavy 3D experience
-const Experience = lazy(() => import('./components/canvas/Experience'));
-
-import './styles/main.scss';
-
-// --- CONDITIONAL ASSET PRELOADING ---
-// On high-end devices, preloads everything for zero stutter.
-// On mobile/low-end devices, only preloads core textures to prevent Out Of Memory crashes.
-import { 
-  ENTRANCE_TEXTURES, 
-  CORRIDOR_TEXTURES, 
-  UI_TEXTURES,
-  PRELOAD_ALL, 
-  PRELOAD_LOADER,
-  ABOUT_TEXTURES,
-  IMAGE_ASSETS,
-  filterTexturesByDevice
-} from './config/texturePreloadList';
-import { TextureLoader } from 'three';
-
-// Standard Browser-level Image Preloader (for <img> tags)
-const preloadBrowserImage = (path) => {
-  if (typeof window === 'undefined') return;
-  const img = new Image();
-  img.src = path;
+const VALID_APPS = new Set(['home', 'projects', '3d', 'inventory', 'about', 'contact', 'privacy', 'settings']);
+const APP_TITLES = {
+  home: 'Home',
+  projects: 'Projects',
+  '3d': '3D',
+  inventory: 'Inventory',
+  about: 'About',
+  contact: 'Contact',
+  privacy: 'Privacy',
+  settings: 'Settings',
 };
 
-const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-const isWeakCPU = typeof navigator.hardwareConcurrency !== 'undefined' && navigator.hardwareConcurrency <= 4;
-const isLowRAM = typeof navigator.deviceMemory !== 'undefined' && navigator.deviceMemory <= 4;
-const isSmallScreen = typeof window !== 'undefined' && window.innerWidth < 450;
-const isLowEnd = isMobileDevice || isWeakCPU || isLowRAM || isSmallScreen;
+const STORAGE_KEYS = {
+  theme: 'ilham_pos_theme_v1',
+  sound: 'ilham_pos_sound_v1',
+  reducedMotion: 'ilham_pos_rm_v1',
+  handCursor: 'ilham_pos_cursor_v1',
+};
 
-// Refined check for "hover capability" (non-touch devices should have hover: hover)
-// Laptops with touch screens (which also have a mouse/trackpad) will return true here.
-const supportsHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
-
-// Trigger Three.js preloads at module level (as standard for Drei)
-if (isLowEnd) {
-  const CORE_TEXTURES = [...ENTRANCE_TEXTURES, ...CORRIDOR_TEXTURES, ...UI_TEXTURES, ...IMAGE_ASSETS];
-  const filteredCore = filterTexturesByDevice(CORE_TEXTURES, supportsHover);
-  const filteredAbout = filterTexturesByDevice(ABOUT_TEXTURES, supportsHover);
-
-  filteredCore.forEach(path => useTexture.preload(path));
-  filteredAbout.forEach(path => useLoader.preload(TextureLoader, path));
-} else {
-  const filteredAll = filterTexturesByDevice(PRELOAD_ALL, supportsHover);
-  const filteredLoader = filterTexturesByDevice(PRELOAD_LOADER, supportsHover);
-  
-  filteredAll.forEach(path => useTexture.preload(path));
-  filteredLoader.forEach(path => useLoader.preload(TextureLoader, path));
+function readInitialAppFromPath() {
+  if (typeof window === 'undefined') return 'home';
+  const seg = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+  return VALID_APPS.has(seg) ? seg : 'home';
 }
 
-const FONT_URL = 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff';
-
-// Helper component to handle global audio enable on interaction
-const GlobalAudioEnabler = () => {
-  const { enableAudio } = useAudio();
-  useEffect(() => {
-    const handleInteraction = () => enableAudio();
-    window.addEventListener('click', handleInteraction, { once: true });
-    window.addEventListener('touchstart', handleInteraction, { once: true });
-    window.addEventListener('keydown', handleInteraction, { once: true });
-    return () => {
-      window.removeEventListener('click', handleInteraction);
-      window.removeEventListener('touchstart', handleInteraction);
-      window.removeEventListener('keydown', handleInteraction);
-    };
-  }, [enableAudio]);
-  return null;
-};
-
-// Scene background using corridor wall texture (static, no animation)
-const PaperSceneBackground = () => {
-  const { scene } = useThree();
-  const texture = useTexture('/textures/paper-texture.webp');
-
-  useEffect(() => {
-    texture.colorSpace = THREE.SRGBColorSpace;
-    scene.background = texture;
-
-    return () => {
-      scene.background = null;
-    };
-  }, [scene, texture]);
-
-  return null;
-};
-
-// Bridge component to use hooks inside SceneProvider
-// Handles dynamic meta tags + deep link auto-teleport
-function DocumentMetaBridge() {
-  useDocumentMeta();
-
-  const { initialRoom, deeplinkHandled, hasEntered, teleportTo, markEntered } = useScene();
-
-  // Deep linking: if user lands on e.g. /gallery, auto-teleport after scene loads
-  useEffect(() => {
-    if (initialRoom && hasEntered && !deeplinkHandled.current) {
-      deeplinkHandled.current = true;
-      // Small delay to let the corridor render first
-      setTimeout(() => teleportTo(initialRoom), 300);
+function readInitialTheme() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.theme);
+    if (saved === 'light' || saved === 'dark') {
+      return { theme: saved, source: 'user' };
     }
-  }, [initialRoom, hasEntered, teleportTo, deeplinkHandled]);
-
-  return null;
+  } catch {
+    // Fallback to light default
+  }
+  return { theme: 'light', source: 'system' };
 }
 
-function AppContent() {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [sceneReady, setSceneReady] = useState(false);
+function readBoolPref(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === 'true') return true;
+    if (saved === 'false') return false;
+  } catch {
+    // Ignore storage read failure
+  }
+  return fallback;
+}
 
-  // Use Performance Context
-  const { settings, downgradeTier, tier } = usePerformance();
+export default function App() {
+  const initialTheme = useMemo(readInitialTheme, []);
+  const [booted, setBooted] = useState(false);
+  const [bootMarkActive, setBootMarkActive] = useState(false);
+  const [activeApp, setActiveApp] = useState(readInitialAppFromPath);
+  const [subView, setSubView] = useState(null);
+  const [showToast, setShowToast] = useState(true);
+  const [in3DSpace, setIn3DSpace] = useState(false);
+  const [previewProject, setPreviewProject] = useState(null);
+  const [plainOpen, setPlainOpen] = useState(false);
 
-  // Force initialize audio in the background on mount
+  const [theme, setThemeState] = useState(initialTheme.theme);
+  const [themeSource, setThemeSource] = useState(initialTheme.source);
+  const [soundEnabled, setSoundEnabled] = useState(() => readBoolPref(STORAGE_KEYS.sound, true));
+  const [muted, setMuted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() => {
+    const prefersRM =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return readBoolPref(STORAGE_KEYS.reducedMotion, prefersRM);
+  });
+  const [handCursor, setHandCursor] = useState(() => readBoolPref(STORAGE_KEYS.handCursor, true));
+
+  const soundGateRef = useRef(true);
+  soundGateRef.current = soundEnabled && !muted;
+  const sound = useMemo(() => createSoundPlayer(() => soundGateRef.current), []);
+
+  // Auto-dismiss welcome toast smoothly after 6.5s once booted
   useEffect(() => {
-    initAudio();
+    if (!booted || !showToast) return;
+    const t = setTimeout(() => setShowToast(false), 6500);
+    return () => clearTimeout(t);
+  }, [booted, showToast]);
+
+  // Keep document title synchronized with active app
+  useEffect(() => {
+    const label = APP_TITLES[activeApp] || 'Home';
+    document.title = `${label} | Ilham Saputra`;
+  }, [activeApp]);
+
+  // Sync browser back/forward navigation
+  useEffect(() => {
+    const onPopState = () => {
+      setActiveApp(readInitialAppFromPath());
+      setSubView(null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const handleSceneReady = useCallback(() => {
-    requestAnimationFrame(() => {
-      setSceneReady(true);
+  const pushAppRoute = useCallback((appId) => {
+    const nextPath = appId === 'home' ? '/' : `/${appId}`;
+    if (window.location.pathname !== nextPath) {
+      try {
+        window.history.pushState({ app: appId }, '', nextPath);
+      } catch {
+        // Ignore history restrictions in sandboxed previews
+      }
+    }
+  }, []);
+
+  const handleEnterSite = useCallback(() => {
+    sound.boot();
+    setBooted(true);
+    if (!reducedMotion) {
+      setBootMarkActive(true);
+      setTimeout(() => setBootMarkActive(false), 750);
+    }
+  }, [reducedMotion, sound]);
+
+  const handleOpenApp = useCallback(
+    (appId) => {
+      if (!VALID_APPS.has(appId)) return;
+      sound.open();
+      setActiveApp(appId);
+      setSubView(null);
+      pushAppRoute(appId);
+    },
+    [pushAppRoute, sound]
+  );
+
+  const handleHome = useCallback(() => {
+    if (in3DSpace) setIn3DSpace(false);
+    if (activeApp !== 'home' || subView !== null) {
+      sound.back();
+    }
+    setActiveApp('home');
+    setSubView(null);
+    pushAppRoute('home');
+  }, [activeApp, in3DSpace, pushAppRoute, sound, subView]);
+
+  const handleBack = useCallback(() => {
+    if (previewProject) {
+      sound.back();
+      setPreviewProject(null);
+      return;
+    }
+    if (in3DSpace) {
+      sound.back();
+      setIn3DSpace(false);
+      return;
+    }
+    if (subView) {
+      sound.back();
+      setSubView(null);
+      return;
+    }
+    if (activeApp !== 'home') {
+      sound.back();
+      setActiveApp('home');
+      pushAppRoute('home');
+    } else {
+      sound.tap();
+    }
+  }, [activeApp, in3DSpace, previewProject, pushAppRoute, sound, subView]);
+
+  // Global Escape key pops nested views smoothly
+  useEffect(() => {
+    if (!booted) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape' && !previewProject && !in3DSpace && !plainOpen) {
+        if (subView) {
+          setSubView(null);
+        } else if (activeApp !== 'home') {
+          setActiveApp('home');
+          pushAppRoute('home');
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeApp, booted, in3DSpace, plainOpen, previewProject, pushAppRoute, subView]);
+
+  const handleSetTheme = useCallback((nextTheme) => {
+    setThemeState(nextTheme);
+    setThemeSource('user');
+    try {
+      localStorage.setItem(STORAGE_KEYS.theme, nextTheme);
+    } catch {
+      // Ignore storage error
+    }
+  }, []);
+
+  const handleToggleSound = useCallback(() => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(STORAGE_KEYS.sound, String(next));
+      } catch {
+        // Ignore
+      }
+      if (next && !muted) {
+        setTimeout(() => sound.tap(), 10);
+      }
+      return next;
+    });
+  }, [muted, sound]);
+
+  const handleToggleMute = useCallback(() => {
+    setMuted((prev) => {
+      const next = !prev;
+      if (!next && soundEnabled) {
+        setTimeout(() => sound.tap(), 10);
+      }
+      return next;
+    });
+  }, [sound, soundEnabled]);
+
+  const handleToggleReducedMotion = useCallback(() => {
+    setReducedMotion((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(STORAGE_KEYS.reducedMotion, String(next));
+      } catch {
+        // Ignore
+      }
+      return next;
     });
   }, []);
 
-  return (
-    <AudioProvider>
-      <SceneProvider>
-        <DocumentMetaBridge />
-        <GlobalAudioEnabler />
-        <div className="app">
-          {/* Full screen 3D Canvas */}
-          <div className="canvas-wrapper">
-            <Canvas
-              camera={{
-                position: [0, 0.2, 28],
-                fov: 60,
-                near: 0.1,
-                far: 150
-              }}
-              gl={{
-                antialias: settings.antialias,
-                alpha: false,
-                powerPreference: settings.powerPreference,
-                localClippingEnabled: true,
-                failIfMajorPerformanceCaveat: true
-              }}
-              dpr={settings.dpr}
-              shadows={settings.shadows}
-            >
-              <color attach="background" args={['#fafafa']} />
-              <fog attach="fog" args={['#fafafa', 15, 50]} />
-
-              {/* Scale performance down if fps drops */}
-              <PerformanceMonitor
-                onDecline={() => downgradeTier()}
-                flipflops={3}
-                onFallback={() => downgradeTier()}
-              />
-
-              {/* Advanced FPS & Performance Monitor */}
-              {/* <Perf position="top-left" minimal={false} /> */}
-
-              <Suspense fallback={null}>
-                <Experience
-                  isLoaded={isLoaded}
-                  onSceneReady={handleSceneReady}
-                  performanceTier={tier}
-                />
-                <Preload all />
-              </Suspense>
-            </Canvas>
-          </div>
-
-          {/* Navigation UI - Hamburger, Map, Back, Audio */}
-          {isLoaded && (
-            <>
-              <NavigationUI />
-              <GlobalOverlay />
-              <PaperTransition />
-              <ScreenReaderOverlay />
-              <ProjectViewerModal />
-            </>
-          )}
-
-          {/* 2D Preloader */}
-          <Preloader
-            ready={sceneReady}
-            onComplete={() => setIsLoaded(true)}
-          />
-        </div>
-      </SceneProvider>
-    </AudioProvider>
-  );
-}
-
-import { AchievementsProvider } from './context/AchievementsContext';
-
-export default function App() {
-  // Preload browser-based images (for standard <img> tags) immediately upon mounting App
-  // This ensures they are in the network waterfall during the initial loading phase.
-  useEffect(() => {
-    // Eagerly preload Sanity CMS data and images
-    loadSanityData();
-
-    const filteredImages = filterTexturesByDevice(IMAGE_ASSETS, supportsHover);
-    // console.log(`[Preload] Triggering browser-level image preloads for ${filteredImages.length} assets.`);
-    filteredImages.forEach(path => preloadBrowserImage(path));
+  const handleToggleHandCursor = useCallback(() => {
+    setHandCursor((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(STORAGE_KEYS.handCursor, String(next));
+      } catch {
+        // Ignore
+      }
+      return next;
+    });
   }, []);
 
+  const renderActiveApp = () => {
+    switch (activeApp) {
+      case 'projects':
+        return (
+          <ProjectsApp
+            sound={sound}
+            subView={subView}
+            onSetSubView={setSubView}
+            onOpenPreview={setPreviewProject}
+          />
+        );
+      case '3d':
+        return <ThreeDApp sound={sound} onWalkIn={() => setIn3DSpace(true)} />;
+      case 'inventory':
+        return <InventoryApp sound={sound} />;
+      case 'about':
+        return <AboutApp sound={sound} onOpenApp={handleOpenApp} />;
+      case 'contact':
+        return <ContactApp sound={sound} subView={subView} onSetSubView={setSubView} />;
+      case 'privacy':
+        return <PrivacyApp />;
+      case 'settings':
+        return (
+          <SettingsApp
+            theme={theme}
+            themeSource={themeSource}
+            onSetTheme={handleSetTheme}
+            soundEnabled={soundEnabled}
+            onToggleSound={handleToggleSound}
+            reducedMotion={reducedMotion}
+            onToggleReducedMotion={handleToggleReducedMotion}
+            handCursor={handCursor}
+            onToggleHandCursor={handleToggleHandCursor}
+            sound={sound}
+          />
+        );
+      default:
+        return (
+          <HomeApp
+            theme={theme}
+            reducedMotion={reducedMotion}
+            showToast={showToast}
+            onDismissToast={() => {
+              sound.tap();
+              setShowToast(false);
+            }}
+            onOpenApp={handleOpenApp}
+          />
+        );
+    }
+  };
+
   return (
-    <PerformanceProvider>
-      <AchievementsProvider>
-        <AppContent />
-      </AchievementsProvider>
-    </PerformanceProvider>
+    <>
+      <button
+        type="button"
+        id="read-link"
+        className="pos-skip-link"
+        onClick={() => setPlainOpen(true)}
+      >
+        Read this site as a page
+      </button>
+
+      <HandCursor enabled={handCursor && !reducedMotion && !in3DSpace} />
+
+      {!booted && <BootScreen onEnter={handleEnterSite} reducedMotion={reducedMotion} />}
+
+      <PosShell
+        title={APP_TITLES[activeApp] || 'Home'}
+        theme={theme}
+        reducedMotion={reducedMotion}
+        muted={muted || !soundEnabled}
+        onToggleMute={handleToggleMute}
+        onBack={handleBack}
+        onHome={handleHome}
+        canGoBack={activeApp !== 'home' || Boolean(subView)}
+        isBootingMark={bootMarkActive}
+      >
+        {renderActiveApp()}
+      </PosShell>
+
+      {in3DSpace && (
+        <Suspense
+          fallback={
+            <div className="pos-3d-loading" role="status">
+              Loading 3D studio...
+            </div>
+          }
+        >
+          <Portfolio3DSpace
+            onExit={() => setIn3DSpace(false)}
+            onOpenPreview={setPreviewProject}
+            reducedMotion={reducedMotion}
+            sound={sound}
+          />
+        </Suspense>
+      )}
+
+      <LivePreviewModal
+        project={previewProject}
+        onClose={() => setPreviewProject(null)}
+        sound={sound}
+      />
+
+      <PlainPageModal open={plainOpen} onClose={() => setPlainOpen(false)} />
+    </>
   );
 }

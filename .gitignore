@@ -36,6 +36,7 @@ yarn-error.log*
 # vercel & netlify
 .vercel
 .netlify
+.cloudflare
 
 # typescript
 *.tsbuildinfo
