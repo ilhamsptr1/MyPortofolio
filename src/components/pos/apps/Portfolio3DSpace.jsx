@@ -2,7 +2,7 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls, Text, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
-import { PROFILE, PROJECTS } from '../../../data/portfolioData';
+import { getProjectDescription, PROFILE, PROJECTS } from '../../../data/portfolioData';
 
 class CanvasErrorBoundary extends Component {
   constructor(props) {
@@ -312,7 +312,7 @@ function StudioRoom({ selected, focusIndex, onSelect, reducedMotion }) {
   );
 }
 
-export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion, sound, t }) {
+export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion, sound, lang = 'en', t }) {
   const [focusIndex, setFocusIndex] = useState(null);
   const selected = focusIndex !== null ? PROJECTS[focusIndex] : null;
 
@@ -400,7 +400,7 @@ export default function Portfolio3DSpace({ onExit, onOpenPreview, reducedMotion,
               ×
             </button>
           </div>
-          <p className="pos-3d-insp-desc">{selected.description}</p>
+          <p className="pos-3d-insp-desc">{getProjectDescription(selected, lang)}</p>
           <div className="pos-3d-insp-actions">
             {selected.embeddable !== false && (
               <button

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { PROFILE, PROJECTS } from '../../../data/portfolioData';
+import { getProjectDescription, PROFILE, PROJECTS } from '../../../data/portfolioData';
 import QrCodeSvg from '../QrCodeSvg';
 
 function formatReceiptStamp(date) {
@@ -16,6 +16,7 @@ export default function ProjectsApp({
   subView,
   onSetSubView,
   onOpenPreview,
+  lang = 'en',
   t,
 }) {
   const [selectedIds, setSelectedIds] = useState([]);
@@ -130,7 +131,7 @@ export default function ProjectsApp({
                   />
                 </div>
 
-                <p className="pos-rc-desc">{project.description}</p>
+                <p className="pos-rc-desc">{getProjectDescription(project, lang)}</p>
 
                 <div className="pos-rc-tags">
                   {project.stack.map((tag) => (

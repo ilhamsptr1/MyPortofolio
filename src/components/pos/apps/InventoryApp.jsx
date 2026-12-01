@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { INVENTORY_ITEMS } from '../../../data/portfolioData';
+import { getInventoryCopy, INVENTORY_ITEMS } from '../../../data/portfolioData';
 
 const CATEGORIES = ['All', 'Stack', 'Tools', 'Docs'];
 const LIKES_KEY = 'ilham_pos_inventory_likes_v1';
@@ -94,7 +94,7 @@ function InventoryCoverArt({ item }) {
   }
 }
 
-export default function InventoryApp({ sound, subView, onSetSubView, t }) {
+export default function InventoryApp({ sound, subView, onSetSubView, lang = 'en', t }) {
   const [category, setCategory] = useState('All');
   const [selectedId, setSelectedId] = useState(INVENTORY_ITEMS[0].id);
   const [likes, setLikes] = useState(readInitialLikes);
@@ -107,16 +107,18 @@ export default function InventoryApp({ sound, subView, onSetSubView, t }) {
 
   const activeItem =
     filtered.find((item) => item.id === selectedId) || filtered[0] || INVENTORY_ITEMS[0];
+  const activeCopy = getInventoryCopy(activeItem, lang);
 
   const grouped = useMemo(() => {
     const map = new Map();
     filtered.forEach((item) => {
-      const list = map.get(item.group) || [];
+      const groupName = getInventoryCopy(item, lang).group;
+      const list = map.get(groupName) || [];
       list.push(item);
-      map.set(item.group, list);
+      map.set(groupName, list);
     });
     return Array.from(map.entries());
-  }, [filtered]);
+  }, [filtered, lang]);
 
   const toggleLike = (id) => {
     sound.select(!likes[id]);
@@ -196,6 +198,7 @@ export default function InventoryApp({ sound, subView, onSetSubView, t }) {
             <div className="pos-inv-group-title">{groupName}</div>
             {items.map((item) => {
               const isSelected = activeItem.id === item.id;
+              const itemCopy = getInventoryCopy(item, lang);
               return (
                 <button
                   key={item.id}
@@ -218,7 +221,7 @@ export default function InventoryApp({ sound, subView, onSetSubView, t }) {
                   >
                     {item.badge}
                   </span>
-                  <span className="pos-inv-row-title">{item.title}</span>
+                  <span className="pos-inv-row-title">{itemCopy.title}</span>
                   <span className="pos-inv-chevron" aria-hidden="true">›</span>
                 </button>
               );
@@ -244,12 +247,14 @@ export default function InventoryApp({ sound, subView, onSetSubView, t }) {
           className="pos-inv-cover"
           style={{ background: activeItem.bg, color: activeItem.fg }}
         >
-          <span className="pos-inv-cover-tag">{activeItem.category.toUpperCase()}</span>
+          <span className="pos-inv-cover-tag">
+            {(t.inventory.categories[activeItem.category] || activeItem.category).toUpperCase()}
+          </span>
           <InventoryCoverArt item={activeItem} />
-          <span className="pos-inv-cover-sub">{activeItem.source}</span>
+          <span className="pos-inv-cover-sub">{activeCopy.source}</span>
         </div>
 
-        <h2 className="pos-inv-title">{activeItem.title}</h2>
+        <h2 className="pos-inv-title">{activeCopy.title}</h2>
         <div className="pos-inv-meta">
           <a
             href={activeItem.url}
@@ -257,9 +262,9 @@ export default function InventoryApp({ sound, subView, onSetSubView, t }) {
             rel="noopener noreferrer"
             className="pos-inv-source-link"
           >
-            {activeItem.source}
+            {activeCopy.source}
           </a>
-          <span> · {activeItem.date}</span>
+          <span> · {activeCopy.date}</span>
         </div>
 
         <div className="pos-inv-actions">
@@ -309,7 +314,7 @@ export default function InventoryApp({ sound, subView, onSetSubView, t }) {
           </button>
         </div>
 
-        <p className="pos-inv-summary">{activeItem.summary}</p>
+        <p className="pos-inv-summary">{activeCopy.summary}</p>
       </section>
     </div>
   );

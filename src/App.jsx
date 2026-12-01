@@ -289,6 +289,7 @@ export default function App() {
             subView={subView}
             onSetSubView={setSubView}
             onOpenPreview={setPreviewProject}
+            lang={lang}
             t={t}
           />
         );
@@ -300,6 +301,7 @@ export default function App() {
             sound={sound}
             subView={subView}
             onSetSubView={setSubView}
+            lang={lang}
             t={t}
           />
         );
@@ -389,6 +391,7 @@ export default function App() {
             onOpenPreview={setPreviewProject}
             reducedMotion={reducedMotion}
             sound={sound}
+            lang={lang}
             t={t}
           />
         </Suspense>
@@ -401,7 +404,7 @@ export default function App() {
         t={t}
       />
 
-      <PlainPageModal open={plainOpen} onClose={() => setPlainOpen(false)} />
+      <PlainPageModal open={plainOpen} onClose={() => setPlainOpen(false)} lang={lang} t={t} />
     </>
   );
 }
