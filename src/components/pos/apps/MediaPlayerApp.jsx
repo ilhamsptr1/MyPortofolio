@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MUSIC_TRACKS } from '../../../data/musicTracks';
 
+// Module-level Blob URL cache so every MP3 is fully seekable (random-access)
+// even when static edge hosts omit HTTP Range / 206 Partial Content headers.
+const blobUrlCache = new Map();
+
 function formatTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return '00:00';
   const m = Math.floor(sec / 60);
@@ -11,6 +15,7 @@ function formatTime(sec) {
 export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [volume, setVolume] = useState(0.8);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(MUSIC_TRACKS[0].durationSec);
@@ -20,10 +25,15 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
   const analyserRef = useRef(null);
   const connectedRef = useRef(false);
   const canvasRef = useRef(null);
-  const loadedSrcRef = useRef('');
+  const loadedTrackIdRef = useRef('');
+  const isScrubbingRef = useRef(false);
+  const wantPlayRef = useRef(false);
+  const effectiveVolumeRef = useRef(0.8);
+  wantPlayRef.current = isPlaying;
 
   const activeTrack = MUSIC_TRACKS[activeIdx] || MUSIC_TRACKS[0];
   const effectiveVolume = muted ? 0 : volume;
+  effectiveVolumeRef.current = effectiveVolume;
 
   const ensureAnalyser = useCallback((audioEl) => {
     try {
@@ -49,28 +59,72 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
     }
   }, []);
 
-  // Load track & sync play/pause state
+  // Fetch track into a local seekable Blob URL whenever active track changes
   useEffect(() => {
     const audioEl = audioRef.current;
     if (!audioEl || !activeTrack) return;
 
-    if (loadedSrcRef.current !== activeTrack.src) {
-      loadedSrcRef.current = activeTrack.src;
-      audioEl.src = activeTrack.src;
-      audioEl.load();
+    let cancelled = false;
+    const controller = new AbortController();
+
+    const loadTrack = async () => {
+      if (loadedTrackIdRef.current === activeTrack.id) return;
+
+      audioEl.pause();
       setCurrentTime(0);
       setDuration(activeTrack.durationSec);
-    }
+
+      let playableUrl = blobUrlCache.get(activeTrack.src);
+      if (!playableUrl) {
+        setIsLoading(true);
+        try {
+          const res = await fetch(activeTrack.src, { signal: controller.signal });
+          if (!res.ok) throw new Error('Audio fetch failed');
+          const blob = await res.blob();
+          if (cancelled) return;
+          playableUrl = URL.createObjectURL(blob);
+          blobUrlCache.set(activeTrack.src, playableUrl);
+        } catch (err) {
+          if (cancelled || err?.name === 'AbortError') return;
+          playableUrl = activeTrack.src;
+        } finally {
+          if (!cancelled) setIsLoading(false);
+        }
+      }
+
+      if (cancelled) return;
+      loadedTrackIdRef.current = activeTrack.id;
+      audioEl.src = playableUrl;
+      audioEl.volume = effectiveVolumeRef.current;
+      audioEl.load();
+
+      if (wantPlayRef.current) {
+        ensureAnalyser(audioEl);
+        audioEl.play().catch(() => setIsPlaying(false));
+      }
+    };
+
+    loadTrack();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [activeTrack, ensureAnalyser]);
+
+  // Play/pause toggle for already-loaded track
+  useEffect(() => {
+    const audioEl = audioRef.current;
+    if (!audioEl || isLoading || loadedTrackIdRef.current !== activeTrack.id) return;
 
     audioEl.volume = effectiveVolume;
-
     if (isPlaying) {
       ensureAnalyser(audioEl);
       audioEl.play().catch(() => setIsPlaying(false));
     } else {
       audioEl.pause();
     }
-  }, [activeTrack, effectiveVolume, ensureAnalyser, isPlaying]);
+  }, [activeTrack.id, effectiveVolume, ensureAnalyser, isLoading, isPlaying]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -96,7 +150,7 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
       ctx2d.fillRect(0, 0, w, h);
 
       let hasFFT = false;
-      if (isPlaying && !muted && analyserRef.current) {
+      if (isPlaying && !isLoading && !muted && analyserRef.current) {
         analyserRef.current.getByteFrequencyData(freqData);
         hasFFT = freqData.some((v) => v > 2);
       }
@@ -105,7 +159,7 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
       const barW = (w - gap * (bars + 1)) / bars;
       for (let i = 0; i < bars; i++) {
         let ratio = 0.08;
-        if (isPlaying && !muted) {
+        if (isPlaying && !isLoading && !muted) {
           if (hasFFT) {
             ratio = Math.max(0.08, freqData[i % freqData.length] / 255);
           } else if (!reducedMotion) {
@@ -126,7 +180,7 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
 
     rafId = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(rafId);
-  }, [isPlaying, muted, reducedMotion]);
+  }, [isLoading, isPlaying, muted, reducedMotion]);
 
   // Clean pause on unmount
   useEffect(() => {
@@ -136,17 +190,49 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
     };
   }, []);
 
+  const seekTo = useCallback(
+    (targetSeconds) => {
+      const audioEl = audioRef.current;
+      const maxDur =
+        (audioEl && Number.isFinite(audioEl.duration) && audioEl.duration > 0
+          ? audioEl.duration
+          : duration) || activeTrack.durationSec;
+      const clamped = Math.max(0, Math.min(maxDur, targetSeconds));
+      setCurrentTime(clamped);
+      if (audioEl && loadedTrackIdRef.current === activeTrack.id) {
+        try {
+          audioEl.currentTime = clamped;
+        } catch {
+          // Ignore seek errors before metadata is ready
+        }
+      }
+    },
+    [activeTrack.durationSec, activeTrack.id, duration]
+  );
+
   const stepTrack = (delta) => {
     sound.tap();
     setActiveIdx((prev) => (prev + delta + MUSIC_TRACKS.length) % MUSIC_TRACKS.length);
   };
 
+  const skipSeconds = (delta) => {
+    sound.tap();
+    const base = audioRef.current ? audioRef.current.currentTime : currentTime;
+    seekTo(base + delta);
+  };
+
+  const maxDuration = duration || activeTrack.durationSec;
+
   return (
     <div className="pos-app pos-player">
       <audio
         ref={audioRef}
-        preload="metadata"
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        preload="auto"
+        onTimeUpdate={(e) => {
+          if (!isScrubbingRef.current) {
+            setCurrentTime(e.currentTarget.currentTime);
+          }
+        }}
         onLoadedMetadata={(e) => {
           const d = e.currentTarget.duration;
           if (Number.isFinite(d) && d > 0) setDuration(d);
@@ -161,11 +247,13 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
         <div className="pos-player-top">
           <div>
             <span className="pos-player-badge">
-              {isPlaying
-                ? t.win.player.playing
-                : currentTime > 0
-                  ? t.win.player.paused
-                  : t.win.player.ready}
+              {isLoading
+                ? t.win.player.loading || 'Loading...'
+                : isPlaying
+                  ? t.win.player.playing
+                  : currentTime > 0
+                    ? t.win.player.paused
+                    : t.win.player.ready}
             </span>
             <h2 className="pos-player-title">{activeTrack.title}</h2>
             <p className="pos-player-artist">{activeTrack.artist}</p>
@@ -182,18 +270,24 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
           <input
             type="range"
             min={0}
-            max={duration || activeTrack.durationSec}
-            step={0.5}
-            value={Math.min(currentTime, duration || activeTrack.durationSec)}
-            onChange={(e) => {
-              const next = Number(e.target.value);
-              setCurrentTime(next);
-              if (audioRef.current) audioRef.current.currentTime = next;
+            max={maxDuration}
+            step={0.25}
+            value={Math.min(currentTime, maxDuration)}
+            disabled={isLoading}
+            onPointerDown={() => {
+              isScrubbingRef.current = true;
             }}
+            onPointerUp={() => {
+              isScrubbingRef.current = false;
+            }}
+            onPointerCancel={() => {
+              isScrubbingRef.current = false;
+            }}
+            onChange={(e) => seekTo(Number(e.target.value))}
             aria-label="Seek track position"
             className="pos-player-range"
           />
-          <span>{formatTime(duration || activeTrack.durationSec)}</span>
+          <span>{formatTime(maxDuration)}</span>
         </div>
 
         <div className="pos-player-controls">
@@ -208,7 +302,17 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
             </button>
             <button
               type="button"
+              className="pos-win-btn pos-player-skip"
+              disabled={isLoading}
+              onClick={() => skipSeconds(-10)}
+              aria-label="Rewind 10 seconds"
+            >
+              -10s
+            </button>
+            <button
+              type="button"
               className="pos-win-btn is-primary pos-player-play"
+              disabled={isLoading}
               onClick={() => {
                 sound.tap();
                 setIsPlaying((p) => !p);
@@ -216,6 +320,15 @@ export default function MediaPlayerApp({ sound, muted, reducedMotion, t }) {
               aria-label={isPlaying ? 'Pause' : 'Play'}
             >
               {isPlaying ? '❚❚' : '▶'}
+            </button>
+            <button
+              type="button"
+              className="pos-win-btn pos-player-skip"
+              disabled={isLoading}
+              onClick={() => skipSeconds(10)}
+              aria-label="Forward 10 seconds"
+            >
+              +10s
             </button>
             <button
               type="button"
