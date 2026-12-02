@@ -33,7 +33,7 @@ export const TRANSLATIONS = {
       bannerRole: 'ILHAM SAPUTRA · INFORMATICS ENGINEERING · INDONESIA',
       bannerThanks: 'THANK YOU FOR VISITING',
       toastTitle: 'Everything here is an app',
-      toastBody: 'Pick projects to print a receipt, explore the 3D studio, or view Resume & Contact.',
+      toastBody: 'Play music right from Home, print project receipts, explore 3D, or try Terminal & Games.',
       dismiss: 'Dismiss notice',
       apps: {
         projects: 'Projects',
@@ -290,7 +290,7 @@ export const TRANSLATIONS = {
       bannerRole: 'ILHAM SAPUTRA · INFORMATICS ENGINEERING · INDONESIA',
       bannerThanks: 'TERIMA KASIH SUDAH BERKUNJUNG',
       toastTitle: 'Semua ikon di sini adalah aplikasi',
-      toastBody: 'Pilih proyek untuk cetak struk, jelajahi ruang 3D, atau lihat CV & Kontak.',
+      toastBody: 'Putar musik langsung dari Home, cetak struk proyek, jelajahi 3D, atau coba Terminal & Game.',
       dismiss: 'Tutup notifikasi',
       apps: {
         projects: 'Projects',

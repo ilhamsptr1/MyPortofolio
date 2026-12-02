@@ -53,7 +53,16 @@ const STORAGE_KEYS = {
   sound: 'ilham_pos_sound_v1',
   reducedMotion: 'ilham_pos_rm_v1',
   handCursor: 'ilham_pos_cursor_v1',
+  bootedSession: 'ilham_pos_booted_v1',
 };
+
+function readInitialBooted() {
+  try {
+    return sessionStorage.getItem(STORAGE_KEYS.bootedSession) === '1';
+  } catch {
+    return false;
+  }
+}
 
 function readInitialAppFromPath() {
   if (typeof window === 'undefined') return 'home';
@@ -96,7 +105,7 @@ function readBoolPref(key, fallback) {
 
 export default function App() {
   const initialTheme = useMemo(readInitialTheme, []);
-  const [booted, setBooted] = useState(false);
+  const [booted, setBooted] = useState(readInitialBooted);
   const [bootMarkActive, setBootMarkActive] = useState(false);
   const [activeApp, setActiveApp] = useState(readInitialAppFromPath);
   const [subView, setSubView] = useState(null);
@@ -163,6 +172,11 @@ export default function App() {
   const handleEnterSite = useCallback(() => {
     sound.boot();
     setBooted(true);
+    try {
+      sessionStorage.setItem(STORAGE_KEYS.bootedSession, '1');
+    } catch {
+      // Ignore sessionStorage restrictions
+    }
     if (!reducedMotion) {
       setBootMarkActive(true);
       setTimeout(() => setBootMarkActive(false), 680);

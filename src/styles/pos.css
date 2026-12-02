@@ -606,10 +606,10 @@ html.has-hand-cursor * {
 .pos-home {
   position: absolute;
   inset: 0;
-  padding: 12px 22px 12px;
+  padding: 10px 22px 10px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   overflow-y: auto;
   animation: posHomeIn 260ms ease both;
 }
@@ -619,19 +619,25 @@ html.has-hand-cursor * {
   to { opacity: 1; transform: none; }
 }
 
-/* Non-overlapping frosted bottom toast banner */
+/* Non-overlapping top notification banner (never covers row 4 or Now Playing bar) */
 .pos-toast {
   position: absolute;
-  bottom: 12px;
+  top: 10px;
   left: 18px;
   right: 18px;
   z-index: 12;
-  padding: 11px 16px;
-  border-radius: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
   background: var(--s-toast-bg);
   border: 1px solid var(--s-toast-border);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
+  animation: posToastDrop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes posToastDrop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
 }
 
 .pos-toast-top {
@@ -730,6 +736,28 @@ html.has-hand-cursor * {
   letter-spacing: 0.07em;
   color: #2b2b29;
   margin-top: 1px;
+}
+
+/* Balanced dark matte thermal banner in Dark Mode (WCAG AA > 12:1, zero glare) */
+.pos-pal-black .pos-banner {
+  background:
+    radial-gradient(circle at 22% 30%, rgba(255, 255, 255, 0.035) 0%, transparent 45%),
+    radial-gradient(circle at 74% 68%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    linear-gradient(125deg, #22211e 0%, #191816 50%, #242320 100%);
+  border-color: rgba(241, 240, 235, 0.18);
+}
+
+.pos-pal-black .pos-banner-paper,
+.pos-pal-black .pos-banner-title {
+  color: #f5f4ef;
+}
+
+.pos-pal-black .pos-banner-role {
+  color: #c5c3ba;
+}
+
+.pos-pal-black .pos-banner-sub {
+  color: #dcdad1;
 }
 
 /* Symmetrical 16-app launcher grid (4x4 desktop & mobile) */
@@ -3158,8 +3186,15 @@ html.has-hand-cursor * {
   padding: 14px 16px;
   background: #141614;
   color: #e8f5e9;
+  border: 1px solid rgba(159, 184, 159, 0.24);
   text-align: right;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.pos-pal-black .pos-calc-screen {
+  background: #1b221c;
+  border-color: rgba(159, 184, 159, 0.34);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .pos-calc-expr {
@@ -3601,12 +3636,14 @@ html.has-hand-cursor * {
 }
 
 .pos-sys-tabs {
+  flex: 0 0 auto;
   display: flex;
   gap: 6px;
   overflow-x: auto;
 }
 
 .pos-sys-grid {
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -3905,6 +3942,104 @@ html.has-hand-cursor * {
   }
 }
 
+/* Compact 13-14 inch laptop viewports (e.g. 1280x720, 1366x768) so all 16 apps + Now Playing fit cleanly */
+@media (min-width: 768px) and (max-height: 790px) {
+  .pos-hardware-wrap {
+    padding: 10px 54px 0;
+  }
+
+  .pos-hardware {
+    height: min(700px, 93vh);
+  }
+
+  .pos-bezel {
+    padding: 18px 24px;
+  }
+
+  .pos-status-bar {
+    height: 24px;
+  }
+
+  .pos-title-bar {
+    height: 34px;
+  }
+
+  .pos-nav-bar {
+    height: 44px;
+  }
+
+  .pos-home {
+    padding: 8px 18px 8px;
+    gap: 6px;
+  }
+
+  .pos-banner {
+    min-height: 62px;
+  }
+
+  .pos-banner-paper {
+    padding: 6px 14px;
+  }
+
+  .pos-banner-title {
+    font-size: 28px;
+  }
+
+  .pos-banner-role {
+    font-size: 9.5px;
+    margin-top: 2px;
+  }
+
+  .pos-banner-sub {
+    font-size: 14px;
+  }
+
+  .pos-grid {
+    gap: 6px 12px;
+    padding: 2px 4px 2px;
+  }
+
+  .pos-tile {
+    gap: 3px;
+    padding: 1px;
+  }
+
+  .pos-icon-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+  }
+
+  .pos-icon-proj-top,
+  .pos-icon-proj-bot {
+    font-size: 9.5px;
+  }
+
+  .pos-icon-privacy-card {
+    width: 28px;
+    height: 36px;
+    font-size: 4px;
+  }
+
+  .pos-icon-switch {
+    width: 34px;
+    height: 18px;
+  }
+
+  .pos-icon-switch-knob {
+    width: 13px;
+    height: 13px;
+  }
+
+  .pos-tile-label {
+    font-size: 11.5px;
+  }
+
+  .pos-now-bar {
+    padding: 5px 10px;
+  }
+}
+
 @media (max-width: 767px) {
   html,
   body,
@@ -4089,10 +4224,11 @@ html.has-hand-cursor * {
   }
 
   .pos-toast {
-    bottom: 10px;
+    top: 8px;
+    bottom: auto;
     left: 10px;
     right: 10px;
-    padding: 10px 12px;
+    padding: 9px 12px;
   }
 
   /* Projects stacks cleanly on mobile with collapsible empty cart bar */
@@ -4294,19 +4430,65 @@ html.has-hand-cursor * {
   .pos-files-sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--s-line);
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 8px;
   }
 
   .pos-files-nav {
-    flex: 0 0 auto;
-    padding: 6px 10px;
+    justify-content: center;
+    padding: 6px 4px;
+    font-size: 11.5px;
+    gap: 0;
+    min-height: 36px;
+  }
+
+  .pos-files-nav > span:first-child {
+    display: none;
   }
 
   .pos-files-grid {
     grid-template-columns: 1fr;
     padding: 10px;
+  }
+
+  .pos-notes-bar {
+    padding: 8px 10px;
+  }
+
+  .pos-notes-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .pos-notes-tabs .pos-win-tab {
+    padding: 6px 3px;
+    font-size: 10px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pos-sys {
+    padding: 12px 12px 18px;
+    gap: 10px;
+  }
+
+  .pos-sys-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    overflow: visible;
+  }
+
+  .pos-sys-tabs .pos-win-tab {
+    padding: 6px 4px;
+    font-size: 11.5px;
+    text-align: center;
   }
 
   .pos-sys-grid {
