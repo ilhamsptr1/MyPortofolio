@@ -13,6 +13,7 @@ export default function PosShell({
   title,
   activeApp,
   theme,
+  wallpaper = 'olive',
   reducedMotion,
   muted,
   onToggleMute,
@@ -34,9 +35,10 @@ export default function PosShell({
   }, []);
 
   const paletteClass = theme === 'dark' ? 'pos-pal-black' : 'pos-pal-white';
+  const wallClass = `pos-wall-${wallpaper}`;
 
   return (
-    <div className={`pos-stage ${paletteClass} ${reducedMotion ? 'pos-rm' : ''}`}>
+    <div className={`pos-stage ${paletteClass} ${wallClass} ${reducedMotion ? 'pos-rm' : ''}`}>
       {/* Studio Olive Backdrop */}
       <div className="pos-wall" aria-hidden="true" />
 

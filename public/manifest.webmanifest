@@ -1,0 +1,33 @@
+{
+  "name": "Ilham Saputra | POS Portfolio",
+  "short_name": "Ilham POS",
+  "description": "Interactive POS portfolio by Ilham Saputra (Informatics Engineering, Universitas Gunadarma) featuring 11 live web apps, 3D studio, music player, and tools.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141413",
+  "theme_color": "#c4c170",
+  "categories": ["portfolio", "developer", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

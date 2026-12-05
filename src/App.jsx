@@ -49,12 +49,32 @@ const VALID_APPS = new Set([
 
 const STORAGE_KEYS = {
   theme: 'ilham_pos_theme_v1',
+  wallpaper: 'ilham_pos_wall_v1',
   lang: 'ilham_pos_lang_v1',
   sound: 'ilham_pos_sound_v1',
   reducedMotion: 'ilham_pos_rm_v1',
   handCursor: 'ilham_pos_cursor_v1',
   bootedSession: 'ilham_pos_booted_v1',
 };
+
+const VALID_WALLPAPERS = new Set(['olive', 'charcoal', 'sand', 'slate']);
+
+const WALLPAPER_THEME_COLORS = {
+  olive: '#c4c170',
+  charcoal: '#1f2024',
+  sand: '#d8ccb8',
+  slate: '#263244',
+};
+
+function readInitialWallpaper() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEYS.wallpaper);
+    if (saved && VALID_WALLPAPERS.has(saved)) return saved;
+  } catch {
+    // Ignore storage read error
+  }
+  return 'olive';
+}
 
 function readInitialBooted() {
   try {
@@ -116,6 +136,8 @@ export default function App() {
 
   const [theme, setThemeState] = useState(initialTheme.theme);
   const [themeSource, setThemeSource] = useState(initialTheme.source);
+  const [wallpaper, setWallpaperState] = useState(readInitialWallpaper);
+  const [installPrompt, setInstallPrompt] = useState(null);
   const [lang, setLangState] = useState(readInitialLang);
   const [soundEnabled, setSoundEnabled] = useState(() => readBoolPref(STORAGE_KEYS.sound, true));
   const [muted, setMuted] = useState(false);
@@ -141,12 +163,33 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [booted, showToast]);
 
-  // Keep document title & html lang synchronized
+  // Keep document title, html lang, & theme-color meta synchronized
   useEffect(() => {
     const label = t.titles[activeApp] || t.titles.home;
     document.title = `${label} | Ilham Saputra`;
     document.documentElement.lang = lang;
   }, [activeApp, lang, t]);
+
+  useEffect(() => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', WALLPAPER_THEME_COLORS[wallpaper] || '#c4c170');
+    }
+  }, [wallpaper]);
+
+  useEffect(() => {
+    const onBeforeInstall = (e) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    const onInstalled = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
 
   // Sync browser back/forward navigation
   useEffect(() => {
@@ -253,6 +296,27 @@ export default function App() {
       // Ignore storage error
     }
   }, []);
+
+  const handleSetWallpaper = useCallback((nextWall) => {
+    if (!VALID_WALLPAPERS.has(nextWall)) return;
+    setWallpaperState(nextWall);
+    try {
+      localStorage.setItem(STORAGE_KEYS.wallpaper, nextWall);
+    } catch {
+      // Ignore storage error
+    }
+  }, []);
+
+  const handleInstallPwa = useCallback(async () => {
+    if (!installPrompt) return;
+    try {
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+    } catch {
+      // Ignore canceled prompt
+    }
+    setInstallPrompt(null);
+  }, [installPrompt]);
 
   const handleSetLang = useCallback((nextLang) => {
     setLangState(nextLang);
@@ -396,6 +460,10 @@ export default function App() {
             theme={theme}
             themeSource={themeSource}
             onSetTheme={handleSetTheme}
+            wallpaper={wallpaper}
+            onSetWallpaper={handleSetWallpaper}
+            canInstallPwa={Boolean(installPrompt)}
+            onInstallPwa={handleInstallPwa}
             lang={lang}
             onSetLang={handleSetLang}
             soundEnabled={soundEnabled}
@@ -446,6 +514,7 @@ export default function App() {
         title={t.titles[activeApp] || t.titles.home}
         activeApp={activeApp}
         theme={theme}
+        wallpaper={wallpaper}
         reducedMotion={reducedMotion}
         muted={muted || !soundEnabled}
         onToggleMute={handleToggleMute}

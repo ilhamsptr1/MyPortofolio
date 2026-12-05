@@ -55,6 +55,12 @@ function downloadVCard() {
 export default function ContactApp({ sound, subView, onSetSubView, t }) {
   const [query, setQuery] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [senderName, setSenderName] = useState('');
+  const [senderFrom, setSenderFrom] = useState('');
+  const [topicIdx, setTopicIdx] = useState(0);
+  const [message, setMessage] = useState('');
+  const [msgError, setMsgError] = useState(false);
+  const [copiedMsg, setCopiedMsg] = useState(false);
   const groupRefs = useRef({});
 
   const filtered = useMemo(() => {
@@ -77,6 +83,155 @@ export default function ContactApp({ sound, subView, onSetSubView, t }) {
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 1800);
   };
+
+  const buildPayload = () => {
+    const topic = t.contact.topics[topicIdx] || t.contact.topics[0];
+    const cleanName = senderName.trim() || 'Visitor';
+    const fromLine = senderFrom.trim() ? `\nFrom: ${cleanName} (${senderFrom.trim()})` : `\nFrom: ${cleanName}`;
+    const subject = `[${topic}] Message from ${cleanName} via ilhammsptr.web.id`;
+    const body = `${message.trim()}\n${fromLine}`;
+    return { subject, body };
+  };
+
+  const handleSend = (channel) => {
+    if (!message.trim()) {
+      sound.back();
+      setMsgError(true);
+      return;
+    }
+    setMsgError(false);
+    const { subject, body } = buildPayload();
+
+    if (channel === 'gmail') {
+      sound.open();
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        PROFILE.email
+      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    if (channel === 'mailto') {
+      sound.open();
+      window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
+      return;
+    }
+
+    sound.select(true);
+    const fullCopy = `To: ${PROFILE.email}\nSubject: ${subject}\n\n${body}`;
+    navigator.clipboard?.writeText(fullCopy).catch(() => {});
+    setCopiedMsg(true);
+    setTimeout(() => setCopiedMsg(false), 1800);
+  };
+
+  if (subView === 'message') {
+    return (
+      <div className="pos-app pos-contact-card-view">
+        <button
+          type="button"
+          className="pos-contact-back"
+          onClick={() => {
+            sound.back();
+            onSetSubView(null);
+          }}
+        >
+          {t.contact.backContacts}
+        </button>
+
+        <div className="pos-msg-box">
+          <div className="pos-msg-head">
+            <h2>{t.contact.msgHeading}</h2>
+            <span>{PROFILE.email}</span>
+          </div>
+
+          <div className="pos-msg-topics" role="radiogroup" aria-label={t.contact.msgTopic}>
+            {t.contact.topics.map((topic, idx) => (
+              <button
+                key={topic}
+                type="button"
+                role="radio"
+                aria-checked={topicIdx === idx}
+                className={`pos-win-btn ${topicIdx === idx ? 'is-active' : ''}`}
+                onClick={() => {
+                  sound.tap();
+                  setTopicIdx(idx);
+                }}
+              >
+                {topic}
+              </button>
+            ))}
+          </div>
+
+          <div className="pos-msg-grid">
+            <label className="pos-msg-field">
+              <span>{t.contact.msgName}</span>
+              <input
+                type="text"
+                value={senderName}
+                onChange={(e) => setSenderName(e.target.value)}
+                placeholder={t.contact.msgNamePh}
+              />
+            </label>
+
+            <label className="pos-msg-field">
+              <span>{t.contact.msgFrom}</span>
+              <input
+                type="text"
+                value={senderFrom}
+                onChange={(e) => setSenderFrom(e.target.value)}
+                placeholder={t.contact.msgFromPh}
+              />
+            </label>
+          </div>
+
+          <label className="pos-msg-field">
+            <span>{t.contact.msgBody}</span>
+            <textarea
+              rows={4}
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (msgError && e.target.value.trim()) setMsgError(false);
+              }}
+              placeholder={t.contact.msgBodyPh}
+            />
+          </label>
+
+          {msgError && (
+            <p className="pos-msg-err" role="alert">
+              {t.contact.msgError}
+            </p>
+          )}
+
+          <div className="pos-msg-actions">
+            <button
+              type="button"
+              className="pos-win-btn is-primary"
+              onClick={() => handleSend('gmail')}
+            >
+              {t.contact.sendGmail}
+            </button>
+            <button
+              type="button"
+              className="pos-win-btn"
+              onClick={() => handleSend('mailto')}
+            >
+              {t.contact.sendMailApp}
+            </button>
+            <button
+              type="button"
+              className="pos-win-btn"
+              onClick={() => handleSend('copy')}
+            >
+              {copiedMsg ? t.contact.msgCopied : t.contact.copyMsg}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (subView === 'card') {
     return (
@@ -107,17 +262,20 @@ export default function ContactApp({ sound, subView, onSetSubView, t }) {
         </div>
 
         <div className="pos-card-quick-row">
-          <a
-            href={`mailto:${PROFILE.email}`}
+          <button
+            type="button"
             className="pos-card-pill"
-            onClick={() => sound.tap()}
+            onClick={() => {
+              sound.open();
+              onSetSubView('message');
+            }}
           >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <path d="m4 7 8 6 8-6" />
             </svg>
             <span>{t.contact.email}</span>
-          </a>
+          </button>
 
           <button type="button" className="pos-card-pill" onClick={copyEmail}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
@@ -214,6 +372,27 @@ export default function ContactApp({ sound, subView, onSetSubView, t }) {
             <strong>{PROFILE.name}</strong>
             <span>{t.contact.myCardSub}</span>
           </div>
+        </button>
+
+        <button
+          type="button"
+          className="pos-contact-compose-cta"
+          onClick={() => {
+            sound.open();
+            onSetSubView('message');
+          }}
+        >
+          <span className="pos-contact-compose-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M22 2 11 13" strokeLinecap="round" />
+              <path d="m22 2-7 20-4-9-9-4 20-7Z" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <span className="pos-contact-compose-text">
+            <strong>{t.contact.quickMsgTitle}</strong>
+            <span>{t.contact.quickMsgSub}</span>
+          </span>
+          <span className="pos-contact-compose-arrow" aria-hidden="true">›</span>
         </button>
 
         <div className="pos-contact-list">

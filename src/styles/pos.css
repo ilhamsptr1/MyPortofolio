@@ -254,13 +254,29 @@ html.has-hand-cursor * {
   justify-content: center;
 }
 
-/* Warm olive studio wall matching amuleeuw.com */
+/* Warm olive studio wall (default) + selectable studio wallpapers */
 .pos-wall {
   position: fixed;
   inset: 0;
   z-index: 0;
   background:
     radial-gradient(ellipse 75% 70% at 50% 42%, #cfcc7b 0%, #c4c170 55%, #b5b262 100%);
+  transition: background 260ms ease;
+}
+
+.pos-stage.pos-wall-charcoal .pos-wall {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 40%, #34363c 0%, #222327 58%, #141518 100%);
+}
+
+.pos-stage.pos-wall-sand .pos-wall {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 42%, #ede5d6 0%, #ded3bf 55%, #cabca3 100%);
+}
+
+.pos-stage.pos-wall-slate .pos-wall {
+  background:
+    radial-gradient(ellipse 75% 70% at 50% 40%, #3c4d65 0%, #283548 56%, #182230 100%);
 }
 
 /* Floating top-left Home mark button */
@@ -2402,7 +2418,148 @@ html.has-hand-cursor * {
   border-radius: 4px;
 }
 
-/* My Card detail screen */
+/* My Card detail screen & Quick Message composer */
+.pos-contact-compose-cta {
+  width: 100%;
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--s-line);
+  background: var(--s-panel);
+  color: var(--s-fg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.pos-contact-compose-cta:hover {
+  background: var(--s-tile);
+  border-color: var(--s-accent);
+}
+
+.pos-contact-compose-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--s-accent);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pos-contact-compose-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pos-contact-compose-text strong {
+  font-size: 14.5px;
+}
+
+.pos-contact-compose-text span {
+  font-size: 12px;
+  color: var(--s-muted);
+}
+
+.pos-contact-compose-arrow {
+  font-size: 20px;
+  color: var(--s-muted);
+  line-height: 1;
+}
+
+.pos-msg-box {
+  width: min(540px, 100%);
+  margin-top: 8px;
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--s-line);
+  background: var(--s-panel);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pos-msg-head h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.pos-msg-head span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--s-muted);
+}
+
+.pos-msg-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pos-msg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pos-msg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pos-msg-field span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--s-muted);
+}
+
+.pos-msg-field input,
+.pos-msg-field textarea {
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--s-line);
+  background: var(--s-bg);
+  color: var(--s-fg);
+  padding: 9px 11px;
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+.pos-msg-field textarea {
+  resize: vertical;
+  min-height: 92px;
+  line-height: 1.5;
+}
+
+.pos-msg-field input:focus,
+.pos-msg-field textarea:focus {
+  outline: 2px solid var(--s-accent);
+  outline-offset: 1px;
+}
+
+.pos-msg-err {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--s-accent-link);
+}
+
+.pos-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
 .pos-contact-card-view {
   padding: 14px 24px 28px;
   display: flex;
@@ -2588,6 +2745,49 @@ html.has-hand-cursor * {
 .pos-set-block {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--s-line);
+}
+
+.pos-set-block + .pos-set-block {
+  padding-top: 16px;
+}
+
+.pos-wall-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  max-width: 380px;
+}
+
+.pos-wall-opt {
+  border: 1px solid var(--s-line);
+  background: var(--s-panel);
+  border-radius: 10px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--s-fg);
+}
+
+.pos-wall-opt.is-active {
+  border-color: var(--s-accent);
+  box-shadow: 0 0 0 1px var(--s-accent);
+}
+
+.pos-wall-swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  display: block;
+}
+
+.pos-wall-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
 }
 
 .pos-set-row {
@@ -4047,10 +4247,25 @@ html.has-hand-cursor * {
     background: #3d3a2c;
   }
 
-  /* Clean dark olive studio backdrop without stray edges behind the handheld bezel */
+  /* Clean dark studio backdrops on mobile matching each selected wallpaper */
   .pos-wall {
     background:
       radial-gradient(ellipse 85% 65% at 50% 25%, #55513d 0%, #3d3a2c 62%, #2c2a20 100%);
+  }
+
+  .pos-stage.pos-wall-charcoal .pos-wall {
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 25%, #2c2e33 0%, #1c1d21 62%, #111215 100%);
+  }
+
+  .pos-stage.pos-wall-sand .pos-wall {
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 25%, #6e6454 0%, #524a3e 62%, #3a342c 100%);
+  }
+
+  .pos-stage.pos-wall-slate .pos-wall {
+    background:
+      radial-gradient(ellipse 85% 65% at 50% 25%, #2b384b 0%, #1d2736 62%, #121923 100%);
   }
 
   .pos-float-home {
@@ -4386,6 +4601,28 @@ html.has-hand-cursor * {
   .pos-card-quick-row {
     grid-template-columns: repeat(3, 1fr);
     gap: 6px;
+  }
+
+  .pos-contact-card-view {
+    padding: 10px 12px 22px;
+  }
+
+  .pos-msg-box {
+    padding: 14px;
+  }
+
+  .pos-msg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pos-msg-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .pos-wall-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
   }
 
   .pos-privacy {

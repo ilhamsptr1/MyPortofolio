@@ -1,7 +1,18 @@
+const WALLPAPERS = [
+  { id: 'olive', preview: 'radial-gradient(circle at 35% 30%, #cfcc7b, #b5b262)' },
+  { id: 'charcoal', preview: 'radial-gradient(circle at 35% 30%, #34363c, #17181b)' },
+  { id: 'sand', preview: 'radial-gradient(circle at 35% 30%, #ede4d5, #cbbda6)' },
+  { id: 'slate', preview: 'radial-gradient(circle at 35% 30%, #3d4e66, #1d2736)' },
+];
+
 export default function SettingsApp({
   theme,
   themeSource,
   onSetTheme,
+  wallpaper = 'olive',
+  onSetWallpaper,
+  canInstallPwa,
+  onInstallPwa,
   lang,
   onSetLang,
   soundEnabled,
@@ -57,6 +68,51 @@ export default function SettingsApp({
             </button>
           </div>
         </section>
+
+        {/* Studio Wallpaper Backdrop */}
+        <section className="pos-set-block">
+          <div className="pos-set-title">{t.settings.wallpaper}</div>
+          <p className="pos-set-sub">{t.settings.wallpaperSub}</p>
+
+          <div className="pos-wall-row" role="radiogroup" aria-label={t.settings.wallpaper}>
+            {WALLPAPERS.map((w) => (
+              <button
+                key={w.id}
+                type="button"
+                role="radio"
+                aria-checked={wallpaper === w.id}
+                className={`pos-wall-opt ${wallpaper === w.id ? 'is-active' : ''}`}
+                onClick={() => {
+                  sound.tap();
+                  onSetWallpaper?.(w.id);
+                }}
+              >
+                <span className="pos-wall-swatch" style={{ background: w.preview }} />
+                <span className="pos-wall-lbl">{t.settings.wallpapers[w.id]}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* Install PWA App (shown when browser supports install prompt) */}
+        {canInstallPwa && (
+          <section className="pos-set-row">
+            <div>
+              <div className="pos-set-title">{t.settings.installApp}</div>
+              <p className="pos-set-sub">{t.settings.installSub}</p>
+            </div>
+            <button
+              type="button"
+              className="pos-toggle-pill is-on"
+              onClick={() => {
+                sound.open();
+                onInstallPwa?.();
+              }}
+            >
+              {t.settings.installBtn}
+            </button>
+          </section>
+        )}
 
         {/* Language EN / ID */}
         <section className="pos-set-row">
