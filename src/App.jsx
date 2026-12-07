@@ -1,30 +1,30 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import BootScreen from './components/pos/BootScreen';
 import HandCursor from './components/pos/HandCursor';
-import LivePreviewModal from './components/pos/LivePreviewModal';
-import PlainPageModal from './components/pos/PlainPageModal';
 import PosShell from './components/pos/PosShell';
-import AboutApp from './components/pos/apps/AboutApp';
-import CalculatorApp from './components/pos/apps/CalculatorApp';
-import ContactApp from './components/pos/apps/ContactApp';
-import FilesApp from './components/pos/apps/FilesApp';
-import GamesApp from './components/pos/apps/GamesApp';
 import HomeApp from './components/pos/apps/HomeApp';
-import InventoryApp from './components/pos/apps/InventoryApp';
-import MediaPlayerApp from './components/pos/apps/MediaPlayerApp';
-import NotesApp from './components/pos/apps/NotesApp';
-import PaintApp from './components/pos/apps/PaintApp';
-import PrivacyApp from './components/pos/apps/PrivacyApp';
-import ProjectsApp from './components/pos/apps/ProjectsApp';
-import ResumeApp from './components/pos/apps/ResumeApp';
-import SettingsApp from './components/pos/apps/SettingsApp';
-import SystemApp from './components/pos/apps/SystemApp';
-import TerminalApp from './components/pos/apps/TerminalApp';
-import ThreeDApp from './components/pos/apps/ThreeDApp';
 import { TRANSLATIONS } from './data/i18n';
 import { useGlobalMusicPlayer } from './hooks/useGlobalMusicPlayer';
 import { createSoundPlayer } from './utils/posSound';
 
+const AboutApp = lazy(() => import('./components/pos/apps/AboutApp'));
+const CalculatorApp = lazy(() => import('./components/pos/apps/CalculatorApp'));
+const ContactApp = lazy(() => import('./components/pos/apps/ContactApp'));
+const FilesApp = lazy(() => import('./components/pos/apps/FilesApp'));
+const GamesApp = lazy(() => import('./components/pos/apps/GamesApp'));
+const InventoryApp = lazy(() => import('./components/pos/apps/InventoryApp'));
+const MediaPlayerApp = lazy(() => import('./components/pos/apps/MediaPlayerApp'));
+const NotesApp = lazy(() => import('./components/pos/apps/NotesApp'));
+const PaintApp = lazy(() => import('./components/pos/apps/PaintApp'));
+const PrivacyApp = lazy(() => import('./components/pos/apps/PrivacyApp'));
+const ProjectsApp = lazy(() => import('./components/pos/apps/ProjectsApp'));
+const ResumeApp = lazy(() => import('./components/pos/apps/ResumeApp'));
+const SettingsApp = lazy(() => import('./components/pos/apps/SettingsApp'));
+const SystemApp = lazy(() => import('./components/pos/apps/SystemApp'));
+const TerminalApp = lazy(() => import('./components/pos/apps/TerminalApp'));
+const ThreeDApp = lazy(() => import('./components/pos/apps/ThreeDApp'));
+const LivePreviewModal = lazy(() => import('./components/pos/LivePreviewModal'));
+const PlainPageModal = lazy(() => import('./components/pos/PlainPageModal'));
 const Portfolio3DSpace = lazy(() => import('./components/pos/apps/Portfolio3DSpace'));
 
 const VALID_APPS = new Set([
@@ -527,7 +527,25 @@ export default function App() {
         isBootingMark={bootMarkActive}
         t={t}
       >
-        {renderActiveApp()}
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: '220px',
+                fontSize: '13px',
+                opacity: 0.65,
+              }}
+            >
+              Loading...
+            </div>
+          }
+        >
+          {renderActiveApp()}
+        </Suspense>
       </PosShell>
 
       {in3DSpace && (
@@ -549,14 +567,22 @@ export default function App() {
         </Suspense>
       )}
 
-      <LivePreviewModal
-        project={previewProject}
-        onClose={() => setPreviewProject(null)}
-        sound={sound}
-        t={t}
-      />
+      {previewProject && (
+        <Suspense fallback={null}>
+          <LivePreviewModal
+            project={previewProject}
+            onClose={() => setPreviewProject(null)}
+            sound={sound}
+            t={t}
+          />
+        </Suspense>
+      )}
 
-      <PlainPageModal open={plainOpen} onClose={() => setPlainOpen(false)} lang={lang} t={t} />
+      {plainOpen && (
+        <Suspense fallback={null}>
+          <PlainPageModal open={plainOpen} onClose={() => setPlainOpen(false)} lang={lang} t={t} />
+        </Suspense>
+      )}
     </>
   );
 }

@@ -43,12 +43,27 @@
     content="Interactive POS developer portfolio by Ilham Saputra. Explore 11 live web projects, 3D studio, developer inventory, and contact card." />
   <meta name="twitter:image" content="https://ilhammsptr.web.id/og-image.webp?v=2" />
 
-  <!-- Typography: Switzer + Thermal Receipt Mono -->
+  <!-- Typography: Switzer + Thermal Receipt Mono (non-blocking for fast FCP/LCP) -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=VT323&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=VT323&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=VT323&display=swap" />
+  </noscript>
 
   <style>
     .sr-only-seo {

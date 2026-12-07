@@ -128,7 +128,7 @@ export default function HomeApp({
       </div>
 
       {/* Symmetrical 16-app POS Launcher Grid (4x4 Desktop & Mobile) */}
-      <div className="pos-grid" role="list" aria-label="Portfolio apps">
+      <div className="pos-grid" role="group" aria-label="Portfolio apps">
         {apps.map((app) => (
           <button
             key={app.id}

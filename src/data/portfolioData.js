@@ -13,7 +13,7 @@ export const PROFILE = {
   tiktokHandle: '@ninetofive925',
   cvUrl: '/cv.pdf',
   portrait: '/pos/ilham-portrait.webp',
-  aboutIcon: '/pos/ilham-about-icon.webp',
+  aboutIcon: '/pos/ilham-about-icon.webp?v=2',
 };
 
 export const PROJECTS = [

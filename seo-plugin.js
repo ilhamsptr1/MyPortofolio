@@ -163,7 +163,33 @@ export function generateSeoHtml() {
     },
 
     generateBundle() {
-      const llms = `# Ilham Saputra | Portfolio\n\nInformatics Engineering at Universitas Gunadarma\nWebsite: ${BASE_URL}\n\nProjects:\n${ILHAM_PROJECTS.map((p) => `- ${p.name}: ${p.description} (${p.url})`).join('\n')}\n\nContact:\nEmail: ilham0909saputraaa@gmail.com\nInstagram: https://www.instagram.com/ilhammsptra_/\nTikTok: https://www.tiktok.com/@ninetofive925\n`;
+      const llms = [
+        '# Ilham Saputra',
+        '',
+        '> Interactive POS-inspired developer portfolio by Ilham Saputra, Informatics Engineering student at Universitas Gunadarma, Indonesia, showcasing 11 live web applications, 3D workspace, developer inventory, and resume.',
+        '',
+        '## Main Pages',
+        '',
+        `- [Home](${BASE_URL}/): Interactive 16-app POS portfolio launcher`,
+        `- [Projects](${BASE_URL}/projects): Archive of 11 live web apps with preview`,
+        `- [3D Studio](${BASE_URL}/3d): Interactive Three.js 3D portfolio space`,
+        `- [Inventory](${BASE_URL}/inventory): Core engineering stack, tools, and CV`,
+        `- [Resume](${BASE_URL}/resume): Education, skills, and downloadable PDF resume`,
+        `- [About](${BASE_URL}/about): Background and engineering focus`,
+        `- [Contact](${BASE_URL}/contact): Email, social profiles, and quick message composer`,
+        `- [Download CV (PDF)](${BASE_URL}/cv.pdf): Direct PDF resume`,
+        '',
+        '## Live Shipped Projects',
+        '',
+        ...ILHAM_PROJECTS.map((p) => `- [${p.name}](${p.url}): ${p.description}`),
+        '',
+        '## Contact',
+        '',
+        '- [Email](mailto:ilham0909saputraaa@gmail.com): ilham0909saputraaa@gmail.com',
+        '- [Instagram](https://www.instagram.com/ilhammsptra_/): @ilhammsptra_',
+        '- [TikTok](https://www.tiktok.com/@ninetofive925): @ninetofive925',
+        '',
+      ].join('\n');
       this.emitFile({
         type: 'asset',
         fileName: 'llms.txt',

@@ -152,8 +152,9 @@ export function AboutIcon({ dark }) {
       <img
         src={PROFILE.aboutIcon}
         alt=""
-        width="76"
-        height="76"
+        width="88"
+        height="88"
+        decoding="async"
         className="pos-icon-img"
       />
     </span>
