@@ -6,7 +6,7 @@
   <style>
     @page {
       size: A4;
-      margin: 9.5mm 13mm;
+      margin: 13mm 16mm;
     }
 
     * {
@@ -17,53 +17,60 @@
 
     body {
       font-family: "Segoe UI", Arial, Helvetica, sans-serif;
-      font-size: 8.55pt;
-      line-height: 1.32;
-      color: #1a1a1a;
+      font-size: 8.8pt;
+      line-height: 1.44;
+      color: #262626;
       background: #ffffff;
       -webkit-font-smoothing: antialiased;
     }
 
     a {
-      color: #1d4ed8;
+      color: #1e3a5f;
       text-decoration: none;
     }
 
+    /* Header */
     .cv-header {
-      border-bottom: 1.5pt solid #111827;
-      padding-bottom: 6pt;
-      margin-bottom: 7pt;
+      padding-bottom: 9pt;
+      border-bottom: 1.2pt solid #171717;
+      margin-bottom: 11pt;
     }
 
     .cv-name {
-      font-size: 18pt;
+      font-size: 19pt;
       font-weight: 700;
-      letter-spacing: 0.6pt;
-      color: #111827;
+      letter-spacing: 0.3pt;
+      color: #111111;
       line-height: 1.1;
-      margin-bottom: 2pt;
+      margin-bottom: 3pt;
     }
 
     .cv-role {
       font-size: 9.6pt;
       font-weight: 600;
-      color: #1d4ed8;
-      margin-bottom: 4pt;
+      color: #1e3a5f;
+      margin-bottom: 6pt;
     }
 
     .cv-contact {
       font-size: 8.3pt;
-      color: #374151;
-      line-height: 1.4;
+      color: #525252;
+      line-height: 1.5;
+    }
+
+    .cv-contact a {
+      color: #262626;
+      border-bottom: 0.5pt solid #d4d4d4;
     }
 
     .cv-contact .sep {
-      margin: 0 5pt;
-      color: #9ca3af;
+      margin: 0 6pt;
+      color: #a3a3a3;
     }
 
+    /* Sections */
     .section {
-      margin-bottom: 5.5pt;
+      margin-bottom: 10.5pt;
     }
 
     .section:last-child {
@@ -71,23 +78,23 @@
     }
 
     .section-title {
-      font-size: 9pt;
+      font-size: 8.8pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.65pt;
-      color: #111827;
-      border-bottom: 0.8pt solid #d1d5db;
-      padding-bottom: 1.5pt;
-      margin-bottom: 4pt;
+      letter-spacing: 0.35pt;
+      color: #1e3a5f;
+      border-bottom: 0.65pt solid #e5e7eb;
+      padding-bottom: 2.5pt;
+      margin-bottom: 6pt;
     }
 
     .summary-text {
-      color: #1f2937;
-      text-align: left;
+      color: #333333;
     }
 
+    /* Entries */
     .entry {
-      margin-bottom: 4.2pt;
+      margin-bottom: 7pt;
     }
 
     .entry:last-child {
@@ -98,19 +105,31 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10pt;
+      gap: 12pt;
     }
 
     .entry-title {
-      font-size: 9pt;
+      font-size: 9.2pt;
       font-weight: 700;
-      color: #111827;
+      color: #111111;
+    }
+
+    .entry-link {
+      font-size: 8.1pt;
+      font-weight: 500;
+      color: #1e3a5f;
+    }
+
+    .entry-link-sep {
+      margin: 0 4pt;
+      color: #a3a3a3;
+      font-size: 8.1pt;
     }
 
     .entry-date {
       font-size: 8.2pt;
-      font-weight: 600;
-      color: #4b5563;
+      font-weight: 500;
+      color: #6b7280;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -119,94 +138,92 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 10pt;
-      font-size: 8.35pt;
-      color: #374151;
-      margin-top: 0.8pt;
-      margin-bottom: 2pt;
+      gap: 12pt;
+      font-size: 8.4pt;
+      color: #525252;
+      margin-top: 1pt;
     }
 
     .entry-sub strong {
       font-weight: 600;
-      color: #1f2937;
+      color: #262626;
     }
 
-    .entry-links {
-      font-size: 8pt;
-      color: #1d4ed8;
-      white-space: nowrap;
-      flex-shrink: 0;
+    .entry-desc {
+      margin-top: 2pt;
+      color: #333333;
     }
 
-    .entry-tech {
+    .entry-stack {
+      margin-top: 1.5pt;
       font-size: 8.1pt;
-      color: #4b5563;
-      font-style: italic;
+      color: #6b7280;
     }
 
     ul.bullets {
       margin-left: 12pt;
-      margin-top: 1.5pt;
+      margin-top: 3pt;
     }
 
     ul.bullets li {
-      margin-bottom: 1.4pt;
-      color: #1f2937;
+      margin-bottom: 2pt;
+      color: #333333;
     }
 
     ul.bullets li:last-child {
       margin-bottom: 0;
     }
 
-    .edu-meta {
-      font-size: 8.4pt;
-      color: #374151;
-      margin-top: 1pt;
+    /* Clean aligned Skills rows (single-flow ATS safe) */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3pt;
     }
 
-    .skills-list {
-      list-style: none;
-      margin: 0;
+    .skill-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8pt;
     }
 
-    .skills-list li {
-      margin-bottom: 1.8pt;
-      color: #1f2937;
-    }
-
-    .skills-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .skills-list strong {
-      color: #111827;
+    .skill-label {
+      width: 102pt;
+      flex-shrink: 0;
       font-weight: 700;
+      color: #111111;
+      font-size: 8.5pt;
+    }
+
+    .skill-val {
+      color: #333333;
+      flex: 1;
     }
   </style>
 </head>
 <body>
   <header class="cv-header">
     <h1 class="cv-name">ILHAM SAPUTRA</h1>
-    <div class="cv-role">Web &amp; Frontend Developer | Mahasiswa S1 Teknik Informatika</div>
+    <div class="cv-role">Web &amp; Frontend Developer · Mahasiswa S1 Teknik Informatika</div>
     <div class="cv-contact">
       Depok, Jawa Barat
-      <span class="sep">|</span>
+      <span class="sep">·</span>
       <a href="tel:+62895324017432">+62 895-3240-17432</a>
-      <span class="sep">|</span>
+      <span class="sep">·</span>
       <a href="mailto:ilham09saputraaa@gmail.com">ilham09saputraaa@gmail.com</a>
       <br />
-      Portofolio: <a href="https://ilhammsptr.web.id">ilhammsptr.web.id</a>
-      <span class="sep">|</span>
-      GitHub: <a href="https://github.com/ilhamsptr1">github.com/ilhamsptr1</a>
-      <span class="sep">|</span>
-      LinkedIn: <a href="https://www.linkedin.com/in/ilham-saputra09">linkedin.com/in/ilham-saputra09</a>
+      <a href="https://ilhammsptr.web.id">ilhammsptr.web.id</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/ilhamsptr1">github.com/ilhamsptr1</a>
+      <span class="sep">·</span>
+      <a href="https://www.linkedin.com/in/ilham-saputra09">linkedin.com/in/ilham-saputra09</a>
     </div>
   </header>
 
   <section class="section">
-    <h2 class="section-title">Ringkasan Profesional</h2>
+    <h2 class="section-title">Ringkasan</h2>
     <p class="summary-text">
-      Mahasiswa S1 Teknik Informatika Universitas Gunadarma (IPK 3.53/4.00) dengan pengalaman magang sebagai Junior IT di Markas Komando Korps Brimob Polri serta rekam jejak membangun dan meluncurkan 11 aplikasi web aktif ke lingkungan production. Terampil dalam pengembangan antarmuka web modern menggunakan React, Next.js, TypeScript, Tailwind CSS, PHP/MySQL, Flutter, dan Python, dengan fokus pada kecepatan akses, desain responsif, dan pengalaman pengguna yang intuitif.
+      Mahasiswa S1 Teknik Informatika Universitas Gunadarma (IPK 3.53/4.00) dengan pengalaman magang Junior IT di Mako Korps Brimob Polri serta 11 aplikasi web aktif di production. Fokus membangun antarmuka web yang cepat, responsif, dan terstruktur dengan React, Next.js, TypeScript, PHP/MySQL, Flutter, dan Python.
     </p>
   </section>
 
@@ -215,16 +232,16 @@
     <div class="entry">
       <div class="entry-head">
         <span class="entry-title">Junior IT (Magang)</span>
-        <span class="entry-date">Oktober 2026 - Januari 2027</span>
+        <span class="entry-date">Okt 2026 - Jan 2027</span>
       </div>
       <div class="entry-sub">
         <strong>Markas Komando (Mako) Korps Brimob Polri</strong>
-        <span>Kelapa Dua, Cimanggis, Depok, Jawa Barat</span>
+        <span>Kelapa Dua, Depok, Jawa Barat</span>
       </div>
       <ul class="bullets">
-        <li>Memberikan dukungan teknis operasional harian pada perangkat keras, perangkat lunak, dan jaringan internal untuk menjaga kelancaran aktivitas operasional instansi.</li>
-        <li>Membantu pemeliharaan sistem informasi, pengelolaan data administratif, serta penyusunan dokumentasi teknis perangkat dan prosedur IT.</li>
-        <li>Menangani identifikasi masalah (troubleshooting) dan berkoordinasi dengan tim IT internal untuk menyelesaikan kendala pengguna secara efektif.</li>
+        <li>Menangani dukungan teknis harian perangkat keras, perangkat lunak, dan jaringan internal operasional instansi.</li>
+        <li>Membantu pemeliharaan sistem informasi, pengelolaan data administratif, serta dokumentasi teknis perangkat IT.</li>
+        <li>Melakukan troubleshooting dan berkoordinasi dengan tim IT internal untuk menyelesaikan kendala pengguna.</li>
       </ul>
     </div>
   </section>
@@ -234,67 +251,70 @@
 
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">Portofolio Interaktif POS &amp; Ruang 3D (ilhammsptr.web.id)</span>
+        <span>
+          <span class="entry-title">Portofolio Interaktif POS &amp; Ruang 3D</span>
+          <span class="entry-link-sep">·</span>
+          <a class="entry-link" href="https://ilhammsptr.web.id">ilhammsptr.web.id</a>
+        </span>
         <span class="entry-date">2026</span>
       </div>
-      <div class="entry-sub">
-        <span class="entry-tech">React 19, Vite, Three.js, React Three Fiber, GSAP, PWA, Cloudflare Workers</span>
-        <span class="entry-links"><a href="https://ilhammsptr.web.id">ilhammsptr.web.id</a></span>
-      </div>
-      <ul class="bullets">
-        <li>Membangun portofolio web interaktif bergaya terminal POS dengan 16 aplikasi mini (Terminal, Paint, Media Player, Games, 3D Studio) yang dapat diinstal sebagai PWA pada Desktop dan Mobile.</li>
-        <li>Menerapkan code-splitting, optimasi aksesibilitas ARIA, dan pemuatan font non-blocking hingga meraih skor Google PageSpeed 100 pada Performance, Best Practices, dan SEO.</li>
-      </ul>
+      <p class="entry-desc">
+        Membangun portofolio web bergaya terminal POS berisi 16 aplikasi mini interaktif, ruang 3D, dan dukungan PWA; dioptimalkan hingga meraih skor Google PageSpeed 100 pada Performance, Best Practices, dan SEO.
+      </p>
+      <div class="entry-stack">React 19 · Vite · Three.js · GSAP · Cloudflare Workers</div>
     </div>
 
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">IMovie &amp; i-Rating (Platform Katalog &amp; Ulasan Film)</span>
+        <span>
+          <span class="entry-title">IMovie &amp; i-Rating</span>
+          <span class="entry-link-sep">·</span>
+          <a class="entry-link" href="https://imovie.web.id">imovie.web.id</a>
+          <span class="entry-link-sep">/</span>
+          <a class="entry-link" href="https://ilham-irating.ilhamsptr.workers.dev">ilham-irating</a>
+        </span>
         <span class="entry-date">2025 - 2026</span>
       </div>
-      <div class="entry-sub">
-        <span class="entry-tech">Next.js, React, Tailwind CSS, TMDB API, Firebase Auth, Cloudflare Workers</span>
-        <span class="entry-links">
-          <a href="https://imovie.web.id">imovie.web.id</a> · <a href="https://ilham-irating.ilhamsptr.workers.dev">ilham-irating</a>
-        </span>
-      </div>
-      <ul class="bullets">
-        <li>Mengembangkan portal katalog dan rating film/serial TV dengan pencarian real-time, watchlist, dukungan multibahasa, dan rekomendasi berbasis AI.</li>
-        <li>Mengoptimalkan pemuatan bertahap (progressive loading) dan lazy-loading gambar sehingga waktu muat awal mobile turun dari ~10 detik menjadi di bawah 1 detik tanpa overflow layar.</li>
-      </ul>
+      <p class="entry-desc">
+        Mengembangkan portal katalog dan rating film/serial TV dengan pencarian instan, watchlist, autentikasi Firebase, dan optimasi lazy-loading yang memangkas waktu muat awal mobile menjadi di bawah 1 detik.
+      </p>
+      <div class="entry-stack">Next.js · React · Tailwind CSS · TMDB API · Firebase · Cloudflare Workers</div>
     </div>
 
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">KeuanganKu &amp; CuacaKu (Dashboard Keuangan &amp; Prakiraan Cuaca)</span>
+        <span>
+          <span class="entry-title">KeuanganKu &amp; CuacaKu</span>
+          <span class="entry-link-sep">·</span>
+          <a class="entry-link" href="https://ilham-laporankeuangan.ilhamsptr.workers.dev">KeuanganKu</a>
+          <span class="entry-link-sep">/</span>
+          <a class="entry-link" href="https://imusic.web.id/cuaca-1/">CuacaKu</a>
+        </span>
         <span class="entry-date">2025 - 2026</span>
       </div>
-      <div class="entry-sub">
-        <span class="entry-tech">React, Redux Toolkit, Recharts, Firebase Firestore, OpenWeatherMap API</span>
-        <span class="entry-links">
-          <a href="https://ilham-laporankeuangan.ilhamsptr.workers.dev">KeuanganKu</a> · <a href="https://imusic.web.id/cuaca-1/">CuacaKu</a>
-        </span>
-      </div>
-      <ul class="bullets">
-        <li>Merancang dashboard pencatatan arus kas lengkap dengan grafik visual, target tabungan, ekspor CSV, serta Mode Demo interaktif berbasis localStorage tanpa perlu registrasi.</li>
-        <li>Membangun aplikasi cuaca real-time dengan deteksi lokasi GPS, pencarian kota Indonesia dan global, metrik kelembapan/angin, serta prakiraan 3 jam dan 5 hari.</li>
-      </ul>
+      <p class="entry-desc">
+        Merancang dashboard keuangan dengan grafik arus kas, ekspor CSV, dan Mode Demo tanpa login; serta aplikasi cuaca real-time berbasis GPS dengan metrik lengkap dan prakiraan 5 hari.
+      </p>
+      <div class="entry-stack">React · Redux Toolkit · Recharts · Firebase Firestore · OpenWeatherMap API</div>
     </div>
 
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">IMusic, ITube &amp; ConvertHub (Suite Aplikasi Media &amp; Utilitas Web)</span>
+        <span>
+          <span class="entry-title">IMusic, ITube, ConvertHub &amp; Lainnya</span>
+          <span class="entry-link-sep">·</span>
+          <a class="entry-link" href="https://imusic.web.id">imusic.web.id</a>
+          <span class="entry-link-sep">/</span>
+          <a class="entry-link" href="https://itube.ilhammsptr.web.id">itube</a>
+          <span class="entry-link-sep">/</span>
+          <a class="entry-link" href="https://ilham-converthub.ilhamsptr.workers.dev">ConvertHub</a>
+        </span>
         <span class="entry-date">2025 - 2026</span>
       </div>
-      <div class="entry-sub">
-        <span class="entry-tech">Astro, Next.js, Web Audio API, Workers API, Responsive UI</span>
-        <span class="entry-links">
-          <a href="https://imusic.web.id">imusic.web.id</a> · <a href="https://itube.ilhammsptr.web.id">itube</a> · <a href="https://ilham-converthub.ilhamsptr.workers.dev">ConvertHub</a>
-        </span>
-      </div>
-      <ul class="bullets">
-        <li>Meluncurkan pemutar musik online dengan lirik tersinkronisasi, halaman rilis APK Android &amp; Android TV berverifikasi SHA-256, serta alat konversi dokumen dan gambar serba guna.</li>
-      </ul>
+      <p class="entry-desc">
+        Meluncurkan pemutar musik dengan lirik tersinkronisasi, portal APK Android/TV berverifikasi SHA-256, konverter dokumen/gambar, AI News Analyzer, i-Photo Booth, Prediksi Bola, dan landing page interaktif.
+      </p>
+      <div class="entry-stack">Astro · Next.js · React · Web Audio API · Cloudflare Workers</div>
     </div>
   </section>
 
@@ -303,37 +323,49 @@
     <div class="entry">
       <div class="entry-head">
         <span class="entry-title">Universitas Gunadarma</span>
-        <span class="entry-date">2023 - 2027 (Estimasi Lulus)</span>
+        <span class="entry-date">2023 - 2027 (Estimasi)</span>
       </div>
       <div class="entry-sub">
-        <strong>S1 Teknik Informatika, Fakultas Teknologi Industri | IPK: 3.53 / 4.00</strong>
+        <strong>S1 Teknik Informatika, Fakultas Teknologi Industri · IPK 3.53 / 4.00</strong>
         <span>Depok, Jawa Barat</span>
       </div>
-      <p class="edu-meta">
-        Proyek Akademik: Sistem informasi CRUD berbasis PHP &amp; MySQL, implementasi algoritma Machine Learning dasar menggunakan Python (Linear Regression, KNN, Naive Bayes), perancangan UI/UX dengan Figma, serta aplikasi Android menggunakan Flutter.
+      <p class="entry-desc">
+        Proyek akademik: aplikasi CRUD PHP &amp; MySQL, Machine Learning Python (Linear Regression, KNN, Naive Bayes), desain UI/UX Figma, dan aplikasi Android Flutter.
       </p>
     </div>
   </section>
 
   <section class="section">
-    <h2 class="section-title">Keterampilan Teknis</h2>
-    <ul class="skills-list">
-      <li><strong>Bahasa Pemrograman:</strong> JavaScript (ES6+), TypeScript, PHP, Python, Dart, SQL (MySQL), HTML5, CSS3, SCSS</li>
-      <li><strong>Framework &amp; Library:</strong> React 19, Next.js, Astro, Tailwind CSS, Three.js, GSAP, Redux Toolkit, Flutter, Scikit-learn, Pandas, NumPy</li>
-      <li><strong>Tools &amp; Infrastruktur:</strong> Git &amp; GitHub, Cloudflare Workers, Firebase, Vite, Figma, Visual Studio Code, XAMPP, phpMyAdmin</li>
-      <li><strong>Bahasa:</strong> Bahasa Indonesia (Aktif / Penutur Asli), Bahasa Inggris (Menengah, dokumentasi teknis &amp; komunikasi kerja)</li>
-    </ul>
+    <h2 class="section-title">Keterampilan</h2>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="skill-label">Bahasa Pemrograman</span>
+        <span class="skill-val">JavaScript (ES6+), TypeScript, PHP, Python, Dart, SQL (MySQL), HTML5, CSS3/SCSS</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Framework &amp; Library</span>
+        <span class="skill-val">React 19, Next.js, Astro, Tailwind CSS, Three.js, GSAP, Redux Toolkit, Flutter, Scikit-learn, Pandas</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Tools &amp; Infrastruktur</span>
+        <span class="skill-val">Git &amp; GitHub, Cloudflare Workers, Firebase, Vite, Figma, VS Code, XAMPP, phpMyAdmin</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Bahasa</span>
+        <span class="skill-val">Indonesia (Aktif), Inggris (Menengah - dokumentasi teknis &amp; komunikasi kerja)</span>
+      </div>
+    </div>
   </section>
 
   <section class="section">
     <h2 class="section-title">Pelatihan &amp; Sertifikasi</h2>
     <div class="entry">
       <div class="entry-head">
-        <span class="entry-title">Lembaga Pengembangan Komputerisasi (LePKom) Universitas Gunadarma</span>
+        <span class="entry-title">LePKom Universitas Gunadarma</span>
         <span class="entry-date">2024 - 2026</span>
       </div>
-      <p class="edu-meta">
-        Pelatihan dan uji kompetensi praktikum pengembangan web, manajemen basis data (DBMS), dan pemrograman berorientasi objek.
+      <p class="entry-desc">
+        Pelatihan dan uji kompetensi praktikum pengembangan web, basis data (DBMS), dan pemrograman berorientasi objek.
       </p>
     </div>
   </section>
