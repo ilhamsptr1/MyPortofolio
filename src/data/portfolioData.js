@@ -13,7 +13,7 @@ export const PROFILE = {
   instagramHandle: '@ilhammsptra_',
   tiktok: 'https://www.tiktok.com/@ninetofive925',
   tiktokHandle: '@ninetofive925',
-  cvUrl: '/cv.pdf?v=3',
+  cvUrl: '/cv.pdf?v=4',
   portrait: '/pos/ilham-portrait.webp',
   aboutIcon: '/pos/ilham-about-icon.webp?v=2',
 };
@@ -188,7 +188,7 @@ export const INVENTORY_ITEMS = [
     sourceId: 'ilhammsptr.web.id · Dokumen PDF',
     date: '2026',
     dateId: '2026',
-    url: '/cv.pdf?v=3',
+    url: '/cv.pdf?v=4',
     badge: 'CV',
     bg: '#141413',
     fg: '#f1f0eb',
