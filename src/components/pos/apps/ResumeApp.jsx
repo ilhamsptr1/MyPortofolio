@@ -58,16 +58,22 @@ export default function ResumeApp({ t, sound, onOpenApp }) {
         {/* Structured Resume Grid */}
         <div className="pos-resume-grid">
           <section className="pos-resume-card">
+            <h3>{t.resume.expTitle}</h3>
+            <strong>{t.resume.expOrg}</strong>
+            <p>{t.resume.expDesc}</p>
+          </section>
+
+          <section className="pos-resume-card">
             <h3>{t.resume.eduTitle}</h3>
             <strong>{t.resume.eduSchool}</strong>
             <p>{t.resume.eduDesc}</p>
           </section>
-
-          <section className="pos-resume-card">
-            <h3>{t.resume.langTitle}</h3>
-            <p>{t.resume.langDesc}</p>
-          </section>
         </div>
+
+        <section className="pos-resume-card">
+          <h3>{t.resume.langTitle}</h3>
+          <p>{t.resume.langDesc}</p>
+        </section>
 
         <section className="pos-resume-card">
           <h3>{t.resume.focusTitle}</h3>

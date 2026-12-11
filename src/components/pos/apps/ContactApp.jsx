@@ -3,6 +3,18 @@ import { CONTACTS, PROFILE } from '../../../data/portfolioData';
 
 function ContactBadgeIcon({ type }) {
   switch (type) {
+    case 'github':
+      return (
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffffff" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+        </svg>
+      );
+    case 'linkedin':
+      return (
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="#ffffff" aria-hidden="true">
+          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.02c0-3.16-1.69-4.63-3.95-4.63-1.82 0-2.64 1-3.09 1.71V8.5h-3.38c.04.98 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47v5.9h3.38v-6.48Z" />
+        </svg>
+      );
     case 'instagram':
       return (
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ffffff" strokeWidth="2" aria-hidden="true">
@@ -37,7 +49,7 @@ function downloadVCard() {
     `ORG:${PROFILE.campus}`,
     `EMAIL;TYPE=INTERNET:${PROFILE.email}`,
     `URL:${PROFILE.domain}`,
-    `NOTE:Instagram ${PROFILE.instagram} | TikTok ${PROFILE.tiktok}`,
+    `NOTE:LinkedIn ${PROFILE.linkedin} | GitHub ${PROFILE.github} | Instagram ${PROFILE.instagram}`,
     'END:VCARD',
   ].join('\r\n');
 
