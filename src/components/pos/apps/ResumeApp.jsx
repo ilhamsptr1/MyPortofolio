@@ -1,7 +1,7 @@
 import { PROFILE, PROJECTS } from '../../../data/portfolioData';
 
 const CORE_SKILLS = [
-  'React 19',
+  'React',
   'Next.js',
   'TypeScript',
   'JavaScript (ES6+)',
