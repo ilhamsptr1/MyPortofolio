@@ -435,10 +435,10 @@ const AWARDS_DATA = {
         layout: 'certificate_grid',
         title: 'Interactive App Highlights',
         items: [
-            { label: 'i-Photo Booth — WebRTC', date: '2025', image: '/textures/gallery/project_1_painted.webp', url: 'https://ilham-photobooth.ilhamsptr.workers.dev/' },
-            { label: 'Prediksi Bola — Live Stats', date: '2025', image: '/textures/gallery/project_2_painted.webp', url: 'https://ilham-prediksibola.ilhamsptr.workers.dev/' },
-            { label: 'Laporan Keuangan — Finance', date: '2025', image: '/textures/gallery/project_3_painted.webp', url: 'https://ilham-laporankeuangan.ilhamsptr.workers.dev/' },
-            { label: 'i-Rating — Movie Reviews', date: '2025', image: '/textures/gallery/project_6_painted.webp', url: 'https://ilham-irating.ilhamsptr.workers.dev/' }
+            { label: 'i-Photo Booth — WebRTC', date: '2025', image: '/textures/gallery/project_1_painted.webp?v=2', url: 'https://ilham-photobooth.ilhamsptr.workers.dev/' },
+            { label: 'Prediksi Bola — Live Stats', date: '2025', image: '/textures/gallery/project_2_painted.webp?v=2', url: 'https://ilham-prediksibola.ilhamsptr.workers.dev/' },
+            { label: 'Laporan Keuangan — Finance', date: '2025', image: '/textures/gallery/project_3_painted.webp?v=2', url: 'https://ilham-laporankeuangan.ilhamsptr.workers.dev/' },
+            { label: 'i-Rating — Movie Reviews', date: '2025', image: '/textures/gallery/project_6_painted.webp?v=2', url: 'https://ilham-irating.ilhamsptr.workers.dev/' }
         ],
         platformConfig: {
             label: 'PROJECT',
@@ -451,8 +451,8 @@ const AWARDS_DATA = {
         layout: 'certificate_grid',
         title: 'Frontend & Campaign Builds',
         items: [
-            { label: 'Aplikasi Cuaca — Forecast', date: '2025', image: '/textures/gallery/project_4_painted.webp', url: 'https://imusic.web.id/cuaca-1/' },
-            { label: 'Ultra Milk — Promo Landing', date: '2025', image: '/textures/gallery/project_5_painted.webp', url: 'https://imusic.web.id/ultramilk/' }
+            { label: 'Aplikasi Cuaca — Forecast', date: '2025', image: '/textures/gallery/project_4_painted.webp?v=2', url: 'https://imusic.web.id/cuaca-1/' },
+            { label: 'Ultra Milk — Promo Landing', date: '2025', image: '/textures/gallery/project_5_painted.webp?v=2', url: 'https://imusic.web.id/ultramilk/' }
         ],
         platformConfig: {
             label: 'FRONTEND',
@@ -465,7 +465,7 @@ const AWARDS_DATA = {
         layout: 'certificate_grid',
         title: 'Open Source & Academic',
         items: [
-            { label: 'GitHub — @ilhamsptr1', date: 'Active', image: '/textures/gallery/project_1_painted.webp', url: 'https://github.com/ilhamsptr1' }
+            { label: 'GitHub — @ilhamsptr1', date: 'Active', image: '/textures/gallery/project_1_painted.webp?v=2', url: 'https://github.com/ilhamsptr1' }
         ],
         platformConfig: {
             label: 'GITHUB',

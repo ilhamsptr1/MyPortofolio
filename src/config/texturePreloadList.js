@@ -167,12 +167,19 @@ export const GALLERY_TEXTURES_VERSIONED = [
     'wordpresslogo',
 ];
 
+const VERSIONED_GALLERY_SET = new Set(['project_1', 'project_2', 'project_3', 'project_4', 'project_5', 'project_6']);
+
 export const GALLERY_TEXTURES = [
     ...GALLERY_TEXTURES_BASE,
-    ...GALLERY_TEXTURES_VERSIONED.flatMap(name => [
-        `/textures/gallery/${name}.webp`,
-        name === 'csslogo' ? `/textures/gallery/css3logo_painted.webp` : `/textures/gallery/${name}_painted.webp`
-    ])
+    ...GALLERY_TEXTURES_VERSIONED.flatMap(name => {
+        const suffix = VERSIONED_GALLERY_SET.has(name) ? '?v=2' : '';
+        return [
+            `/textures/gallery/${name}.webp${suffix}`,
+            name === 'csslogo'
+                ? `/textures/gallery/css3logo_painted.webp`
+                : `/textures/gallery/${name}_painted.webp${suffix}`
+        ];
+    })
 ];
 
 // Contact Room textures (loaded via useTexture / drei)

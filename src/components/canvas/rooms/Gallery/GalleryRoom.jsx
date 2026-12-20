@@ -38,8 +38,8 @@ const FALLBACK_PROJECTS = [
     {
         id: 'i-photo-booth',
         title: 'I-PHOTO BOOTH',
-        front: '/textures/gallery/project_1.webp',
-        painted: '/textures/gallery/project_1_painted.webp',
+        front: '/textures/gallery/project_1.webp?v=2',
+        painted: '/textures/gallery/project_1_painted.webp?v=2',
         url: 'https://ilham-photobooth.ilhamsptr.workers.dev/',
         description: 'Interactive web-based photo booth application featuring live camera capture, custom photo strips, retro filters, and instant downloads.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
@@ -47,8 +47,8 @@ const FALLBACK_PROJECTS = [
     {
         id: 'prediksi-bola',
         title: 'PREDIKSI BOLA',
-        front: '/textures/gallery/project_2.webp',
-        painted: '/textures/gallery/project_2_painted.webp',
+        front: '/textures/gallery/project_2.webp?v=2',
+        painted: '/textures/gallery/project_2_painted.webp?v=2',
         url: 'https://ilham-prediksibola.ilhamsptr.workers.dev/',
         description: 'Comprehensive football match prediction platform with live match schedules, team statistics, Head-to-Head analytics, and score forecasts.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
@@ -56,8 +56,8 @@ const FALLBACK_PROJECTS = [
     {
         id: 'laporan-keuangan',
         title: 'LAPORAN KEUANGAN',
-        front: '/textures/gallery/project_3.webp',
-        painted: '/textures/gallery/project_3_painted.webp',
+        front: '/textures/gallery/project_3.webp?v=2',
+        painted: '/textures/gallery/project_3_painted.webp?v=2',
         url: 'https://ilham-laporankeuangan.ilhamsptr.workers.dev/',
         description: 'Clean financial reporting dashboard designed to record income and expenses, calculate cash balance, and provide clear financial insights.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/csslogo.webp']
@@ -65,8 +65,8 @@ const FALLBACK_PROJECTS = [
     {
         id: 'aplikasi-cuaca',
         title: 'APLIKASI CUACA',
-        front: '/textures/gallery/project_4.webp',
-        painted: '/textures/gallery/project_4_painted.webp',
+        front: '/textures/gallery/project_4.webp?v=2',
+        painted: '/textures/gallery/project_4_painted.webp?v=2',
         url: 'https://imusic.web.id/cuaca-1/',
         description: 'Real-time weather forecast web app showing current weather conditions, temperature, humidity, and forecasts across multiple cities.',
         techStack: ['/textures/gallery/jslogo.webp', '/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp']
@@ -74,8 +74,8 @@ const FALLBACK_PROJECTS = [
     {
         id: 'ultra-milk-promo',
         title: 'ULTRA MILK PROMO',
-        front: '/textures/gallery/project_5.webp',
-        painted: '/textures/gallery/project_5_painted.webp',
+        front: '/textures/gallery/project_5.webp?v=2',
+        painted: '/textures/gallery/project_5_painted.webp?v=2',
         url: 'https://imusic.web.id/ultramilk/',
         description: 'Engaging promotional campaign landing page for Ultra Milk with modern product visuals, interactive cards, and vibrant branding.',
         techStack: ['/textures/gallery/htmllogo.webp', '/textures/gallery/csslogo.webp', '/textures/gallery/jslogo.webp']
@@ -83,8 +83,8 @@ const FALLBACK_PROJECTS = [
     {
         id: 'i-rating',
         title: 'I-RATING',
-        front: '/textures/gallery/project_6.webp',
-        painted: '/textures/gallery/project_6_painted.webp',
+        front: '/textures/gallery/project_6.webp?v=2',
+        painted: '/textures/gallery/project_6_painted.webp?v=2',
         url: 'https://ilham-irating.ilhamsptr.workers.dev/',
         description: 'Modular user feedback and review system with interactive star ratings, comment moderation, and real-time rating distribution.',
         techStack: ['/textures/gallery/reactlogo.webp', '/textures/gallery/tailwindlogo.webp', '/textures/gallery/jslogo.webp']
